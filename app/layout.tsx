@@ -4,6 +4,7 @@ import { site } from "@/lib/site";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { ToTop } from "@/components/ToTop";
+import { CallBar } from "@/components/CallBar";
 import { RevealOnScroll } from "@/components/RevealOnScroll";
 import "./globals.css";
 
@@ -55,6 +56,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <div id="main">{children}</div>
         <Footer />
         <ToTop />
+        <CallBar />
         <RevealOnScroll />
       </body>
     </html>

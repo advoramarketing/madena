@@ -6,13 +6,24 @@ import { useEffect, useRef, useState } from "react";
 import { routes, servicePaths, site } from "@/lib/site";
 import { ArrowRight, ChevronDown, Phone } from "@/components/Icons";
 
+// Elke link komt uit op de sectie die hij belooft. "Onderhoud" en "Toupet"
+// landden eerder allebei bovenaan de haarwerkenpagina, wat aanvoelde als een
+// verkeerde link.
 const megaItems = [
   { href: routes.haarverlies, title: "Haarverlies", sub: "Herken de oorzaak en ontdek wat er mogelijk is" },
-  { href: routes.haarwerken, title: "Haarwerken & pruiken", sub: "Maatwerk, confectie en toupets voor mannen" },
+  { href: routes.haarwerken, title: "Haarwerken & pruiken", sub: "Maatwerk en confectie, in eigen atelier afgewerkt" },
   { href: routes.hoofdhuid, title: "Hoofdhuidverzorging", sub: "Meetbare analyse en een traject op maat" },
   { href: routes.oncologie, title: "Bij chemo & oncologie", sub: "Rustige begeleiding, inclusief terugbetaling" },
-  { href: routes.haarwerken, title: "Onderhoud & herstel", sub: "Ook voor haarwerken die u elders kocht" },
-  { href: routes.contact, title: "Adviesgesprek", sub: "Vrijblijvend kennismaken, zonder verplichting" },
+  {
+    href: `${routes.haarwerken}#toupet`,
+    title: "Toupet voor mannen",
+    sub: "Discrete haaraanvulling op uw eigen haarlijn",
+  },
+  {
+    href: `${routes.haarwerken}#onderhoud`,
+    title: "Onderhoud & herstel",
+    sub: "Ook voor haarwerken die u elders kocht",
+  },
 ];
 
 const mobileLinks = [

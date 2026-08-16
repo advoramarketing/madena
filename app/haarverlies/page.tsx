@@ -111,6 +111,8 @@ export default function HaarverliesPage() {
         </div>
       </section>
 
+      {/* Hier stond een chatvenster dat er live uitzag maar niets deed. Vervangen
+          door de twee wegen die wél werken: bellen of een bericht sturen. */}
       <section className="section-off">
         <div className="container chat-wrap">
           <div>
@@ -119,42 +121,37 @@ export default function HaarverliesPage() {
             </p>
             <h2 style={{ fontSize: "clamp(26px,2.8vw,34px)" }}>Beschrijf gewoon wat u opmerkt.</h2>
             <p style={{ marginTop: "20px" }}>
-              Herkent u uw situatie niet, of weet u niet waar te beginnen? Beschrijf in uw eigen woorden
-              wat u opmerkt aan uw haar of hoofdhuid. Onze assistent denkt met u mee en verwijst u door
-              naar de juiste specialist of pagina — volledig vrijblijvend.
+              Herkent u uw situatie hierboven niet, of weet u niet waar te beginnen? Dat hoeft ook niet. U
+              hoeft geen diagnose te stellen voor u belt — beschrijf in uw eigen woorden wat u opmerkt, dan
+              zoeken wij samen met u uit wat er speelt.
             </p>
-            <p style={{ marginTop: "16px", fontSize: "14px", color: "var(--sage-dark)" }}>
-              Liever een mens aan de lijn? Bel gerust {site.phone}.
+            <p style={{ marginTop: "16px" }}>
+              Een telefoontje verplicht u tot niets en duurt vaak geen vijf minuten.
             </p>
+            <div className="sub-hero-cta" style={{ marginTop: "30px" }}>
+              <a href={site.phoneHref} className="btn btn-primary">
+                {site.phone} bellen
+              </a>
+              <Link href={routes.contact} className="btn btn-outline">
+                Liever eerst een bericht <ArrowRight />
+              </Link>
+            </div>
           </div>
 
-          {/* Nog niet aangesloten op een echte assistent: dit toont voorlopig
-              alleen het voorbeeldgesprek uit de mockup. */}
-          <div className="chat-card reveal">
-            <div className="chat-head">
-              <div className="chat-dot">M</div>
-              <div>
-                <strong>Madena assistent</strong>
-                <span>Meestal binnen enkele seconden</span>
-              </div>
-            </div>
-            <div className="chat-bubble">
-              Hallo! Ik help u graag verder. Kan u kort beschrijven wat u opmerkt aan uw haar of hoofdhuid?
-            </div>
-            <div className="chat-bubble user">
-              Ik verlies sinds een paar maanden opvallend veel haar bij het wassen.
-            </div>
-            <div className="chat-bubble">
-              Dat kan verschillende oorzaken hebben. Een gesprek met onze hoofdhuidspecialist geeft hier
-              het meeste duidelijkheid — zal ik een afspraak voorstellen?
-            </div>
-            <div className="chat-input">
-              <input type="text" placeholder="Typ uw vraag..." aria-label="Typ uw vraag" disabled />
-              <button aria-label="Verstuur" disabled>
-                <svg viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M2 21l21-9L2 3v7l15 2-15 2z" />
-                </svg>
-              </button>
+          <div className="reveal">
+            <div className="type-card">
+              <h4>Wat u ons kan vertellen</h4>
+              <p>
+                Hoe meer context, hoe gerichter we kunnen antwoorden. Maar ook met alleen het eerste punt
+                komen we al ver.
+              </p>
+              <ul>
+                <li>Sinds wanneer u het opmerkt</li>
+                <li>Waar precies: bovenop, aan de zijkanten, verspreid</li>
+                <li>Of er jeuk, roos of irritatie bij komt</li>
+                <li>Of er een operatie, behandeling of medicatie aan voorafging</li>
+                <li>Wat u zelf al geprobeerd heeft</li>
+              </ul>
             </div>
           </div>
         </div>
@@ -193,7 +190,10 @@ export default function HaarverliesPage() {
               </div>
               <div>
                 <h4>Vrijblijvend eerste contact</h4>
-                <p>Een eerste kennismaking kan telefonisch of via de assistent, zonder verplichting.</p>
+                <p>
+                  Een eerste kennismaking kan telefonisch of per bericht, zonder verplichting en zonder
+                  dat u al iets moet weten.
+                </p>
               </div>
             </div>
             <div className="trust-item reveal">

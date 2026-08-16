@@ -1,40 +1,61 @@
 import Link from "next/link";
 import { routes, site } from "@/lib/site";
-import { ArrowRight } from "@/components/Icons";
+import { ArrowRight, Check, Info } from "@/components/Icons";
 import { Placeholder } from "@/components/Placeholder";
 import { CtaBand } from "@/components/CtaBand";
+import { Testimonials } from "@/components/Testimonials";
 
-const paden = [
-  {
-    tone: "light",
-    eyebrow: "Verzorging",
-    title: "Ik wil de conditie van mijn haar en hoofdhuid verbeteren",
-    body: "Een hoofdhuid in evenwicht is de basis voor sterk haar. Meetbare analyse en verzorging met La Biosthétique, afgestemd op uw resultaat.",
-    link: { href: routes.hoofdhuid, label: "Naar hoofdhuidverzorging" },
-  },
+// De kaarten benoemen de klacht in de woorden van de bezoeker, niet de dienst
+// in de woorden van Madena. Elk pad leidt naar precies één pagina, zodat er
+// geen twijfel ontstaat over welke kaart de juiste is.
+const klachten = [
   {
     tone: "dark",
     eyebrow: "Haarverlies",
-    title: "Ik zoek een oplossing voor mijn haarverlies",
-    body: "Haarwerken, pruiken of een eerste advies op maat. Wij begeleiden u stap voor stap naar de juiste keuze, zonder druk.",
-    link: { href: routes.haarverlies, label: "Herken uw situatie" },
+    title: "Mijn haar wordt dunner of valt uit",
+    body: "Hormonaal, erfelijk, na een behandeling of door stress. Wij zoeken eerst uit waar het vandaan komt, en pas daarna wat eraan te doen is.",
+    link: { href: routes.haarverlies, label: "Herken de oorzaak" },
+  },
+  {
+    tone: "light",
+    eyebrow: "Hoofdhuid",
+    title: "Ik heb jeuk, roos of een gevoelige hoofdhuid",
+    body: "Een meetbare analyse van uw hoofdhuid in ongeveer twintig minuten, en een verzorging die op uw eigen resultaat gebouwd is.",
+    link: { href: routes.hoofdhuid, label: "Naar de analyse" },
   },
   {
     tone: "light",
     eyebrow: "Oncologie",
-    title: "Ik sta voor of in een chemobehandeling",
-    body: "Een aparte, rustige begeleiding — het liefst nog vóór uw eerste behandeling. Inclusief hulp bij het voorschrift en de terugbetaling.",
-    link: { href: routes.oncologie, label: "Bekijk deze begeleiding" },
+    title: "Ik krijg binnenkort chemo, of ben ermee bezig",
+    body: "Kom bij voorkeur vóór uw eerste behandeling, dan is uw eigen haar er nog. Wij regelen ook het voorschrift en de terugbetaling mee.",
+    link: { href: routes.oncologie, label: "Bekijk de begeleiding" },
+  },
+  {
+    tone: "light",
+    eyebrow: "Haarwerken",
+    title: "Ik draag al een haarwerk of zoek een nieuw",
+    body: "Passen, aanmeten, herstellen of opnieuw knopen — in ons eigen atelier. Ook voor haarwerken die u ergens anders kocht.",
+    link: { href: routes.haarwerken, label: "Bekijk haarwerken" },
   },
 ];
 
-function Check() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-      <path d="M20 6L9 17l-5-5" />
-    </svg>
-  );
-}
+const verloop = [
+  {
+    idx: "01",
+    title: "U belt of stuurt een bericht",
+    body: "Wij nemen altijd eerst even op om uw situatie in te schatten. Zo komt u niet bij het verkeerde loket terecht en weet u vooraf wat u kan verwachten.",
+  },
+  {
+    idx: "02",
+    title: "Een gesprek met de deur dicht",
+    body: "In een aparte ruimte, niet in de winkel. Reken op een uur, en breng gerust iemand mee. Er staat niemand te wachten.",
+  },
+  {
+    idx: "03",
+    title: "U beslist thuis, niet ter plaatse",
+    body: "U krijgt een concrete prijs mee en denkt er rustig over na. Wij bestellen pas iets wanneer u daar zelf klaar voor bent, en bellen u niet achterna.",
+  },
+];
 
 export default function HomePage() {
   return (
@@ -47,15 +68,15 @@ export default function HomePage() {
               Uw haar en hoofdhuid, in <em>vertrouwde</em> handen.
             </h1>
             <p className="lead">
-              U hoeft niet zelf uit te zoeken welke oplossing bij uw situatie past. Wij luisteren naar uw
-              verhaal, brengen uw haar en hoofdhuid in kaart en begeleiden u naar de juiste aanpak — in uw
-              eigen tempo.
+              U hoeft niet zelf uit te zoeken welke oplossing bij uw situatie past. Vertel wat u opmerkt —
+              wij brengen uw haar en hoofdhuid in kaart en begeleiden u naar de juiste aanpak, in uw eigen
+              tempo.
             </p>
             <div className="hero-cta">
               <Link href={routes.contact} className="btn btn-primary">
                 Plan een gesprek <ArrowRight />
               </Link>
-              <a href="#vertrekpunt" className="btn btn-outline">
+              <a href="#klachten" className="btn btn-outline">
                 Waar begin ik?
               </a>
             </div>
@@ -79,49 +100,34 @@ export default function HomePage() {
         </div>
       </section>
 
-      <div className="stat-bar">
-        <div className="container stat-grid">
-          <div className="reveal">
-            <div className="num">Eigen atelier</div>
-            <div className="lbl">Ontwerp, herstel en onderhoud in eigen huis</div>
-          </div>
-          <div className="reveal">
-            <div className="num">3 vestigingen</div>
-            <div className="lbl">Geel, Antwerpen en Turnhout</div>
-          </div>
-          <div className="reveal">
-            <div className="num">Eén dossier</div>
-            <div className="lbl">Uw traject volgt u mee naar elke locatie</div>
-          </div>
-        </div>
-      </div>
-
-      <section id="vertrekpunt">
+      {/* Het belangrijkste blok van de site: hier vindt de bezoeker zichzelf
+          terug. Staat daarom meteen onder de hero. */}
+      <section id="klachten" className="section-off tight">
         <div className="container">
           <div className="head-row">
             <div className="sec-head">
-              <p className="eyebrow">Waar begint u?</p>
-              <h2>Kies uw vertrekpunt.</h2>
+              <p className="eyebrow">Waar herkent u zich in?</p>
+              <h2>Wat merkt u zelf?</h2>
               <p>
-                Drie wegen, één team. Weet u het nog niet? Begin gerust met een gesprek — wij wijzen u de
-                juiste richting.
+                Kies wat het dichtst bij uw situatie ligt. Herkent u er niets in, of twijfelt u tussen
+                twee? Bel gerust — dan zoeken we het samen uit.
               </p>
             </div>
-            <Link href={routes.contact} className="link-arrow">
+            <a href={site.phoneHref} className="link-arrow">
               Liever meteen bellen <ArrowRight />
-            </Link>
+            </a>
           </div>
-          <div className="path-grid">
-            {paden.map((pad) => (
-              <div key={pad.eyebrow} className={`path-card ${pad.tone} reveal`}>
-                <p className="eyebrow">{pad.eyebrow}</p>
-                <h3>{pad.title}</h3>
-                <p>{pad.body}</p>
+          <div className="path-grid four">
+            {klachten.map((k) => (
+              <div key={k.eyebrow} className={`path-card ${k.tone} reveal`}>
+                <p className="eyebrow">{k.eyebrow}</p>
+                <h3>{k.title}</h3>
+                <p>{k.body}</p>
                 <Link
-                  href={pad.link.href}
-                  className={pad.tone === "dark" ? "link-arrow invert" : "link-arrow"}
+                  href={k.link.href}
+                  className={k.tone === "dark" ? "link-arrow invert" : "link-arrow"}
                 >
-                  {pad.link.label} <ArrowRight />
+                  {k.link.label} <ArrowRight />
                 </Link>
               </div>
             ))}
@@ -129,7 +135,95 @@ export default function HomePage() {
         </div>
       </section>
 
+      <section>
+        <div className="container">
+          <div className="sec-head">
+            <p className="eyebrow">Zo verloopt het</p>
+            <h2>Wat er gebeurt als u contact opneemt.</h2>
+            <p>
+              De meeste mensen stellen dat eerste telefoontje uit omdat ze niet weten wat hen te wachten
+              staat. Daarom zetten we het gewoon op een rij.
+            </p>
+          </div>
+          <div className="steps">
+            {verloop.map((stap) => (
+              <div key={stap.idx} className="step-row reveal">
+                <div className="idx">{stap.idx}</div>
+                <div className="body">
+                  <h4>{stap.title}</h4>
+                  <p>{stap.body}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section className="section-off">
+        <div className="container">
+          <div className="sec-head">
+            <p className="eyebrow">Wat het kost</p>
+            <h2>Geen verrassingen achteraf.</h2>
+            <p>
+              U krijgt altijd een concrete prijs vóór er iets besteld wordt. En bij haarverlies door een
+              medische oorzaak betaalt u zelden het volle bedrag.
+            </p>
+          </div>
+          <div className="cost-grid">
+            <div className="info-card reveal">
+              <h4>Adviesgesprek</h4>
+              <p>Rustig doorpraten over uw situatie, zonder verplichting en met ruim de tijd.</p>
+              <div className="bedrag">Gratis</div>
+            </div>
+            <div className="info-card reveal">
+              <h4>Hoofdhuidanalyse</h4>
+              <p>Twee metingen, resultaat meteen op het scherm. Uw tweede meting is gratis.</p>
+              <div className="bedrag">€ 50</div>
+            </div>
+            <div className="info-card reveal">
+              {/* TODO: richtprijzen aanleveren door Madena. Bewust geen bedrag
+                  verzonnen — een fout getal hier kost meer dan het oplevert. */}
+              <h4>Haarwerken &amp; pruiken</h4>
+              <p>
+                De prijs hangt af van het materiaal, de kap en de mate van maatwerk. Confectie ligt
+                aanzienlijk lager dan volledig handgeknoopt maatwerk.
+              </p>
+              <div className="bedrag tbd">Richtprijs op aanvraag</div>
+            </div>
+          </div>
+          <div className="note">
+            <Info />
+            <span>
+              Bij haarverlies door een medische behandeling voorziet de ziekteverzekering een
+              tegemoetkoming voor een haarprothese, vaak aangevuld door uw ziekenfonds. Wij vullen de
+              documenten in en voegen het aankoopbewijs toe.{" "}
+              <Link href={routes.oncologie} style={{ textDecoration: "underline" }}>
+                Zo verloopt de terugbetaling
+              </Link>
+              .
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <div className="stat-bar">
+        <div className="container stat-grid">
+          <div className="reveal">
+            <div className="num">Eigen atelier</div>
+            <div className="lbl">Herstel en aanpassingen in eigen huis, zonder verzendtijd</div>
+          </div>
+          <div className="reveal">
+            <div className="num">3 vestigingen</div>
+            <div className="lbl">Geel, Antwerpen en Turnhout</div>
+          </div>
+          <div className="reveal">
+            <div className="num">Eén dossier</div>
+            <div className="lbl">U vertelt uw verhaal één keer, elke vestiging weet het</div>
+          </div>
+        </div>
+      </div>
+
+      <section>
         <div className="container">
           <div className="sec-head">
             <p className="eyebrow">Waarom Madena</p>
@@ -189,25 +283,17 @@ export default function HomePage() {
                   <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 1 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z" />
                 </svg>
               </div>
-              <h4>Wij weten wie u bent</h4>
+              <h4>Werken met La Biosthétique</h4>
               <p>
-                Uw dossier, voorkeuren en traject blijven bewaard doorheen elk bezoek. U begint nooit
-                opnieuw bij nul, ongeacht welke vestiging u bezoekt.
+                Onze hoofdhuidanalyses en verzorging gebeuren met La Biosthétique, sinds 1948 in Parijs en
+                enkel verkrijgbaar via geselecteerde partners. Onze specialisten zijn er door opgeleid.
               </p>
             </div>
           </div>
         </div>
       </section>
 
-      <section className="section-dark testimonial">
-        <div className="container">
-          <blockquote>
-            “Ik durfde nauwelijks nog buiten te komen. Bij Madena kreeg ik niet alleen mijn haar terug,
-            maar ook mijn vertrouwen.”
-          </blockquote>
-          <cite>Klant · Madena Geel</cite>
-        </div>
-      </section>
+      <Testimonials />
 
       <section>
         <div className="container">
@@ -241,8 +327,8 @@ export default function HomePage() {
                 </div>
               </div>
               <div style={{ marginTop: "30px" }}>
-                <Link href={routes.haarwerken} className="link-arrow">
-                  Bekijk haarwerken &amp; pruiken <ArrowRight />
+                <Link href={`${routes.haarwerken}#onderhoud`} className="link-arrow">
+                  Bekijk onderhoud &amp; herstel <ArrowRight />
                 </Link>
               </div>
             </div>

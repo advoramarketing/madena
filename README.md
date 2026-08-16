@@ -32,7 +32,6 @@ Bewust nog niet aangesloten, dit volgt later:
 - **Contactformulier** toont enkel een bevestiging, verstuurt niets.
 - **Afspraakkiezer** onthoudt de keuze maar boekt niets.
 - **Nieuwsbrief** in de voettekst is nog niet gekoppeld.
-- **De assistent-chat** op `/haarverlies` is een statisch voorbeeldgesprek.
 - **De kaart** op `/contact` is een plaatshouder.
 
 ## Nog aan te leveren
@@ -44,3 +43,8 @@ Deze gegevens komen uit de mockup en zijn nog niet echt:
 - Alle foto's — overal staan nu plaatshouders
 - De sociale profielen in de voettekst
 - De `[datum invullen]` en de `todo`-blokken op `/juridisch`
+- **Richtprijzen voor haarwerken** — het blok "Wat het kost" op de homepage
+  toont nu "op aanvraag". Er is bewust geen bedrag verzonnen.
+- **Echte klantenreacties** — zie de toelichting in
+  `components/Testimonials.tsx`. Bij twee of meer schakelt de weergave vanzelf
+  over naar een raster; verzin er geen.

@@ -221,7 +221,9 @@ export default function HaarwerkenPage() {
         </div>
       </section>
 
-      <section>
+      {/* Het menu linkt met #toupet rechtstreeks naar deze collecties, waar de
+          toupetlijn bij staat. */}
+      <section id="toupet">
         <div className="container">
           <div className="sec-head">
             <p className="eyebrow">Onze collecties</p>
@@ -317,7 +319,7 @@ export default function HaarwerkenPage() {
         </div>
       </section>
 
-      <section className="section-off">
+      <section className="section-off" id="onderhoud">
         <div className="container split reverse">
           <div className="split-visual reveal">
             <Placeholder label="Onderhoud & herstel" />

@@ -5,11 +5,11 @@ import { NewsletterForm } from "@/components/NewsletterForm";
 
 const diensten = [
   { href: routes.haarwerken, label: "Haarwerken & pruiken" },
-  { href: routes.haarwerken, label: "Toupet voor mannen" },
+  { href: `${routes.haarwerken}#toupet`, label: "Toupet voor mannen" },
   { href: routes.hoofdhuid, label: "Hoofdhuidverzorging" },
   { href: routes.haarverlies, label: "Haarverlies" },
   { href: routes.oncologie, label: "Bij chemo & oncologie" },
-  { href: routes.haarwerken, label: "Onderhoud & herstel" },
+  { href: `${routes.haarwerken}#onderhoud`, label: "Onderhoud & herstel" },
 ];
 
 export function Footer() {
