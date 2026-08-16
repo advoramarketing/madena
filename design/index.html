@@ -1,0 +1,2571 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Madena — Haar en hoofdhuid, in vertrouwde handen</title>
+<meta name="description" content="Madena begeleidt u bij haarverlies, haarwerken, pruiken en hoofdhuidverzorging. Eigen atelier, eigen collectie en 25 jaar ervaring. Vestigingen in Geel, Antwerpen en Turnhout.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    /* ---- huisstijl: warm zand + diepgroen ---- */
+    --bg-cream:#FBF8F1;
+    --bg-nav:#FAF6EC;
+    --bg-off:#F6F2E9;
+    --bg-warm:#EDE6D6;
+    --bg-warm-2:#E7DFCE;
+    --white:#FFFFFF;
+
+    --green-900:#1B3530;
+    --green-800:#203B35;
+    --green-700:#2C4A43;
+    --sage:#6E8779;
+    --sage-dark:#54695D;
+    --sage-light:#9DB6A9;
+
+    --text-dark:#233029;
+    --text-body:#4B564E;
+    --text-invert:#EFEADF;
+    --text-invert-soft:#C2CFC6;
+
+    --line:rgba(27,53,48,0.11);
+    --line-strong:rgba(27,53,48,0.20);
+    --line-invert:rgba(255,255,255,0.13);
+
+    --shadow-sm:0 1px 2px rgba(27,53,48,.05);
+    --shadow-md:0 18px 34px -24px rgba(27,53,48,.42);
+    --shadow-lg:0 40px 70px -44px rgba(27,53,48,.55);
+
+    --serif:'Fraunces', Georgia, 'Times New Roman', serif;
+    --sans:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+    --radius-lg:20px;
+    --radius-md:14px;
+    --radius-sm:8px;
+
+    --gutter:40px;
+    --maxw:1240px;
+    --section-y:clamp(74px,8vw,124px);
+    --ease:cubic-bezier(.22,.61,.36,1);
+    --strand:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20400%20500%27%20preserveAspectRatio%3D%27xMidYMid%20slice%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27white%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-40%20-20%20C0%20180%20180%20330%20195%20520%27%20stroke-width%3D%271.22%27%20opacity%3D%270.28%27%2F%3E%3Cpath%20d%3D%27M-24%20-20%20C26%20180%20195%20339%20214%20520%27%20stroke-width%3D%271.45%27%20opacity%3D%270.28%27%2F%3E%3Cpath%20d%3D%27M-8%20-20%20C51%20179%20209%20348%20232%20520%27%20stroke-width%3D%271.65%27%20opacity%3D%270.27%27%2F%3E%3Cpath%20d%3D%27M7%20-20%20C76%20178%20221%20356%20251%20520%27%20stroke-width%3D%271.83%27%20opacity%3D%270.27%27%2F%3E%3Cpath%20d%3D%27M23%20-20%20C100%20176%20232%20363%20269%20520%27%20stroke-width%3D%271.97%27%20opacity%3D%270.26%27%2F%3E%3Cpath%20d%3D%27M39%20-20%20C123%20173%20242%20369%20288%20520%27%20stroke-width%3D%272.09%27%20opacity%3D%270.25%27%2F%3E%3Cpath%20d%3D%27M55%20-20%20C145%20171%20251%20374%20306%20520%27%20stroke-width%3D%272.16%27%20opacity%3D%270.23%27%2F%3E%3Cpath%20d%3D%27M71%20-20%20C165%20168%20259%20377%20324%20520%27%20stroke-width%3D%272.2%27%20opacity%3D%270.21%27%2F%3E%3Cpath%20d%3D%27M86%20-20%20C184%20164%20266%20380%20342%20520%27%20stroke-width%3D%272.19%27%20opacity%3D%270.2%27%2F%3E%3Cpath%20d%3D%27M102%20-20%20C202%20160%20272%20380%20360%20520%27%20stroke-width%3D%272.15%27%20opacity%3D%270.18%27%2F%3E%3Cpath%20d%3D%27M118%20-20%20C218%20156%20278%20379%20377%20520%27%20stroke-width%3D%272.07%27%20opacity%3D%270.15%27%2F%3E%3Cpath%20d%3D%27M134%20-20%20C232%20152%20284%20376%20395%20520%27%20stroke-width%3D%271.95%27%20opacity%3D%270.13%27%2F%3E%3Cpath%20d%3D%27M149%20-20%20C245%20147%20290%20372%20412%20520%27%20stroke-width%3D%271.8%27%20opacity%3D%270.11%27%2F%3E%3Cpath%20d%3D%27M165%20-20%20C256%20143%20296%20366%20429%20520%27%20stroke-width%3D%271.62%27%20opacity%3D%270.11%27%2F%3E%3Cpath%20d%3D%27M181%20-20%20C266%20138%20303%20360%20445%20520%27%20stroke-width%3D%271.41%27%20opacity%3D%270.14%27%2F%3E%3Cpath%20d%3D%27M197%20-20%20C275%20133%20310%20352%20462%20520%27%20stroke-width%3D%271.18%27%20opacity%3D%270.16%27%2F%3E%3Cpath%20d%3D%27M213%20-20%20C283%20129%20317%20344%20478%20520%27%20stroke-width%3D%270.94%27%20opacity%3D%270.18%27%2F%3E%3Cpath%20d%3D%27M228%20-20%20C290%20125%20326%20335%20493%20520%27%20stroke-width%3D%270.69%27%20opacity%3D%270.2%27%2F%3E%3Cpath%20d%3D%27M244%20-20%20C296%20120%20336%20326%20509%20520%27%20stroke-width%3D%270.76%27%20opacity%3D%270.22%27%2F%3E%3Cpath%20d%3D%27M260%20-20%20C302%20116%20347%20317%20524%20520%27%20stroke-width%3D%271.01%27%20opacity%3D%270.23%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+    --strand-soft:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20400%20500%27%20preserveAspectRatio%3D%27xMidYMid%20slice%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27white%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-40%20-20%20C0%20180%20180%20330%20195%20520%27%20stroke-width%3D%271.22%27%20opacity%3D%270.118%27%2F%3E%3Cpath%20d%3D%27M-24%20-20%20C26%20180%20195%20339%20214%20520%27%20stroke-width%3D%271.45%27%20opacity%3D%270.117%27%2F%3E%3Cpath%20d%3D%27M-8%20-20%20C51%20179%20209%20348%20232%20520%27%20stroke-width%3D%271.65%27%20opacity%3D%270.115%27%2F%3E%3Cpath%20d%3D%27M7%20-20%20C76%20178%20221%20356%20251%20520%27%20stroke-width%3D%271.83%27%20opacity%3D%270.112%27%2F%3E%3Cpath%20d%3D%27M23%20-20%20C100%20176%20232%20363%20269%20520%27%20stroke-width%3D%271.97%27%20opacity%3D%270.108%27%2F%3E%3Cpath%20d%3D%27M39%20-20%20C123%20173%20242%20369%20288%20520%27%20stroke-width%3D%272.09%27%20opacity%3D%270.103%27%2F%3E%3Cpath%20d%3D%27M55%20-20%20C145%20171%20251%20374%20306%20520%27%20stroke-width%3D%272.16%27%20opacity%3D%270.097%27%2F%3E%3Cpath%20d%3D%27M71%20-20%20C165%20168%20259%20377%20324%20520%27%20stroke-width%3D%272.2%27%20opacity%3D%270.09%27%2F%3E%3Cpath%20d%3D%27M86%20-20%20C184%20164%20266%20380%20342%20520%27%20stroke-width%3D%272.19%27%20opacity%3D%270.082%27%2F%3E%3Cpath%20d%3D%27M102%20-20%20C202%20160%20272%20380%20360%20520%27%20stroke-width%3D%272.15%27%20opacity%3D%270.074%27%2F%3E%3Cpath%20d%3D%27M118%20-20%20C218%20156%20278%20379%20377%20520%27%20stroke-width%3D%272.07%27%20opacity%3D%270.065%27%2F%3E%3Cpath%20d%3D%27M134%20-20%20C232%20152%20284%20376%20395%20520%27%20stroke-width%3D%271.95%27%20opacity%3D%270.056%27%2F%3E%3Cpath%20d%3D%27M149%20-20%20C245%20147%20290%20372%20412%20520%27%20stroke-width%3D%271.8%27%20opacity%3D%270.046%27%2F%3E%3Cpath%20d%3D%27M165%20-20%20C256%20143%20296%20366%20429%20520%27%20stroke-width%3D%271.62%27%20opacity%3D%270.047%27%2F%3E%3Cpath%20d%3D%27M181%20-20%20C266%20138%20303%20360%20445%20520%27%20stroke-width%3D%271.41%27%20opacity%3D%270.057%27%2F%3E%3Cpath%20d%3D%27M197%20-20%20C275%20133%20310%20352%20462%20520%27%20stroke-width%3D%271.18%27%20opacity%3D%270.066%27%2F%3E%3Cpath%20d%3D%27M213%20-20%20C283%20129%20317%20344%20478%20520%27%20stroke-width%3D%270.94%27%20opacity%3D%270.075%27%2F%3E%3Cpath%20d%3D%27M228%20-20%20C290%20125%20326%20335%20493%20520%27%20stroke-width%3D%270.69%27%20opacity%3D%270.083%27%2F%3E%3Cpath%20d%3D%27M244%20-20%20C296%20120%20336%20326%20509%20520%27%20stroke-width%3D%270.76%27%20opacity%3D%270.091%27%2F%3E%3Cpath%20d%3D%27M260%20-20%20C302%20116%20347%20317%20524%20520%27%20stroke-width%3D%271.01%27%20opacity%3D%270.098%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+    --strand-faint:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20400%20500%27%20preserveAspectRatio%3D%27xMidYMid%20slice%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27white%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-40%20-20%20C0%20180%20180%20330%20195%20520%27%20stroke-width%3D%271.22%27%20opacity%3D%270.056%27%2F%3E%3Cpath%20d%3D%27M-24%20-20%20C26%20180%20195%20339%20214%20520%27%20stroke-width%3D%271.45%27%20opacity%3D%270.056%27%2F%3E%3Cpath%20d%3D%27M-8%20-20%20C51%20179%20209%20348%20232%20520%27%20stroke-width%3D%271.65%27%20opacity%3D%270.055%27%2F%3E%3Cpath%20d%3D%27M7%20-20%20C76%20178%20221%20356%20251%20520%27%20stroke-width%3D%271.83%27%20opacity%3D%270.053%27%2F%3E%3Cpath%20d%3D%27M23%20-20%20C100%20176%20232%20363%20269%20520%27%20stroke-width%3D%271.97%27%20opacity%3D%270.052%27%2F%3E%3Cpath%20d%3D%27M39%20-20%20C123%20173%20242%20369%20288%20520%27%20stroke-width%3D%272.09%27%20opacity%3D%270.049%27%2F%3E%3Cpath%20d%3D%27M55%20-20%20C145%20171%20251%20374%20306%20520%27%20stroke-width%3D%272.16%27%20opacity%3D%270.046%27%2F%3E%3Cpath%20d%3D%27M71%20-20%20C165%20168%20259%20377%20324%20520%27%20stroke-width%3D%272.2%27%20opacity%3D%270.043%27%2F%3E%3Cpath%20d%3D%27M86%20-20%20C184%20164%20266%20380%20342%20520%27%20stroke-width%3D%272.19%27%20opacity%3D%270.039%27%2F%3E%3Cpath%20d%3D%27M102%20-20%20C202%20160%20272%20380%20360%20520%27%20stroke-width%3D%272.15%27%20opacity%3D%270.035%27%2F%3E%3Cpath%20d%3D%27M118%20-20%20C218%20156%20278%20379%20377%20520%27%20stroke-width%3D%272.07%27%20opacity%3D%270.031%27%2F%3E%3Cpath%20d%3D%27M134%20-20%20C232%20152%20284%20376%20395%20520%27%20stroke-width%3D%271.95%27%20opacity%3D%270.026%27%2F%3E%3Cpath%20d%3D%27M149%20-20%20C245%20147%20290%20372%20412%20520%27%20stroke-width%3D%271.8%27%20opacity%3D%270.022%27%2F%3E%3Cpath%20d%3D%27M165%20-20%20C256%20143%20296%20366%20429%20520%27%20stroke-width%3D%271.62%27%20opacity%3D%270.023%27%2F%3E%3Cpath%20d%3D%27M181%20-20%20C266%20138%20303%20360%20445%20520%27%20stroke-width%3D%271.41%27%20opacity%3D%270.027%27%2F%3E%3Cpath%20d%3D%27M197%20-20%20C275%20133%20310%20352%20462%20520%27%20stroke-width%3D%271.18%27%20opacity%3D%270.031%27%2F%3E%3Cpath%20d%3D%27M213%20-20%20C283%20129%20317%20344%20478%20520%27%20stroke-width%3D%270.94%27%20opacity%3D%270.036%27%2F%3E%3Cpath%20d%3D%27M228%20-20%20C290%20125%20326%20335%20493%20520%27%20stroke-width%3D%270.69%27%20opacity%3D%270.04%27%2F%3E%3Cpath%20d%3D%27M244%20-20%20C296%20120%20336%20326%20509%20520%27%20stroke-width%3D%270.76%27%20opacity%3D%270.043%27%2F%3E%3Cpath%20d%3D%27M260%20-20%20C302%20116%20347%20317%20524%20520%27%20stroke-width%3D%271.01%27%20opacity%3D%270.047%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+    --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
+  body{
+    font-family:var(--sans);
+    color:var(--text-dark);
+    background:var(--bg-cream);
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    line-height:1.55;
+    overflow-x:hidden;
+  }
+  body.no-scroll{overflow:hidden;}
+  img{max-width:100%;display:block;}
+  a{color:inherit;text-decoration:none;}
+  button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit;}
+  ul{list-style:none;}
+  input,textarea,select{font-family:inherit;color:inherit;}
+  ::selection{background:var(--green-800);color:var(--bg-cream);}
+  :focus-visible{outline:2px solid var(--green-800);outline-offset:3px;border-radius:3px;}
+
+  /* ---------- TYPOGRAFIE ---------- */
+  h1,h2,h3,h4,h5{
+    font-family:var(--serif);
+    font-weight:500;
+    color:var(--green-900);
+    letter-spacing:-0.018em;
+    font-variation-settings:'opsz' 60;
+    text-wrap:balance;
+  }
+  h1{font-size:clamp(40px,5.4vw,64px);line-height:1.04;letter-spacing:-0.028em;}
+  h2{font-size:clamp(29px,3.5vw,44px);line-height:1.1;letter-spacing:-0.024em;}
+  h3{font-size:clamp(21px,2vw,25px);line-height:1.22;}
+  h4{font-size:18px;line-height:1.3;letter-spacing:-0.012em;}
+  p{color:var(--text-body);font-size:16px;}
+  .lead{font-size:clamp(17px,1.5vw,19.5px);line-height:1.6;color:var(--text-body);text-wrap:pretty;}
+  .small{font-size:14px;}
+  .serif-italic{font-family:var(--serif);font-style:italic;font-weight:400;}
+
+  .eyebrow{
+    font-size:11.5px;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    font-weight:600;
+    color:var(--sage-dark);
+    display:flex;
+    align-items:center;
+    gap:12px;
+  }
+  .eyebrow::before{
+    content:'';
+    width:26px;height:1px;flex-shrink:0;
+    background:currentColor;
+    opacity:.55;
+  }
+  .eyebrow.center{justify-content:center;}
+
+  /* ---------- LAYOUT ---------- */
+  .container{max-width:var(--maxw);margin:0 auto;padding:0 var(--gutter);width:100%;}
+  section[id],div[id]{scroll-margin-top:96px;}
+  .skip-link:focus{
+    left:16px !important;top:16px;z-index:300;
+    background:var(--green-800);color:var(--bg-cream);
+    padding:12px 20px;border-radius:999px;font-size:14px;font-weight:600;
+  }
+  .narrow{max-width:760px;}
+  section{padding:var(--section-y) 0;}
+  section.tight{padding:calc(var(--section-y) * .68) 0;}
+  .section-off{background:var(--bg-off);}
+  .section-warm{background:var(--bg-warm);}
+  .section-dark{background:var(--green-900);color:var(--text-invert);position:relative;overflow:hidden;}
+  .section-dark::before{content:'';position:absolute;inset:0;background-image:var(--grain);opacity:.05;pointer-events:none;mix-blend-mode:overlay;}
+  .section-dark > *{position:relative;z-index:1;}
+  .section-dark h1,.section-dark h2,.section-dark h3,.section-dark h4{color:var(--text-invert);}
+  .section-dark p{color:var(--text-invert-soft);}
+  .section-dark .eyebrow{color:var(--sage-light);}
+  .rule{height:1px;background:var(--line);width:100%;}
+  .sec-head{max-width:680px;}
+  .sec-head .eyebrow{margin-bottom:20px;}
+  .sec-head p{margin-top:20px;}
+  .sec-head.center{margin-left:auto;margin-right:auto;text-align:center;}
+  .sec-head.center .eyebrow{justify-content:center;}
+  .head-row{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;flex-wrap:wrap;}
+
+  /* ---------- KNOPPEN ---------- */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    padding:14px 26px;border-radius:999px;
+    font-size:14.5px;font-weight:600;letter-spacing:-0.005em;
+    transition:transform .2s var(--ease), background .2s var(--ease), box-shadow .2s var(--ease), border-color .2s var(--ease), color .2s var(--ease);
+    white-space:nowrap;border:1.5px solid transparent;
+  }
+  .btn svg{width:15px;height:15px;flex-shrink:0;transition:transform .22s var(--ease);}
+  .btn:hover svg{transform:translateX(3px);}
+  .btn-primary{background:var(--green-800);color:var(--bg-cream);box-shadow:var(--shadow-sm);}
+  .btn-primary:hover{background:var(--green-900);transform:translateY(-2px);box-shadow:0 14px 26px -14px rgba(27,53,48,.6);}
+  .btn-outline{background:transparent;color:var(--green-900);border-color:var(--line-strong);}
+  .btn-outline:hover{border-color:var(--green-800);background:rgba(27,53,48,.045);transform:translateY(-2px);}
+  .btn-light{background:var(--bg-cream);color:var(--green-900);}
+  .btn-light:hover{background:var(--white);transform:translateY(-2px);}
+  .btn-outline-light{background:transparent;color:var(--text-invert);border-color:var(--line-invert);}
+  .btn-outline-light:hover{border-color:rgba(255,255,255,.4);background:rgba(255,255,255,.06);}
+  .btn-sm{padding:11px 20px;font-size:13.5px;}
+  .link-arrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-weight:600;font-size:14.5px;color:var(--green-800);
+    transition:gap .2s var(--ease), color .2s var(--ease);
+  }
+  .link-arrow svg{width:14px;height:14px;flex-shrink:0;transition:transform .22s var(--ease);}
+  .link-arrow:hover{color:var(--green-900);}
+  .link-arrow:hover svg{transform:translateX(4px);}
+  .link-arrow.invert{color:var(--text-invert);}
+
+  /* ---------- NAVIGATIE ---------- */
+  header.site-nav{
+    position:sticky;top:0;z-index:200;
+    background:var(--bg-nav);
+    border-bottom:1px solid transparent;
+    transition:border-color .3s var(--ease), box-shadow .3s var(--ease);
+  }
+  header.site-nav.scrolled{
+    border-bottom-color:var(--line);
+    box-shadow:0 8px 24px -20px rgba(27,53,48,.5);
+  }
+
+  /* servicebalk bovenaan */
+  .nav-top{background:var(--green-900);color:var(--text-invert-soft);}
+  .nav-top-inner{
+    max-width:var(--maxw);margin:0 auto;padding:9px var(--gutter);
+    display:flex;align-items:center;justify-content:space-between;gap:24px;
+    font-size:12.5px;letter-spacing:.01em;
+  }
+  .nav-top .places{display:flex;align-items:center;gap:9px;}
+  .nav-top .places i{
+    width:5px;height:5px;border-radius:50%;background:var(--sage);
+    display:block;flex-shrink:0;
+  }
+  .nav-top .util{display:flex;align-items:center;gap:18px;}
+  .nav-top a{transition:color .18s;}
+  .nav-top a:hover{color:var(--text-invert);}
+  .nav-top .sep{width:1px;height:12px;background:var(--line-invert);}
+
+  /* hoofdbalk */
+  .nav-inner{
+    display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:28px;
+    padding:16px var(--gutter);max-width:var(--maxw);margin:0 auto;
+  }
+  .logo{
+    font-family:var(--serif);font-size:20px;font-weight:600;
+    letter-spacing:0.2em;color:var(--green-900);
+    display:inline-flex;align-items:center;gap:10px;line-height:1;justify-self:start;
+  }
+  .logo .mark{
+    width:9px;height:9px;border-radius:50%;
+    background:var(--sage);flex-shrink:0;transition:transform .3s var(--ease);
+  }
+  .logo:hover .mark{transform:scale(1.35);}
+
+  .nav-links{display:flex;align-items:center;gap:8px;justify-self:center;}
+  .nav-links > a,.nav-trigger{
+    font-size:14.5px;color:var(--text-dark);position:relative;
+    padding:9px 14px;border-radius:999px;
+    display:inline-flex;align-items:center;gap:7px;
+    transition:color .18s var(--ease), background .18s var(--ease);
+  }
+  .nav-links > a:hover,.nav-trigger:hover{background:var(--bg-warm-2);color:var(--green-900);}
+  .nav-links > a.active,.nav-trigger.active{color:var(--green-900);font-weight:600;}
+  .nav-links > a.active::after,.nav-trigger.active::after{
+    content:'';position:absolute;left:50%;bottom:1px;transform:translateX(-50%);
+    width:16px;height:2px;border-radius:2px;background:var(--sage);
+  }
+  .nav-trigger .chev{width:11px;height:11px;transition:transform .28s var(--ease);opacity:.7;}
+  .has-mega:hover .nav-trigger .chev,body.mega-open .nav-trigger .chev{transform:rotate(180deg);}
+  .has-mega:hover .nav-trigger,body.mega-open .nav-trigger{background:var(--bg-warm-2);color:var(--green-900);}
+
+  .nav-right{display:flex;align-items:center;gap:14px;justify-self:end;}
+  .nav-call{
+    display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;
+    color:var(--green-900);white-space:nowrap;
+  }
+  .nav-call svg{width:15px;height:15px;color:var(--sage-dark);}
+  .nav-call:hover{color:var(--green-700);}
+  .hamburger{display:none;width:24px;height:15px;position:relative;flex-shrink:0;}
+  .hamburger span{
+    position:absolute;left:0;right:0;height:1.8px;background:var(--green-900);border-radius:2px;
+    transition:transform .32s var(--ease), opacity .2s var(--ease);
+  }
+  .hamburger span:nth-child(1){top:0;}
+  .hamburger span:nth-child(2){top:6.6px;}
+  .hamburger span:nth-child(3){top:13.2px;}
+  body.menu-open .hamburger span:nth-child(1){transform:translateY(6.6px) rotate(45deg);}
+  body.menu-open .hamburger span:nth-child(2){opacity:0;}
+  body.menu-open .hamburger span:nth-child(3){transform:translateY(-6.6px) rotate(-45deg);}
+
+  /* uitklapmenu oplossingen */
+  .has-mega{position:static;}
+  .mega{
+    position:absolute;left:0;right:0;top:100%;
+    background:var(--bg-nav);border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    box-shadow:0 34px 50px -34px rgba(27,53,48,.55);
+    opacity:0;visibility:hidden;transform:translateY(-8px);
+    transition:opacity .24s var(--ease), transform .28s var(--ease), visibility .24s;
+  }
+  .has-mega:hover .mega,.mega:hover,body.mega-open .mega{opacity:1;visibility:visible;transform:none;}
+  .mega-inner{
+    max-width:var(--maxw);margin:0 auto;padding:26px var(--gutter) 30px;
+    display:grid;grid-template-columns:1.55fr .95fr;gap:clamp(28px,4vw,52px);
+  }
+  .mega-col-label{
+    font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;
+    color:var(--sage-dark);margin-bottom:16px;
+  }
+  .mega-list{display:grid;grid-template-columns:1fr 1fr;gap:4px;}
+  .mega-item{
+    display:block;padding:13px 16px;border-radius:var(--radius-md);
+    transition:background .18s var(--ease), transform .18s var(--ease);
+  }
+  .mega-item:hover{background:var(--bg-warm-2);}
+  .mega-item strong{
+    display:block;font-family:var(--serif);font-size:16.5px;font-weight:500;
+    color:var(--green-900);margin-bottom:3px;letter-spacing:-0.012em;
+  }
+  .mega-item span{display:block;font-size:13px;color:var(--text-body);line-height:1.45;}
+  .mega-aside{
+    background:var(--green-900);border-radius:var(--radius-md);
+    padding:26px 26px 28px;display:flex;flex-direction:column;
+    position:relative;overflow:hidden;
+  }
+  .mega-aside::before{content:'';position:absolute;inset:0;background-image:var(--grain);opacity:.05;mix-blend-mode:overlay;}
+  .mega-aside > *{position:relative;z-index:1;}
+  .mega-aside .mega-col-label{color:var(--sage-light);}
+  .mega-aside h4{color:var(--text-invert);font-size:18px;margin-bottom:9px;}
+  .mega-aside p{color:var(--text-invert-soft);font-size:13.5px;margin-bottom:20px;}
+  .mega-aside .btn{align-self:flex-start;margin-top:auto;}
+
+  /* mobiel menu */
+  .mobile-menu{
+    position:fixed;inset:0;z-index:190;
+    background:var(--bg-nav);
+    padding:96px var(--gutter) 40px;
+    display:flex;flex-direction:column;
+    opacity:0;visibility:hidden;transform:translateY(-8px);
+    transition:opacity .3s var(--ease), transform .35s var(--ease), visibility .3s;
+    overflow-y:auto;
+  }
+  body.menu-open .mobile-menu{opacity:1;visibility:visible;transform:none;}
+  .mobile-menu a.m-link{
+    font-family:var(--serif);font-size:27px;color:var(--green-900);
+    padding:17px 0;border-bottom:1px solid var(--line);
+    display:flex;align-items:center;justify-content:space-between;
+    letter-spacing:-0.02em;
+  }
+  .mobile-menu a.m-link svg{width:16px;height:16px;color:var(--sage-dark);}
+  .mobile-menu .m-foot{margin-top:auto;padding-top:34px;display:grid;gap:12px;}
+  .mobile-menu .m-foot .btn{width:100%;}
+  .mobile-menu .m-meta{margin-top:22px;font-size:13.5px;color:var(--text-body);}
+
+  /* ---------- PAGINA SHELL ---------- */
+  .page{display:none;}
+  .page.active{display:block;animation:pageIn .5s var(--ease) both;}
+  @keyframes pageIn{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
+
+  /* ---------- SCROLL REVEAL ---------- */
+  .reveal{opacity:0;transform:translateY(16px);}
+  .reveal.in{opacity:1;transform:none;transition:opacity .75s var(--ease), transform .75s var(--ease);}
+
+  /* ---------- BEELD-PLACEHOLDERS ---------- */
+  .ph{
+    position:relative;overflow:hidden;border-radius:var(--radius-lg);
+    background-image:var(--strand),linear-gradient(152deg,#EFE8D8 0%,#DFD4BA 48%,#E9E2D1 100%);
+    background-size:cover,cover;background-position:center;
+    isolation:isolate;
+  }
+  .ph::before{
+    content:'';position:absolute;inset:0;
+    background-image:var(--grain);opacity:.16;mix-blend-mode:multiply;
+  }
+  .ph::after{
+    content:'';position:absolute;inset:0;
+    background:radial-gradient(120% 80% at 72% 18%, rgba(255,255,255,.5), transparent 58%);
+  }
+  .ph-green{background-image:var(--strand-faint),linear-gradient(152deg,#2C4A43 0%,#1B3530 55%,#31544B 100%);}
+  .ph-green::after{background:radial-gradient(120% 80% at 70% 15%, rgba(157,182,169,.28), transparent 60%);}
+  .ph-sage{background-image:var(--strand-soft),linear-gradient(152deg,#D9DDCF 0%,#B9C4B3 55%,#E2E4D8 100%);}
+  .ph-label{
+    position:absolute;left:18px;bottom:18px;z-index:2;
+    font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;
+    color:var(--green-900);background:rgba(251,248,241,.82);
+    backdrop-filter:blur(6px);padding:7px 13px;border-radius:999px;
+  }
+  .ph-green .ph-label{color:var(--text-invert);background:rgba(27,53,48,.6);}
+  .ph-label.top{top:18px;bottom:auto;}
+
+  /* ---------- HERO ---------- */
+  .hero{background:var(--bg-warm);padding:clamp(52px,6vw,86px) 0 0;position:relative;overflow:hidden;}
+  .hero::before{
+    content:'';position:absolute;inset:0;background-image:var(--grain);
+    opacity:.07;mix-blend-mode:multiply;pointer-events:none;
+  }
+  .hero .container{position:relative;z-index:1;}
+  .hero-grid{
+    display:grid;grid-template-columns:1.06fr .94fr;gap:clamp(40px,5vw,72px);
+    align-items:center;padding-bottom:clamp(56px,6vw,84px);
+  }
+  .hero-copy .eyebrow{margin-bottom:26px;}
+  .hero-copy h1{margin-bottom:24px;}
+  .hero-copy h1 em{font-style:italic;font-weight:400;color:var(--green-700);}
+  .hero-copy .lead{max-width:540px;margin-bottom:34px;}
+  .hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:32px;}
+  .hero-meta{display:flex;align-items:center;gap:12px;font-size:13.5px;color:var(--sage-dark);font-weight:500;}
+  .hero-meta .dots{display:flex;}
+  .hero-meta .dots i{
+    width:26px;height:26px;border-radius:50%;display:block;
+    border:2px solid var(--bg-warm);margin-left:-9px;
+    background:linear-gradient(145deg,#D8CDB2,#C3B694);
+  }
+  .hero-meta .dots i:first-child{margin-left:0;}
+  .hero-visual{position:relative;}
+  .hero-visual .ph{aspect-ratio:4/4.7;}
+  .hero-badge{
+    position:absolute;left:-26px;bottom:34px;z-index:3;
+    background:var(--bg-cream);border-radius:var(--radius-md);
+    padding:20px 24px;box-shadow:var(--shadow-md);
+    border:1px solid var(--line);max-width:236px;
+  }
+  .hero-badge .n{font-family:var(--serif);font-size:30px;color:var(--green-900);line-height:1;margin-bottom:7px;}
+  .hero-badge .t{font-size:13px;color:var(--text-body);line-height:1.45;}
+
+  /* statbalk */
+  .stat-bar{background:var(--bg-off);border-top:1px solid var(--line);}
+  .stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,4vw,56px);padding:44px 0;}
+  .stat-grid > div{padding-left:24px;border-left:1px solid var(--line);}
+  .stat-grid > div:first-child{padding-left:0;border-left:none;}
+  .stat-grid .num{font-family:var(--serif);font-size:clamp(26px,2.6vw,32px);color:var(--green-900);margin-bottom:6px;letter-spacing:-0.02em;}
+  .stat-grid .lbl{font-size:14px;color:var(--text-body);}
+
+  /* ---------- VERTREKPUNT-KAARTEN ---------- */
+  .path-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:46px;}
+  .path-card{
+    border-radius:var(--radius-lg);padding:36px 32px 32px;min-height:330px;
+    display:flex;flex-direction:column;position:relative;overflow:hidden;
+    border:1px solid var(--line);
+    transition:transform .3s var(--ease), box-shadow .3s var(--ease), border-color .3s var(--ease);
+  }
+  .path-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-md);}
+  .path-card.light{background:var(--bg-warm-2);}
+  .path-card.dark{background:var(--green-900);border-color:transparent;}
+  .path-card.dark .eyebrow{color:var(--sage-light);}
+  .path-card.dark h3{color:var(--text-invert);}
+  .path-card.dark p{color:var(--text-invert-soft);}
+  .path-card .eyebrow{margin-bottom:auto;}
+  .path-card h3{margin:36px 0 12px;font-size:23px;}
+  .path-card p{margin-bottom:24px;font-size:15px;}
+  .path-card .link-arrow{margin-top:auto;}
+  .path-card.dark .link-arrow{color:var(--text-invert);}
+
+  /* ---------- FEATURE-KAARTEN ---------- */
+  .feature-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:52px;}
+  .feature-card{
+    background:var(--white);border-radius:var(--radius-md);
+    padding:30px 26px 32px;border:1px solid var(--line);
+    transition:transform .25s var(--ease), box-shadow .25s var(--ease);
+    display:flex;flex-direction:column;
+  }
+  .feature-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md);}
+  .feature-icon{
+    width:42px;height:42px;border-radius:11px;background:var(--green-800);
+    display:flex;align-items:center;justify-content:center;margin-bottom:22px;
+  }
+  .feature-icon svg{width:19px;height:19px;color:var(--bg-cream);}
+  .feature-card h4{margin-bottom:10px;}
+  .feature-card p{font-size:14.5px;}
+  .badge-made{
+    display:inline-flex;align-items:center;gap:7px;margin-top:auto;padding-top:18px;
+    font-size:11px;letter-spacing:.05em;color:var(--sage-dark);font-weight:500;
+  }
+  .badge-made .dot{
+    width:19px;height:19px;border-radius:50%;background:var(--bg-warm-2);
+    display:flex;align-items:center;justify-content:center;font-size:9.5px;
+  }
+
+  /* ---------- CITAAT ---------- */
+  .testimonial{text-align:center;}
+  .testimonial blockquote{
+    font-family:var(--serif);font-size:clamp(24px,3.1vw,36px);font-weight:400;
+    line-height:1.32;max-width:880px;margin:0 auto 28px;color:var(--text-invert);
+    letter-spacing:-0.02em;text-wrap:balance;
+  }
+  .testimonial cite{
+    font-size:12px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--sage-light);font-style:normal;font-weight:600;
+  }
+
+  /* ---------- LOCATIEKAARTEN ---------- */
+  .loc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:46px;}
+  .loc-card{
+    border-radius:var(--radius-lg);overflow:hidden;background:var(--white);
+    border:1px solid var(--line);display:flex;flex-direction:column;
+    transition:transform .25s var(--ease), box-shadow .25s var(--ease);
+  }
+  .loc-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md);}
+  .loc-card .ph{aspect-ratio:4/3;border-radius:0;}
+  .loc-body{padding:26px 26px 28px;display:flex;flex-direction:column;flex:1;}
+  .loc-body h4{font-size:19px;margin-bottom:7px;}
+  .loc-body .addr{font-size:14px;color:var(--text-body);margin-bottom:6px;}
+  .loc-body .hrs{font-size:13px;color:var(--sage-dark);margin-bottom:20px;}
+  .loc-body .link-arrow{margin-top:auto;}
+
+  /* ---------- SUBPAGINA-HERO ---------- */
+  .sub-hero{background:var(--bg-warm);padding:clamp(56px,6vw,80px) 0 clamp(64px,7vw,92px);position:relative;overflow:hidden;}
+  .sub-hero::before{content:'';position:absolute;inset:0;background-image:var(--grain);opacity:.07;mix-blend-mode:multiply;}
+  .sub-hero .container{position:relative;z-index:1;}
+  .sub-hero.dark{background:var(--green-900);}
+  .sub-hero.dark::before{opacity:.05;mix-blend-mode:overlay;}
+  .sub-hero.dark h1{color:var(--text-invert);}
+  .sub-hero.dark p{color:var(--text-invert-soft);}
+  .sub-hero.dark .eyebrow{color:var(--sage-light);}
+  .sub-hero-inner{max-width:780px;}
+  .sub-hero .eyebrow{margin-bottom:24px;}
+  .sub-hero h1{margin-bottom:22px;}
+  .sub-hero .lead{margin-bottom:32px;max-width:640px;}
+  .sub-hero-cta{display:flex;gap:12px;flex-wrap:wrap;}
+  .sub-hero-split{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(36px,5vw,68px);align-items:center;}
+  .sub-hero-split .ph{aspect-ratio:4/3.4;}
+
+  /* kruimelpad */
+  .crumb{display:flex;align-items:center;gap:9px;font-size:12.5px;color:var(--sage-dark);margin-bottom:30px;flex-wrap:wrap;}
+  .crumb a:hover{color:var(--green-800);text-decoration:underline;text-underline-offset:3px;}
+  .crumb span{opacity:.5;}
+  .sub-hero.dark .crumb{color:var(--sage-light);}
+
+  /* ---------- TWEE KOLOMMEN ---------- */
+  .two-col{display:grid;grid-template-columns:.82fr 1.18fr;gap:clamp(36px,5vw,72px);align-items:start;}
+  .two-col .quote-mark{
+    border-left:2px solid var(--sage);padding-left:22px;
+    font-size:19px;line-height:1.5;color:var(--green-900);
+    font-family:var(--serif);font-style:italic;font-weight:400;margin-bottom:24px;
+  }
+  .two-col p + p{margin-top:16px;}
+  .mini-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px;padding-top:30px;border-top:1px solid var(--line);}
+  .mini-stats .num{font-family:var(--serif);font-size:25px;color:var(--green-900);letter-spacing:-0.02em;}
+  .mini-stats .lbl{font-size:13.5px;color:var(--text-body);margin-top:4px;}
+
+  /* ---------- TEST-/INFOKAARTEN ---------- */
+  .test-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:46px;}
+  .test-card{
+    background:var(--white);border:1px solid var(--line);
+    border-radius:var(--radius-md);padding:34px 32px;
+    transition:transform .25s var(--ease), box-shadow .25s var(--ease);
+  }
+  .test-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md);}
+  .test-num{
+    width:36px;height:36px;border-radius:50%;background:var(--bg-warm-2);
+    display:flex;align-items:center;justify-content:center;font-family:var(--serif);
+    font-size:14px;color:var(--green-900);margin-bottom:20px;
+  }
+  .test-card h4{font-size:19px;margin-bottom:11px;}
+  .test-card p{font-size:14.5px;}
+
+  /* ---------- PRIJSKAART ---------- */
+  .price-card{
+    background:var(--green-900);color:var(--text-invert);border-radius:var(--radius-lg);
+    padding:clamp(34px,4vw,52px);display:grid;grid-template-columns:1fr auto;
+    gap:40px;align-items:center;position:relative;overflow:hidden;
+  }
+  .price-card::before{content:'';position:absolute;inset:0;background-image:var(--grain);opacity:.05;mix-blend-mode:overlay;}
+  .price-card > *{position:relative;z-index:1;}
+  .price-card h3{color:var(--text-invert);margin-bottom:12px;}
+  .price-card p{color:var(--text-invert-soft);max-width:460px;font-size:15.5px;}
+  .price-tag{text-align:right;}
+  .price-tag .amt{font-family:var(--serif);font-size:clamp(42px,5vw,58px);color:var(--text-invert);white-space:nowrap;line-height:1;letter-spacing:-0.02em;}
+  .price-tag .sub{font-size:14px;color:var(--sage-light);margin-top:8px;font-family:var(--sans);}
+
+  /* ---------- STAPPEN (genummerd traject) ---------- */
+  .steps{margin-top:48px;counter-reset:step;}
+  .step-row{
+    display:grid;grid-template-columns:64px 1fr;gap:26px;
+    padding:28px 0;border-top:1px solid var(--line);align-items:start;
+  }
+  .step-row:last-child{border-bottom:1px solid var(--line);}
+  .step-row .idx{
+    font-family:var(--serif);font-size:15px;color:var(--sage-dark);
+    padding-top:3px;letter-spacing:.06em;
+  }
+  .step-row .body h4{font-size:19px;margin-bottom:8px;}
+  .step-row .body p{font-size:15px;max-width:640px;}
+  .step-row:hover .idx{color:var(--green-800);}
+
+  /* checklist */
+  .step-list{margin-top:42px;display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+  .step-item{
+    display:flex;gap:16px;padding:26px;background:var(--white);
+    border:1px solid var(--line);border-radius:var(--radius-md);
+  }
+  .step-check{
+    width:28px;height:28px;border-radius:50%;background:var(--sage);flex-shrink:0;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .step-check svg{width:13px;height:13px;color:var(--white);}
+  .step-item h4{font-size:16.5px;margin-bottom:6px;}
+  .step-item p{font-size:14px;}
+
+  /* ---------- TYPEKAARTEN ---------- */
+  .type-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:46px;}
+  .type-card{
+    background:var(--white);border:1px solid var(--line);
+    border-radius:var(--radius-md);padding:32px;
+  }
+  .type-card h4{font-size:18px;margin-bottom:11px;}
+  .type-card p{font-size:14.5px;}
+  .type-card ul{margin-top:16px;display:grid;gap:9px;}
+  .type-card li{font-size:14px;color:var(--text-body);display:flex;gap:10px;align-items:flex-start;}
+  .type-card li::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--sage);flex-shrink:0;margin-top:8px;}
+
+  /* ---------- OORZAKEN ---------- */
+  .cause-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:46px;}
+  .cause-card{
+    background:var(--white);border:1px solid var(--line);
+    border-radius:var(--radius-md);padding:28px;
+    transition:transform .22s var(--ease), border-color .22s var(--ease), box-shadow .22s var(--ease);
+  }
+  .cause-card:hover{transform:translateY(-3px);border-color:var(--line-strong);box-shadow:var(--shadow-md);}
+  .cause-card h4{font-size:17px;margin-bottom:9px;}
+  .cause-card p{font-size:14px;}
+  .cause-feature{
+    background:var(--green-800);color:var(--text-invert);border-radius:var(--radius-lg);
+    padding:clamp(30px,3.4vw,42px);margin-top:18px;
+    display:grid;grid-template-columns:1fr auto;gap:32px;align-items:center;
+    position:relative;overflow:hidden;
+  }
+  .cause-feature::before{content:'';position:absolute;inset:0;background-image:var(--grain);opacity:.05;mix-blend-mode:overlay;}
+  .cause-feature > *{position:relative;z-index:1;}
+  .cause-feature h4{color:var(--text-invert);font-size:21px;margin-bottom:10px;}
+  .cause-feature p{color:var(--text-invert-soft);font-size:15px;max-width:560px;}
+
+  /* ---------- CHAT ---------- */
+  .chat-wrap{display:grid;grid-template-columns:.92fr 1.08fr;gap:clamp(36px,5vw,64px);align-items:center;}
+  .chat-card{
+    background:var(--white);border-radius:var(--radius-lg);border:1px solid var(--line);
+    padding:22px;box-shadow:var(--shadow-lg);
+  }
+  .chat-head{display:flex;align-items:center;gap:11px;padding-bottom:16px;border-bottom:1px solid var(--line);margin-bottom:18px;}
+  .chat-dot{
+    width:34px;height:34px;border-radius:50%;background:var(--green-800);
+    display:flex;align-items:center;justify-content:center;color:var(--bg-cream);
+    font-family:var(--serif);font-size:14px;flex-shrink:0;
+  }
+  .chat-head strong{font-size:14.5px;color:var(--green-900);display:block;}
+  .chat-head span{font-size:12px;color:var(--sage-dark);display:flex;align-items:center;gap:6px;}
+  .chat-head span::before{content:'';width:6px;height:6px;border-radius:50%;background:#78A88C;}
+  .chat-bubble{
+    background:var(--bg-off);border-radius:16px 16px 16px 5px;padding:14px 17px;
+    font-size:14.5px;color:var(--text-dark);max-width:86%;margin-bottom:12px;line-height:1.5;
+  }
+  .chat-bubble.user{background:var(--green-800);color:var(--text-invert);border-radius:16px 16px 5px 16px;margin-left:auto;}
+  .chat-input{display:flex;gap:8px;margin-top:16px;}
+  .chat-input input{flex:1;border:1px solid var(--line);border-radius:999px;padding:12px 17px;font-size:14px;min-width:0;background:var(--bg-cream);}
+  .chat-input button{width:40px;height:40px;border-radius:50%;background:var(--green-800);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:background .2s;}
+  .chat-input button:hover{background:var(--green-900);}
+  .chat-input button svg{width:15px;height:15px;color:var(--bg-cream);}
+
+  /* ---------- CATEGORIEËN ---------- */
+  .cat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px;}
+  .cat-card{
+    background:var(--white);border:1px solid var(--line);border-radius:var(--radius-md);
+    padding:24px 26px;display:flex;align-items:center;justify-content:space-between;gap:16px;
+    transition:transform .2s var(--ease), border-color .2s var(--ease), background .2s var(--ease);
+  }
+  .cat-card:hover{border-color:var(--green-800);transform:translateY(-3px);background:var(--bg-cream);}
+  .cat-card span{font-size:15.5px;font-weight:600;color:var(--green-900);}
+  .cat-card svg{width:15px;height:15px;color:var(--sage-dark);flex-shrink:0;transition:transform .22s var(--ease);}
+  .cat-card:hover svg{transform:translateX(4px);color:var(--green-800);}
+
+  /* ---------- VERTROUWEN ---------- */
+  .trust-row{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(26px,3vw,40px);margin-top:46px;}
+  .trust-item{display:flex;align-items:flex-start;gap:15px;}
+  .trust-item .ic{
+    width:40px;height:40px;border-radius:11px;background:var(--bg-warm-2);
+    display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  }
+  .trust-item .ic svg{width:18px;height:18px;color:var(--green-800);}
+  .trust-item h4{font-size:16px;margin-bottom:5px;}
+  .trust-item p{font-size:13.8px;}
+
+  /* ---------- FAQ ---------- */
+  .faq{margin-top:44px;max-width:860px;}
+  .faq details{border-top:1px solid var(--line);}
+  .faq details:last-of-type{border-bottom:1px solid var(--line);}
+  .faq summary{
+    list-style:none;cursor:pointer;padding:24px 44px 24px 0;position:relative;
+    font-family:var(--serif);font-size:19px;color:var(--green-900);
+    letter-spacing:-0.015em;line-height:1.35;transition:color .2s;
+  }
+  .faq summary::-webkit-details-marker{display:none;}
+  .faq summary:hover{color:var(--green-700);}
+  .faq summary::after{
+    content:'';position:absolute;right:6px;top:31px;
+    width:11px;height:11px;border-right:1.6px solid var(--sage-dark);border-bottom:1.6px solid var(--sage-dark);
+    transform:rotate(45deg);transition:transform .3s var(--ease);
+  }
+  .faq details[open] summary::after{transform:rotate(-135deg);top:34px;}
+  .faq .answer{padding:0 60px 26px 0;}
+  .faq .answer p{font-size:15px;}
+  .faq .answer p + p{margin-top:12px;}
+
+  /* ---------- CTA-BLOK ---------- */
+  .cta-band{
+    background:var(--green-900);border-radius:var(--radius-lg);
+    padding:clamp(40px,5vw,68px);display:grid;grid-template-columns:1fr auto;
+    gap:40px;align-items:center;position:relative;overflow:hidden;
+  }
+  .cta-band::before{content:'';position:absolute;inset:0;background-image:var(--grain);opacity:.05;mix-blend-mode:overlay;}
+  .cta-band > *{position:relative;z-index:1;}
+  .cta-band h2{color:var(--text-invert);margin-bottom:14px;}
+  .cta-band p{color:var(--text-invert-soft);max-width:520px;}
+  .cta-band .actions{display:flex;gap:12px;flex-wrap:wrap;}
+
+  /* ---------- TEAM ---------- */
+  .team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:46px;}
+  .team-card .ph{aspect-ratio:3/3.7;margin-bottom:18px;}
+  .team-card h4{font-size:17px;margin-bottom:4px;}
+  .team-card .role{font-size:13px;color:var(--sage-dark);letter-spacing:.04em;}
+
+  /* ---------- TIJDLIJN ---------- */
+  .timeline{margin-top:48px;display:grid;gap:0;}
+  .tl-row{
+    display:grid;grid-template-columns:130px 1fr;gap:30px;
+    padding:26px 0;border-top:1px solid var(--line);align-items:baseline;
+  }
+  .tl-row:last-child{border-bottom:1px solid var(--line);}
+  .tl-year{font-family:var(--serif);font-size:24px;color:var(--green-900);letter-spacing:-0.02em;}
+  .tl-body h4{font-size:17px;margin-bottom:7px;}
+  .tl-body p{font-size:14.5px;max-width:620px;}
+
+  /* ---------- WAARDEN ---------- */
+  .values{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:46px;}
+  .value-card{
+    padding:34px 30px;border-radius:var(--radius-md);
+    background:var(--white);border:1px solid var(--line);
+    transition:transform .25s var(--ease), box-shadow .25s var(--ease);
+  }
+  .value-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md);}
+  .value-card .vnum{
+    font-family:var(--serif);font-size:13px;color:var(--sage-dark);
+    letter-spacing:.14em;margin-bottom:20px;display:block;
+  }
+  .value-card h4{font-size:19px;margin-bottom:10px;}
+  .value-card p{font-size:14.5px;}
+
+  /* ---------- HAARWERKEN: collectie ---------- */
+  .collection-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:46px;}
+  .collection-card{
+    border-radius:var(--radius-lg);overflow:hidden;background:var(--white);
+    border:1px solid var(--line);display:flex;flex-direction:column;
+    transition:transform .25s var(--ease), box-shadow .25s var(--ease);
+  }
+  .collection-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md);}
+  .collection-card .ph{aspect-ratio:4/3.3;border-radius:0;}
+  .collection-body{padding:28px 26px 30px;display:flex;flex-direction:column;flex:1;}
+  .collection-body .tagline{font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--sage-dark);font-weight:600;margin-bottom:11px;}
+  .collection-body h4{font-size:20px;margin-bottom:10px;}
+  .collection-body p{font-size:14.5px;margin-bottom:20px;}
+  .collection-body dl{
+    display:grid;grid-template-columns:auto 1fr;gap:8px 16px;
+    padding-top:18px;border-top:1px solid var(--line);margin-top:auto;
+    font-size:13.5px;
+  }
+  .collection-body dt{color:var(--sage-dark);font-weight:600;}
+  .collection-body dd{color:var(--text-body);text-align:right;}
+
+  /* materiaal-vergelijking */
+  .compare{
+    margin-top:46px;border:1px solid var(--line);border-radius:var(--radius-lg);
+    overflow:hidden;background:var(--white);
+  }
+  .compare table{width:100%;border-collapse:collapse;}
+  .compare th,.compare td{
+    padding:18px 22px;text-align:left;font-size:14.5px;
+    border-bottom:1px solid var(--line);vertical-align:top;
+  }
+  .compare thead th{
+    background:var(--bg-off);font-family:var(--serif);font-weight:500;
+    font-size:16px;color:var(--green-900);letter-spacing:-0.01em;
+  }
+  .compare tbody th{font-weight:600;color:var(--green-900);width:210px;font-size:14px;}
+  .compare td{color:var(--text-body);}
+  .compare tr:last-child th,.compare tr:last-child td{border-bottom:none;}
+  .compare tbody tr:hover td,.compare tbody tr:hover th{background:var(--bg-cream);}
+
+  /* atelier split */
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,5vw,72px);align-items:center;}
+  .split.reverse .split-visual{order:-1;}
+  .split-visual .ph{aspect-ratio:4/3.6;}
+  .split-copy .eyebrow{margin-bottom:20px;}
+  .split-copy h2{margin-bottom:20px;}
+  .split-copy p + p{margin-top:16px;}
+  .split-copy .facts{display:grid;gap:14px;margin-top:28px;}
+  .split-copy .facts div{display:flex;gap:12px;align-items:flex-start;font-size:14.5px;color:var(--text-body);}
+  .split-copy .facts svg{width:16px;height:16px;color:var(--sage);flex-shrink:0;margin-top:3px;}
+
+  /* terugbetaling */
+  .refund-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:44px;}
+  .refund-card{
+    background:var(--white);border:1px solid var(--line);
+    border-radius:var(--radius-md);padding:30px 28px;
+  }
+  .refund-card .rnum{
+    font-family:var(--serif);font-size:12px;letter-spacing:.14em;
+    color:var(--sage-dark);display:block;margin-bottom:18px;
+  }
+  .refund-card h4{font-size:17.5px;margin-bottom:10px;}
+  .refund-card p{font-size:14.5px;}
+  .note{
+    margin-top:26px;padding:18px 22px;border-radius:var(--radius-md);
+    background:var(--bg-warm-2);border:1px solid var(--line);
+    font-size:13.8px;color:var(--text-body);display:flex;gap:12px;align-items:flex-start;
+  }
+  .note svg{width:17px;height:17px;color:var(--green-800);flex-shrink:0;margin-top:2px;}
+
+  /* ---------- CONTACT ---------- */
+  .contact-hero{background:var(--bg-warm);padding:clamp(52px,6vw,72px) 0 0;position:relative;overflow:hidden;}
+  .contact-hero::before{content:'';position:absolute;inset:0;background-image:var(--grain);opacity:.07;mix-blend-mode:multiply;}
+  .contact-hero .container{position:relative;z-index:1;}
+  .contact-hero-top{
+    display:flex;justify-content:space-between;align-items:flex-end;
+    flex-wrap:wrap;gap:26px;padding-bottom:44px;
+  }
+  .contact-hero-top .eyebrow{margin-bottom:18px;}
+  .contact-hero-top .actions{display:flex;gap:12px;flex-wrap:wrap;}
+  .contact-info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding-bottom:56px;}
+  .info-card{
+    background:var(--white);border-radius:var(--radius-md);
+    padding:26px;border:1px solid var(--line);
+  }
+  .info-card h4{font-size:15.5px;margin-bottom:9px;}
+  .info-card p{font-size:14px;}
+  .map-block{aspect-ratio:16/5.6;border-radius:var(--radius-lg);position:relative;}
+  .map-pin{
+    position:absolute;z-index:2;width:16px;height:16px;border-radius:50%;
+    background:var(--green-800);border:3px solid var(--bg-cream);
+    box-shadow:0 4px 12px rgba(27,53,48,.4);
+  }
+  .map-pin::after{
+    content:'';position:absolute;inset:-9px;border-radius:50%;
+    border:1.5px solid rgba(32,59,53,.32);
+  }
+
+  .book-head{max-width:640px;margin:0 auto 46px;text-align:center;}
+  .book-head .eyebrow{justify-content:center;margin-bottom:20px;}
+  .book-head p{margin-top:16px;}
+  .book-options{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:780px;margin:0 auto 36px;}
+  .book-card{
+    border-radius:var(--radius-md);padding:30px;border:1.5px solid var(--line);
+    cursor:pointer;background:var(--white);display:flex;flex-direction:column;
+    transition:border-color .22s var(--ease), background .22s var(--ease), transform .22s var(--ease);
+  }
+  .book-card:hover{border-color:var(--line-strong);transform:translateY(-2px);}
+  .book-card.selected{border-color:var(--green-800);background:var(--green-900);}
+  .book-card.selected h4{color:var(--text-invert);}
+  .book-card.selected p,.book-card.selected .eyebrow{color:var(--text-invert-soft);}
+  .book-card.selected .price{color:var(--text-invert);}
+  .book-card .eyebrow{margin-bottom:14px;}
+  .book-card h4{font-size:19px;margin-bottom:9px;}
+  .book-card p{font-size:14px;margin-bottom:18px;}
+  .book-card .price{font-family:var(--serif);font-size:22px;color:var(--green-900);margin-top:auto;}
+  .pick-label{
+    text-align:center;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--sage-dark);font-weight:600;margin-bottom:18px;
+  }
+  .loc-tabs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
+  .loc-tab{
+    padding:11px 24px;border-radius:999px;border:1.5px solid var(--line-strong);
+    font-size:14px;font-weight:600;cursor:pointer;color:var(--green-900);
+    transition:all .2s var(--ease);
+  }
+  .loc-tab:hover{border-color:var(--green-800);}
+  .loc-tab.active{background:var(--green-800);color:var(--bg-cream);border-color:var(--green-800);}
+  .book-summary{
+    max-width:780px;margin:28px auto 0;padding:20px 24px;
+    border-radius:var(--radius-md);background:var(--bg-off);border:1px solid var(--line);
+    display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;
+  }
+  .book-summary .txt{font-size:14.5px;color:var(--text-body);}
+  .book-summary .txt strong{color:var(--green-900);font-weight:600;}
+
+  .form-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(30px,4vw,56px);}
+  .form-box{
+    background:var(--white);border:1px solid var(--line);
+    border-radius:var(--radius-lg);padding:clamp(28px,3.4vw,42px);
+  }
+  .form-box h3{margin-bottom:24px;}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px;}
+  .field label{font-size:12.5px;font-weight:600;color:var(--green-900);display:block;margin-bottom:8px;letter-spacing:.01em;}
+  .field input,.field textarea,.field select{
+    width:100%;border:1px solid var(--line-strong);border-radius:var(--radius-sm);
+    padding:13px 15px;font-size:14.5px;background:var(--bg-cream);
+    transition:border-color .2s, background .2s;
+  }
+  .field input:focus,.field textarea:focus,.field select:focus{
+    outline:none;border-color:var(--green-800);background:var(--white);
+  }
+  .field input::placeholder,.field textarea::placeholder{color:#9AA39C;}
+  .field textarea{resize:vertical;min-height:120px;}
+  .form-box .field.full{margin-bottom:18px;}
+  .form-consent{display:flex;gap:11px;align-items:flex-start;margin:6px 0 22px;font-size:13px;color:var(--text-body);}
+  .form-consent input{width:16px;height:16px;margin-top:2px;flex-shrink:0;accent-color:var(--green-800);}
+  .contact-side{
+    background:var(--green-900);color:var(--text-invert);border-radius:var(--radius-lg);
+    padding:clamp(28px,3.4vw,40px);height:fit-content;position:relative;overflow:hidden;
+  }
+  .contact-side::before{content:'';position:absolute;inset:0;background-image:var(--grain);opacity:.05;mix-blend-mode:overlay;}
+  .contact-side > *{position:relative;z-index:1;}
+  .contact-side h4{color:var(--text-invert);font-size:17px;margin-bottom:20px;}
+  .contact-side .row{display:flex;gap:13px;margin-bottom:16px;font-size:14.5px;align-items:flex-start;color:var(--text-invert);}
+  .contact-side .row svg{width:17px;height:17px;flex-shrink:0;margin-top:3px;color:var(--sage-light);}
+  .contact-side .row a:hover{text-decoration:underline;text-underline-offset:3px;}
+  .contact-side p{color:var(--text-invert-soft);font-size:14.5px;}
+  .contact-side hr{border:none;border-top:1px solid var(--line-invert);margin:24px 0;}
+  .contact-side .loc-line{display:block;font-size:14.5px;color:var(--text-invert);margin-bottom:12px;}
+  .contact-side .loc-line span{display:block;color:var(--text-invert-soft);font-size:13px;margin-top:2px;}
+
+  /* ---------- JURIDISCH ---------- */
+  .legal-layout{display:grid;grid-template-columns:250px 1fr;gap:clamp(32px,5vw,72px);align-items:start;}
+  .legal-nav{position:sticky;top:104px;display:grid;gap:2px;}
+  .legal-nav a{
+    font-size:14.5px;color:var(--text-body);padding:10px 14px;border-radius:var(--radius-sm);
+    transition:background .18s var(--ease), color .18s var(--ease);
+  }
+  .legal-nav a:hover{background:var(--bg-warm-2);color:var(--green-900);}
+  .legal-body{max-width:760px;}
+  .legal-body section{padding:0 0 clamp(48px,5vw,64px);}
+  .legal-body section:last-child{padding-bottom:0;}
+  .legal-body h2{font-size:clamp(24px,2.6vw,30px);margin-bottom:8px;}
+  .legal-body h3{font-size:18px;margin:30px 0 10px;}
+  .legal-body p{font-size:15.5px;}
+  .legal-body p + p{margin-top:14px;}
+  .legal-body ul{margin-top:14px;display:grid;gap:10px;}
+  .legal-body li{font-size:15px;color:var(--text-body);display:flex;gap:12px;align-items:flex-start;}
+  .legal-body li::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--sage);flex-shrink:0;margin-top:9px;}
+  .legal-updated{font-size:13px;color:var(--sage-dark);margin-bottom:34px;}
+  .todo{
+    margin-top:18px;padding:16px 20px;border-radius:var(--radius-md);
+    background:var(--bg-warm-2);border:1px dashed var(--line-strong);
+    font-size:13.5px;color:var(--text-body);
+  }
+  .todo strong{color:var(--green-900);font-weight:600;}
+  @media (max-width:980px){
+    .legal-layout{grid-template-columns:1fr;}
+    .legal-nav{position:static;display:flex;flex-wrap:wrap;gap:8px;}
+    .legal-nav a{border:1px solid var(--line);}
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer{background:var(--bg-nav);border-top:1px solid var(--line);padding-top:76px;}
+  .footer-grid{
+    display:grid;grid-template-columns:1.5fr 1fr 1fr 1.3fr;
+    gap:clamp(28px,4vw,48px);padding-bottom:56px;
+  }
+  .footer-brand .logo{margin-bottom:20px;}
+  .footer-brand p{font-size:14.5px;max-width:280px;}
+  .footer-socials{display:flex;gap:10px;margin-top:24px;}
+  .footer-socials a{
+    width:36px;height:36px;border-radius:50%;border:1px solid var(--line-strong);
+    display:flex;align-items:center;justify-content:center;
+    transition:all .2s var(--ease);
+  }
+  .footer-socials a:hover{background:var(--green-800);border-color:var(--green-800);}
+  .footer-socials svg{width:15px;height:15px;color:var(--green-800);transition:color .2s;}
+  .footer-socials a:hover svg{color:var(--bg-cream);}
+  .footer-col h5{
+    font-family:var(--sans);font-size:11.5px;font-weight:600;
+    letter-spacing:.15em;text-transform:uppercase;color:var(--sage-dark);margin-bottom:20px;
+  }
+  .footer-col li{margin-bottom:11px;}
+  .footer-col a{font-size:14.5px;color:var(--text-body);transition:color .18s;}
+  .footer-col a:hover{color:var(--green-800);}
+  .newsletter-form{display:flex;gap:8px;margin-top:16px;}
+  .newsletter-form input{
+    flex:1;border:1px solid var(--line-strong);border-radius:999px;padding:12px 17px;
+    font-size:13.5px;background:var(--white);min-width:0;
+  }
+  .newsletter-form input:focus{outline:none;border-color:var(--green-800);}
+  .newsletter-form button{
+    background:var(--green-800);color:var(--bg-cream);border-radius:999px;
+    padding:12px 20px;font-size:13.5px;font-weight:600;white-space:nowrap;transition:background .2s;
+  }
+  .newsletter-form button:hover{background:var(--green-900);}
+  .footer-note{font-size:12px;color:var(--sage-dark);margin-top:12px;}
+  .footer-bottom{
+    border-top:1px solid var(--line);padding:26px 0;
+    display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;
+  }
+  .footer-bottom p{font-size:13px;color:var(--text-body);}
+  .footer-bottom-links{display:flex;gap:24px;flex-wrap:wrap;}
+  .footer-bottom-links a{font-size:13px;color:var(--text-body);}
+  .footer-bottom-links a:hover{color:var(--green-800);}
+
+  /* terug-naar-boven */
+  .to-top{
+    position:fixed;right:26px;bottom:26px;z-index:150;
+    width:44px;height:44px;border-radius:50%;
+    background:var(--green-800);color:var(--bg-cream);
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:var(--shadow-md);
+    opacity:0;visibility:hidden;transform:translateY(10px);
+    transition:all .3s var(--ease);
+  }
+  .to-top.show{opacity:1;visibility:visible;transform:none;}
+  .to-top:hover{background:var(--green-900);transform:translateY(-3px);}
+  .to-top svg{width:16px;height:16px;}
+
+  /* ---------- RESPONSIEF ---------- */
+  @media (max-width:1080px){
+    .feature-grid{grid-template-columns:1fr 1fr;}
+    .team-grid{grid-template-columns:1fr 1fr;}
+    .path-grid{grid-template-columns:1fr;}
+    .collection-grid{grid-template-columns:1fr;}
+  }
+  @media (max-width:980px){
+    :root{--gutter:24px;}
+    .nav-top{display:none;}
+    .nav-links{display:none;}
+    .hamburger{display:block;}
+    .nav-right .btn,.nav-call{display:none;}
+    .nav-right{gap:16px;}
+    .nav-inner{grid-template-columns:1fr auto;padding:15px var(--gutter);}
+    .hero-grid{grid-template-columns:1fr;gap:38px;}
+    .hero-visual{order:-1;}
+    .hero-visual .ph{aspect-ratio:16/11;}
+    .hero-badge{left:auto;right:16px;bottom:-18px;max-width:200px;padding:16px 18px;}
+    .stat-grid{grid-template-columns:1fr;gap:22px;}
+    .stat-grid > div{padding-left:0;border-left:none;padding-top:22px;border-top:1px solid var(--line);}
+    .stat-grid > div:first-child{padding-top:0;border-top:none;}
+    .loc-grid{grid-template-columns:1fr;}
+    .footer-grid{grid-template-columns:1fr 1fr;}
+    .two-col{grid-template-columns:1fr;gap:32px;}
+    .test-grid{grid-template-columns:1fr;}
+    .step-list{grid-template-columns:1fr;}
+    .type-grid{grid-template-columns:1fr;}
+    .cause-grid{grid-template-columns:1fr 1fr;}
+    .cause-feature{grid-template-columns:1fr;gap:24px;}
+    .chat-wrap{grid-template-columns:1fr;gap:32px;}
+    .cat-grid{grid-template-columns:1fr 1fr;}
+    .trust-row{grid-template-columns:1fr;gap:24px;}
+    .contact-info-grid{grid-template-columns:1fr;}
+    .book-options{grid-template-columns:1fr;}
+    .form-grid{grid-template-columns:1fr;}
+    .form-row{grid-template-columns:1fr;}
+    .price-card{grid-template-columns:1fr;gap:26px;}
+    .price-tag{text-align:left;}
+    .cta-band{grid-template-columns:1fr;gap:26px;}
+    .split{grid-template-columns:1fr;gap:32px;}
+    .split.reverse .split-visual{order:0;}
+    .sub-hero-split{grid-template-columns:1fr;}
+    .values{grid-template-columns:1fr;}
+    .refund-grid{grid-template-columns:1fr;}
+    .step-row{grid-template-columns:44px 1fr;gap:18px;}
+    .tl-row{grid-template-columns:88px 1fr;gap:20px;}
+    .compare{overflow-x:auto;}
+    .compare table{min-width:620px;}
+    .map-block{aspect-ratio:16/10;}
+  }
+  @media (max-width:620px){
+    .cause-grid{grid-template-columns:1fr;}
+    .cat-grid{grid-template-columns:1fr;}
+    .feature-grid{grid-template-columns:1fr;}
+    .team-grid{grid-template-columns:1fr 1fr;}
+    .footer-grid{grid-template-columns:1fr;gap:34px;}
+    .nav-inner{padding:15px var(--gutter);}
+    .faq summary{font-size:17.5px;padding-right:36px;}
+    .faq .answer{padding-right:20px;}
+    .hero-badge{position:static;margin-top:16px;max-width:none;}
+    .to-top{right:16px;bottom:16px;}
+    .mobile-menu a.m-link{font-size:23px;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{
+      animation-duration:.01ms !important;animation-iteration-count:1 !important;
+      transition-duration:.01ms !important;scroll-behavior:auto !important;
+    }
+    .reveal{opacity:1;transform:none;}
+  }
+
+  @media print{
+    header.site-nav,.to-top,.mobile-menu,footer{display:none;}
+    .page{display:block !important;}
+  }
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main" style="position:absolute;left:-9999px;">Naar inhoud</a>
+
+<header class="site-nav" id="siteNav">
+
+  <div class="nav-top">
+    <div class="nav-top-inner">
+      <span class="places"><i></i>Geel &middot; Antwerpen &middot; Turnhout</span>
+      <span class="util">
+        <span>Ma&ndash;vr 9:00&ndash;18:00 &middot; za 9:00&ndash;16:00</span>
+        <span class="sep"></span>
+        <a href="tel:+3214000000">014 00 00 00</a>
+        <span class="sep"></span>
+        <a href="mailto:info@madena.be">info@madena.be</a>
+      </span>
+    </div>
+  </div>
+
+  <div class="nav-inner">
+    <a href="#" class="logo" data-nav="home"><span class="mark"></span>MADENA</a>
+
+    <nav class="nav-links" aria-label="Hoofdnavigatie">
+      <div class="has-mega">
+        <button class="nav-trigger" id="megaTrigger" aria-expanded="false" aria-controls="megaPanel">
+          Oplossingen
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+
+        <div class="mega" id="megaPanel">
+          <div class="mega-inner">
+            <div>
+              <p class="mega-col-label">Waarvoor u bij ons terechtkunt</p>
+              <div class="mega-list">
+                <a href="#" class="mega-item" data-nav="haarverlies">
+                  <strong>Haarverlies</strong>
+                  <span>Herken de oorzaak en ontdek wat er mogelijk is</span>
+                </a>
+                <a href="#" class="mega-item" data-nav="haarwerken">
+                  <strong>Haarwerken &amp; pruiken</strong>
+                  <span>Maatwerk, confectie en toupets voor mannen</span>
+                </a>
+                <a href="#" class="mega-item" data-nav="hoofdhuid">
+                  <strong>Hoofdhuidverzorging</strong>
+                  <span>Meetbare analyse en een traject op maat</span>
+                </a>
+                <a href="#" class="mega-item" data-nav="oncologie">
+                  <strong>Bij chemo &amp; oncologie</strong>
+                  <span>Rustige begeleiding, inclusief terugbetaling</span>
+                </a>
+                <a href="#" class="mega-item" data-nav="haarwerken">
+                  <strong>Onderhoud &amp; herstel</strong>
+                  <span>Ook voor haarwerken die u elders kocht</span>
+                </a>
+                <a href="#" class="mega-item" data-nav="contact">
+                  <strong>Adviesgesprek</strong>
+                  <span>Vrijblijvend kennismaken, zonder verplichting</span>
+                </a>
+              </div>
+            </div>
+            <div class="mega-aside">
+              <p class="mega-col-label">Weet u het nog niet?</p>
+              <h4>Begin gewoon met een gesprek.</h4>
+              <p>Vertel wat u opmerkt; wij bekijken samen wat zinvol is. U beslist daarna pas, en het kost u niets.</p>
+              <a href="#" class="btn btn-light btn-sm" data-nav="contact">Gesprek plannen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <a href="#" data-nav="over">Over Madena</a>
+      <a href="#" data-nav="contact">Contact</a>
+    </nav>
+
+    <div class="nav-right">
+      <a href="tel:+3214000000" class="nav-call">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.5 2.1L8 9.6a16 16 0 0 0 6 6l1.1-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.7 2z"/></svg>
+        014 00 00 00
+      </a>
+      <a href="#" class="btn btn-primary btn-sm" data-nav="contact">Afspraak maken</a>
+      <button class="hamburger" id="hamburger" aria-label="Menu openen" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#" class="m-link" data-nav="haarverlies">Haarverlies <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  <a href="#" class="m-link" data-nav="haarwerken">Haarwerken &amp; pruiken <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  <a href="#" class="m-link" data-nav="hoofdhuid">Hoofdhuidverzorging <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  <a href="#" class="m-link" data-nav="oncologie">Bij chemo &amp; oncologie <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  <a href="#" class="m-link" data-nav="over">Over Madena <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  <a href="#" class="m-link" data-nav="contact">Contact <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  <div class="m-foot">
+    <a href="#" class="btn btn-primary" data-nav="contact">Afspraak maken</a>
+    <a href="tel:+3214000000" class="btn btn-outline">014 00 00 00 bellen</a>
+    <p class="m-meta">Geel &middot; Antwerpen &middot; Turnhout<br>Ma&ndash;vr 9:00&ndash;18:00, za 9:00&ndash;16:00</p>
+  </div>
+</div>
+
+<div id="main">
+
+<!-- ==================== HOME ==================== -->
+<main class="page active" id="page-home">
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Haarverlies &middot; Hoofdhuid &middot; Haarwerken</p>
+        <h1>Uw haar en hoofdhuid, in <em>vertrouwde</em> handen.</h1>
+        <p class="lead">U hoeft niet zelf uit te zoeken welke oplossing bij uw situatie past. Wij luisteren naar uw verhaal, brengen uw haar en hoofdhuid in kaart en begeleiden u naar de juiste aanpak &mdash; in uw eigen tempo.</p>
+        <div class="hero-cta">
+          <a href="#" class="btn btn-primary" data-nav="contact">Plan een gesprek <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a href="#vertrekpunt" class="btn btn-outline">Waar begin ik?</a>
+        </div>
+        <div class="hero-meta">
+          <span class="dots"><i></i><i></i><i></i><i></i></span>
+          <span>Een team van specialisten, drie vestigingen in de Kempen en Antwerpen</span>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="ph"><span class="ph-label top">Madena Geel &middot; adviesruimte</span></div>
+        <div class="hero-badge">
+          <div class="n">25 jaar</div>
+          <div class="t">ervaring met haarwerken, pruiken en hoofdhuidzorg</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="stat-bar">
+    <div class="container stat-grid">
+      <div class="reveal"><div class="num">Eigen atelier</div><div class="lbl">Ontwerp, herstel en onderhoud in eigen huis</div></div>
+      <div class="reveal"><div class="num">3 vestigingen</div><div class="lbl">Geel, Antwerpen en Turnhout</div></div>
+      <div class="reveal"><div class="num">Eén dossier</div><div class="lbl">Uw traject volgt u mee naar elke locatie</div></div>
+    </div>
+  </div>
+
+  <section id="vertrekpunt">
+    <div class="container">
+      <div class="head-row">
+        <div class="sec-head">
+          <p class="eyebrow">Waar begint u?</p>
+          <h2>Kies uw vertrekpunt.</h2>
+          <p>Drie wegen, één team. Weet u het nog niet? Begin gerust met een gesprek &mdash; wij wijzen u de juiste richting.</p>
+        </div>
+        <a href="#" class="link-arrow" data-nav="contact">Liever meteen bellen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <div class="path-grid">
+        <div class="path-card light reveal">
+          <p class="eyebrow">Verzorging</p>
+          <h3>Ik wil de conditie van mijn haar en hoofdhuid verbeteren</h3>
+          <p>Een hoofdhuid in evenwicht is de basis voor sterk haar. Meetbare analyse en verzorging met La Biosthétique, afgestemd op uw resultaat.</p>
+          <a href="#" class="link-arrow" data-nav="hoofdhuid">Naar hoofdhuidverzorging <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+        <div class="path-card dark reveal">
+          <p class="eyebrow">Haarverlies</p>
+          <h3>Ik zoek een oplossing voor mijn haarverlies</h3>
+          <p>Haarwerken, pruiken of een eerste advies op maat. Wij begeleiden u stap voor stap naar de juiste keuze, zonder druk.</p>
+          <a href="#" class="link-arrow invert" data-nav="haarverlies">Herken uw situatie <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+        <div class="path-card light reveal">
+          <p class="eyebrow">Oncologie</p>
+          <h3>Ik sta voor of in een chemobehandeling</h3>
+          <p>Een aparte, rustige begeleiding &mdash; het liefst nog vóór uw eerste behandeling. Inclusief hulp bij het voorschrift en de terugbetaling.</p>
+          <a href="#" class="link-arrow" data-nav="oncologie">Bekijk deze begeleiding <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-off">
+    <div class="container">
+      <div class="sec-head">
+        <p class="eyebrow">Waarom Madena</p>
+        <h2>Van eerste advies tot opvolging: één team regelt het voor u.</h2>
+        <p>U hoeft niet zelf uit te zoeken welke oplossing bij u past, of waar u terechtkunt voor aanpassingen en onderhoud. Met een eigen collectie en een eigen atelier houden wij het volledige traject binnen Madena.</p>
+      </div>
+      <div class="feature-grid">
+        <div class="feature-card reveal">
+          <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z"/><circle cx="12" cy="9" r="2.4"/></svg></div>
+          <h4>Specialisten in hun vak</h4>
+          <p>Ons team werkt elke dag met haar, hoofdhuid en haarwerken. Voor ons is dat geen bijkomstigheid maar het vak zelf, met binnen het team elk een eigen specialisatie.</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
+          <h4>Een eigen collectie</h4>
+          <p>Madena ontwerpt een eigen collectie vanuit 25 jaar praktijkervaring. Waar nodig vullen we aan met confectiehaarwerken uit binnen- en buitenland, geselecteerd door onze eigen specialisten.</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div>
+          <h4>Een eigen atelier</h4>
+          <p>Wij ontwerpen, herstellen en onderhouden haarwerken in eigen huis. Zo houden we kwaliteit én levertijd volledig in eigen hand.</p>
+          <div class="badge-made"><span class="dot">🇧🇪</span> Atelier in Antwerpen</div>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 1 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg></div>
+          <h4>Wij weten wie u bent</h4>
+          <p>Uw dossier, voorkeuren en traject blijven bewaard doorheen elk bezoek. U begint nooit opnieuw bij nul, ongeacht welke vestiging u bezoekt.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-dark testimonial">
+    <div class="container">
+      <blockquote>&ldquo;Ik durfde nauwelijks nog buiten te komen. Bij Madena kreeg ik niet alleen mijn haar terug, maar ook mijn vertrouwen.&rdquo;</blockquote>
+      <cite>Klant &middot; Madena Geel</cite>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="split">
+        <div class="split-visual reveal"><div class="ph ph-sage"><span class="ph-label">Het atelier</span></div></div>
+        <div class="split-copy reveal">
+          <p class="eyebrow">Het atelier</p>
+          <h2>Waar een haarwerk uw haarwerk wordt.</h2>
+          <p>Een haarwerk uit de doos past zelden meteen. In ons eigen atelier passen we de kap aan uw hoofdomtrek aan, knippen we het model bij en stemmen we de kleur af op wat u gewend bent.</p>
+          <p>Daardoor blijft ook het onderhoud bij ons: wassen, herstellen, opnieuw knopen of een nieuwe kleurgang. U hoeft nergens anders te zijn.</p>
+          <div class="facts">
+            <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><span>Maatwerk op uw hoofdomtrek, ook bij een gevoelige hoofdhuid</span></div>
+            <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><span>Herstellingen en herknoping in eigen huis, zonder verzendtijd</span></div>
+            <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><span>Ook voor haarwerken die u elders kocht</span></div>
+          </div>
+          <div style="margin-top:30px;">
+            <a href="#" class="link-arrow" data-nav="haarwerken">Bekijk haarwerken &amp; pruiken <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-off">
+    <div class="container">
+      <div class="head-row">
+        <div class="sec-head">
+          <p class="eyebrow">Drie vestigingen in Vlaanderen</p>
+          <h2>Altijd een Madena in de buurt.</h2>
+        </div>
+        <a href="#" class="link-arrow" data-nav="contact">Alle openingsuren <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <div class="loc-grid">
+        <div class="loc-card reveal">
+          <div class="ph"><span class="ph-label">Geel</span></div>
+          <div class="loc-body">
+            <h4>Geel</h4>
+            <p class="addr">J.-B. Stessensstraat 1, 2440 Geel</p>
+            <p class="hrs">Ma&ndash;vr 9:00&ndash;18:00 &middot; za 9:00&ndash;16:00</p>
+            <a href="#" class="link-arrow" data-nav="contact">Bekijk locatie <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </div>
+        <div class="loc-card reveal">
+          <div class="ph"><span class="ph-label">Antwerpen</span></div>
+          <div class="loc-body">
+            <h4>Antwerpen</h4>
+            <p class="addr">Plantinkaai 18, 2000 Antwerpen</p>
+            <p class="hrs">Ma&ndash;vr 9:00&ndash;18:00 &middot; za 9:00&ndash;16:00</p>
+            <a href="#" class="link-arrow" data-nav="contact">Bekijk locatie <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </div>
+        <div class="loc-card reveal">
+          <div class="ph"><span class="ph-label">Turnhout</span></div>
+          <div class="loc-body">
+            <h4>Turnhout</h4>
+            <p class="addr">Grote Markt 12, 2300 Turnhout</p>
+            <p class="hrs">Ma&ndash;vr 9:00&ndash;18:00 &middot; za 9:00&ndash;16:00</p>
+            <a href="#" class="link-arrow" data-nav="contact">Bekijk locatie <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tight">
+    <div class="container">
+      <div class="cta-band reveal">
+        <div>
+          <h2>Nog geen idee wat u nodig heeft?</h2>
+          <p>Dat hoeft ook niet. Kom langs voor een vrijblijvend adviesgesprek &mdash; we bekijken samen wat er speelt en wat zinvol is. U beslist daarna pas.</p>
+        </div>
+        <div class="actions">
+          <a href="#" class="btn btn-light" data-nav="contact">Adviesgesprek plannen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a href="tel:+3214000000" class="btn btn-outline-light">014 00 00 00</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ==================== HAARWERKEN & PRUIKEN ==================== -->
+<main class="page" id="page-haarwerken">
+
+  <section class="sub-hero">
+    <div class="container">
+      <div class="sub-hero-split">
+        <div>
+          <div class="crumb"><a href="#" data-nav="home">Home</a><span>/</span>Haarwerken &amp; pruiken</div>
+          <p class="eyebrow">Haarwerken &middot; Pruiken &middot; Toupets</p>
+          <h1>Een haarwerk dat niemand opmerkt. Behalve u.</h1>
+          <p class="lead">Van een volledige pruik tot een discrete haaraanvulling: wij zoeken samen met u naar wat past bij uw hoofdhuid, uw gezicht en uw dagelijks leven. Passen kan altijd vrijblijvend.</p>
+          <div class="sub-hero-cta">
+            <a href="#" class="btn btn-primary" data-nav="contact">Vrijblijvend passen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a href="#traject" class="btn btn-outline">Hoe verloopt het?</a>
+          </div>
+        </div>
+        <div class="reveal"><div class="ph"><span class="ph-label">Pasruimte &middot; Madena Antwerpen</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="sec-head">
+        <p class="eyebrow">Onze collecties</p>
+        <h2>Drie lijnen, één maatstaf.</h2>
+        <p>Welke lijn u ook kiest &mdash; alles wordt in ons atelier op maat gebracht voordat u ermee naar huis gaat.</p>
+      </div>
+      <div class="collection-grid">
+        <div class="collection-card reveal">
+          <div class="ph"><span class="ph-label">Signature</span></div>
+          <div class="collection-body">
+            <p class="tagline">Volledig maatwerk</p>
+            <h4>Madena Signature</h4>
+            <p>Handgeknoopt op een kap die naar uw hoofdomtrek wordt gemaakt. Voor wie het haarwerk dagelijks draagt, of een gevoelige of littekenrijke hoofdhuid heeft.</p>
+            <dl>
+              <dt>Materiaal</dt><dd>Echt haar</dd>
+              <dt>Levertijd</dt><dd>6 tot 10 weken</dd>
+              <dt>Passen</dt><dd>Drie momenten</dd>
+            </dl>
+          </div>
+        </div>
+        <div class="collection-card reveal">
+          <div class="ph ph-sage"><span class="ph-label">Essentials</span></div>
+          <div class="collection-body">
+            <p class="tagline">Confectie, op maat afgewerkt</p>
+            <h4>Madena Essentials</h4>
+            <p>Zorgvuldig geselecteerde modellen uit binnen- en buitenland, die wij bijknippen en aanpassen. Sneller beschikbaar, en vaak de beste start als u nog zoekt.</p>
+            <dl>
+              <dt>Materiaal</dt><dd>Echt haar of mix</dd>
+              <dt>Levertijd</dt><dd>1 tot 3 weken</dd>
+              <dt>Passen</dt><dd>Direct in de winkel</dd>
+            </dl>
+          </div>
+        </div>
+        <div class="collection-card reveal">
+          <div class="ph ph-green"><span class="ph-label">Toupets</span></div>
+          <div class="collection-body">
+            <p class="tagline">Voor mannen</p>
+            <h4>Haaraanvulling &amp; toupet</h4>
+            <p>Een gedeeltelijke aanvulling die aansluit op uw eigen haar, met een haarlijn die er natuurlijk uitziet. Discreet aangemeten in een aparte ruimte.</p>
+            <dl>
+              <dt>Materiaal</dt><dd>Echt haar</dd>
+              <dt>Levertijd</dt><dd>4 tot 8 weken</dd>
+              <dt>Onderhoud</dt><dd>Om de 4 weken</dd>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-off">
+    <div class="container">
+      <div class="sec-head">
+        <p class="eyebrow">Materiaalkeuze</p>
+        <h2>Echt haar, synthetisch of een mix?</h2>
+        <p>Er is geen beste keuze, alleen een keuze die past bij hoe vaak u het draagt en hoeveel tijd u eraan wil besteden. Dit zijn de verschillen zonder omwegen.</p>
+      </div>
+      <div class="compare reveal">
+        <table>
+          <thead>
+            <tr><th scope="col">&nbsp;</th><th scope="col">Echt haar</th><th scope="col">Synthetisch</th><th scope="col">Mix</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Uitstraling</th>
+              <td>Het meest natuurlijk, ook van dichtbij en in fel licht.</td>
+              <td>Natuurlijk op afstand, met een lichte glans van dichtbij.</td>
+              <td>Zit tussen beide in, afhankelijk van de verhouding.</td>
+            </tr>
+            <tr>
+              <th scope="row">Stylen</th>
+              <td>Föhnen, krullen en steilen zoals uw eigen haar.</td>
+              <td>Model zit vast in het haar en komt na wassen terug.</td>
+              <td>Beperkt stylebaar, op lage temperatuur.</td>
+            </tr>
+            <tr>
+              <th scope="row">Onderhoud</th>
+              <td>Vraagt tijd: wassen, drogen en in model brengen.</td>
+              <td>Het minste werk. Uitwassen en laten drogen volstaat.</td>
+              <td>Gemiddeld.</td>
+            </tr>
+            <tr>
+              <th scope="row">Levensduur</th>
+              <td>Circa 1 tot 2 jaar bij dagelijks dragen.</td>
+              <td>Circa 6 tot 12 maanden bij dagelijks dragen.</td>
+              <td>Circa 9 tot 15 maanden.</td>
+            </tr>
+            <tr>
+              <th scope="row">Past bij u als</th>
+              <td>U het dagelijks draagt en zelf wil kunnen stylen.</td>
+              <td>U weinig tijd wil besteden of een tweede haarwerk zoekt.</td>
+              <td>U natuurlijkheid wil, maar niet elke ochtend werk.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+        <span>Twijfelt u? Veel klanten starten met een confectiemodel en kiezen pas bij een tweede haarwerk voor volledig maatwerk. Dat is een prima volgorde.</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="traject">
+    <div class="container">
+      <div class="sec-head">
+        <p class="eyebrow">Het traject</p>
+        <h2>Van eerste gesprek tot thuis dragen.</h2>
+        <p>Vijf stappen, in uw tempo. U kunt op elk moment nog terug of iets anders kiezen.</p>
+      </div>
+      <div class="steps">
+        <div class="step-row reveal">
+          <div class="idx">01</div>
+          <div class="body"><h4>Kennismaking en advies</h4><p>We bekijken uw hoofdhuid, bespreken uw haarverlies en wat u gewend bent. Zonder verplichting en zonder tijdsdruk. Wij zeggen het ook wanneer een haarwerk (nog) niet nodig is.</p></div>
+        </div>
+        <div class="step-row reveal">
+          <div class="idx">02</div>
+          <div class="body"><h4>Passen en vergelijken</h4><p>U past verschillende modellen, lengtes en kleuren. Zo voelt u het verschil in plaats van het te moeten voorstellen. Neem gerust iemand mee.</p></div>
+        </div>
+        <div class="step-row reveal">
+          <div class="idx">03</div>
+          <div class="body"><h4>Opmeten en kleurbepaling</h4><p>We nemen uw hoofdomtrek op en stemmen de kleur af op uw eigen haar of op een foto van vroeger. Bij maatwerk maken we een afdruk van de hoofdvorm.</p></div>
+        </div>
+        <div class="step-row reveal">
+          <div class="idx">04</div>
+          <div class="body"><h4>Afwerking in het atelier</h4><p>De kap wordt aangepast, het model bijgeknipt en de haarlijn verfijnd. Dit is de stap die het verschil maakt tussen een pruik en úw haarwerk.</p></div>
+        </div>
+        <div class="step-row reveal">
+          <div class="idx">05</div>
+          <div class="body"><h4>Afhalen en leren dragen</h4><p>We tonen u hoe u het haarwerk opzet, wast en bewaart, en plannen meteen uw eerste onderhoudsbeurt in. Vragen achteraf? U belt gewoon.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-off">
+    <div class="container split reverse">
+      <div class="split-visual reveal"><div class="ph"><span class="ph-label">Onderhoud &amp; herstel</span></div></div>
+      <div class="split-copy reveal">
+        <p class="eyebrow">Onderhoud &amp; herstel</p>
+        <h2>Een haarwerk gaat langer mee met de juiste zorg.</h2>
+        <p>Haarwerken verslijten vooral aan de kap en de haarlijn, precies de plekken die u zelf moeilijk kan herstellen. Wij doen dat in eigen huis, zonder dat uw haarwerk wekenlang op reis moet.</p>
+        <div class="facts">
+          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><span>Professioneel wassen en opnieuw in model brengen</span></div>
+          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><span>Herknopen van dunner geworden zones</span></div>
+          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><span>Vervangen van elastiek, clips of tape</span></div>
+          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><span>Bijkleuren of een volledige kleurgang</span></div>
+        </div>
+        <div style="margin-top:30px;">
+          <a href="#" class="btn btn-outline" data-nav="contact">Onderhoudsbeurt inplannen</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="sec-head">
+        <p class="eyebrow">Veelgestelde vragen</p>
+        <h2>Wat mensen ons het vaakst vragen.</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>Ziet men dat ik een haarwerk draag?</summary>
+          <div class="answer"><p>Dat is bijna altijd de eerste vraag. Het antwoord hangt af van de haarlijn en de pasvorm, niet van de prijs. Een goed aangepaste kap en een verfijnde haarlijn maken meer verschil dan het duurste haar.</p><p>Daarom werken wij nooit met een model rechtstreeks uit de doos: alles wordt eerst in het atelier aangepast.</p></div>
+        </details>
+        <details>
+          <summary>Kan ik ermee slapen, sporten of zwemmen?</summary>
+          <div class="answer"><p>Slapen met een haarwerk kan, al raden we het af voor uw beste exemplaar, omdat het sneller verslijt. Voor sport en zwemmen bestaan er stevigere bevestigingen en aparte modellen. We bespreken dit vooraf, zodat uw keuze bij uw leven past.</p></div>
+        </details>
+        <details>
+          <summary>Hoeveel kost een haarwerk?</summary>
+          <div class="answer"><p>De prijs hangt af van het materiaal, de kap en de mate van maatwerk. Confectiemodellen liggen aanzienlijk lager dan volledig handgeknoopt maatwerk. U krijgt altijd een concrete prijs vóór er iets besteld wordt &mdash; nooit achteraf een verrassing.</p><p>Bij haarverlies door een medische oorzaak is er vaak een tegemoetkoming van uw ziekenfonds. Wij helpen u met het voorschrift en de aanvraag.</p></div>
+        </details>
+        <details>
+          <summary>Ik kocht mijn haarwerk elders. Kan ik toch bij u terecht?</summary>
+          <div class="answer"><p>Ja. Ons atelier onderhoudt en herstelt ook haarwerken die niet bij ons gekocht zijn. Breng het gerust mee naar een eerste afspraak, dan bekijken we samen wat er nog mogelijk is.</p></div>
+        </details>
+        <details>
+          <summary>Hoe lang duurt een eerste afspraak?</summary>
+          <div class="answer"><p>Reken op ongeveer een uur. We nemen bewust ruim de tijd, zodat u niets moet beslissen terwijl er iemand staat te wachten. U mag altijd iemand meebrengen.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="tight">
+    <div class="container">
+      <div class="cta-band reveal">
+        <div>
+          <h2>Kom vrijblijvend passen.</h2>
+          <p>Niets beslissen, gewoon eens voelen en zien. In een aparte ruimte, met de deur dicht, en zonder dat er iets van u verwacht wordt.</p>
+        </div>
+        <div class="actions">
+          <a href="#" class="btn btn-light" data-nav="contact">Afspraak maken <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a href="#" class="btn btn-outline-light" data-nav="oncologie">Bij chemo of oncologie</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ==================== HOOFDHUIDVERZORGING ==================== -->
+<main class="page" id="page-hoofdhuid">
+
+  <section class="sub-hero">
+    <div class="container">
+      <div class="sub-hero-inner">
+        <div class="crumb"><a href="#" data-nav="home">Home</a><span>/</span>Hoofdhuidverzorging</div>
+        <p class="eyebrow">Hoofdhuidverzorging &middot; La Biosthétique</p>
+        <h1>Een gezonde hoofdhuid, de basis voor sterk haar.</h1>
+        <p class="lead">Wij meten de toestand van uw hoofdhuid met twee testen van La Biosthétique. Geen gokwerk en geen standaardpakket, maar een advies dat op uw eigen meetresultaat gebouwd is.</p>
+        <div class="sub-hero-cta">
+          <a href="#" class="btn btn-primary" data-nav="contact">Boek uw hoofdhuidanalyse <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a href="#analyse-vervolg" class="btn btn-outline">Wat er na de analyse volgt</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container two-col">
+      <div>
+        <p class="eyebrow" style="margin-bottom:18px;">Onze partner</p>
+        <h2 style="font-size:clamp(26px,2.8vw,34px);">Waarom wij met La Biosthétique werken.</h2>
+      </div>
+      <div>
+        <p class="quote-mark">La Biosthétique werd in 1948 in Parijs opgericht door apotheker Marcel Combes. De naam komt van &laquo;bios&raquo;, leven, en &laquo;esthétique&raquo;, schoonheid &mdash; en dat is nog altijd het uitgangspunt.</p>
+        <p>Wij kozen bewust voor deze partner omdat de producten zijn opgebouwd rond natuurlijke, actieve ingrediënten in plaats van agressieve synthetische stoffen. Er wordt zorgvuldig gewerkt, zowel in de analyse als in de behandeling zelf.</p>
+        <p>De analyse en de behandelingen worden uitgevoerd door onze eigen specialisten, opgeleid door La Biosthétique. Zij interpreteren uw resultaten, lichten ze in begrijpelijke taal toe en stellen samen met u het traject op.</p>
+        <div class="mini-stats">
+          <div><div class="num">1948</div><div class="lbl">Opgericht in Parijs</div></div>
+          <div><div class="num">25+ jaar</div><div class="lbl">Ervaring met dit merk</div></div>
+          <div><div class="num">Selectief</div><div class="lbl">Enkel via geselecteerde partners</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-off">
+    <div class="container">
+      <div class="sec-head">
+        <p class="eyebrow">Analyse op maat</p>
+        <h2>Twee testen die uw hoofdhuid meetbaar maken.</h2>
+        <p>Samen duren ze ongeveer twintig minuten. U ziet de resultaten meteen op het scherm en krijgt ze mee naar huis.</p>
+      </div>
+      <div class="test-grid">
+        <div class="test-card reveal">
+          <div class="test-num">01</div>
+          <h4>Hoeveel vocht heeft mijn hoofdhuid nodig?</h4>
+          <p>Wij meten het vochtgehalte van uw hoofdhuid tot op de cel nauwkeurig. Zo weten we of ze te droog, te vet of net in balans is, en welke verzorging daadwerkelijk nodig is.</p>
+        </div>
+        <div class="test-card reveal">
+          <div class="test-num">02</div>
+          <h4>Is er roos, en van welk type?</h4>
+          <p>Niet elke roos is dezelfde. We brengen in kaart of het om een droge, vette of gevoelige hoofdhuid gaat, zodat de behandeling op de oorzaak inspeelt en niet enkel op het symptoom.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <p class="eyebrow" style="margin-bottom:26px;">Wat het kost</p>
+      <div class="price-card reveal">
+        <div>
+          <h3>Uw tweede meting is gratis.</h3>
+          <p>Bij uw eerste analyse betaalt u eenmalig &euro;&nbsp;50. Komt u nadien terug om uw vooruitgang op te volgen? Dan is die tweede meting volledig gratis, zodat u zwart op wit ziet of het traject werkt.</p>
+        </div>
+        <div class="price-tag">
+          <div class="amt">&euro; 50</div>
+          <div class="sub">eenmalig &middot; eerste analyse</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-off" id="analyse-vervolg">
+    <div class="container">
+      <div class="sec-head">
+        <p class="eyebrow">Na de analyse</p>
+        <h2>Wat er met uw resultaat gebeurt.</h2>
+        <p>De meting is geen doel op zich. Dit is wat we ermee doen.</p>
+      </div>
+      <div class="step-list">
+        <div class="step-item reveal">
+          <div class="step-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></div>
+          <div><h4>Verdeling van vocht</h4><p>We stellen vast hoe vocht zich over uw hoofdhuid verdeelt en waar bijsturing nodig is.</p></div>
+        </div>
+        <div class="step-item reveal">
+          <div class="step-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></div>
+          <div><h4>Bescherming van de huidbarrière</h4><p>We bekijken hoe goed uw hoofdhuid beschermd is tegen invloeden van buitenaf.</p></div>
+        </div>
+        <div class="step-item reveal">
+          <div class="step-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></div>
+          <div><h4>Routine voor thuis</h4><p>Op basis van de resultaten stellen we een verzorging samen die u thuis kan verderzetten, met duidelijke uitleg over volgorde en frequentie.</p></div>
+        </div>
+        <div class="step-item reveal">
+          <div class="step-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></div>
+          <div><h4>Bijsturing bij de tweede meting</h4><p>Werkt iets niet zoals verwacht, dan passen we het traject aan in plaats van hetzelfde te blijven herhalen.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="sec-head">
+        <p class="eyebrow">Twee veelvoorkomende types</p>
+        <h2>Niet elke hoofdhuid vraagt hetzelfde.</h2>
+      </div>
+      <div class="type-grid">
+        <div class="type-card reveal">
+          <h4>Droge hoofdhuid</h4>
+          <p>Trekkerig, gevoelig en soms met zichtbare schilfering. Vraagt om voedende, herstellende verzorging die de beschermlaag opbouwt zonder te verzwaren.</p>
+          <ul>
+            <li>Jeuk die toeneemt na het wassen</li>
+            <li>Fijne, witte schilfers</li>
+            <li>Gevoelig bij borstelen of föhnen</li>
+          </ul>
+        </div>
+        <div class="type-card reveal">
+          <h4>Vette hoofdhuid</h4>
+          <p>Snel vet aanvoelend haar aan de wortel, vaak samen met vette roos. Vraagt om een regulerende aanpak die de talgproductie weer in balans brengt.</p>
+          <ul>
+            <li>Haar dat na één dag al plat valt</li>
+            <li>Gelige, plakkerige schilfers</li>
+            <li>Vaker wassen helpt maar kort</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-off">
+    <div class="container">
+      <div class="sec-head">
+        <p class="eyebrow">Veelgestelde vragen</p>
+        <h2>Over de analyse en het traject.</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>Moet ik mijn haar wassen voor de analyse?</summary>
+          <div class="answer"><p>Liever niet op de dag zelf. Kom met haar dat één tot twee dagen niet gewassen is: dan meten we de natuurlijke toestand van uw hoofdhuid en niet het effect van uw shampoo.</p></div>
+        </details>
+        <details>
+          <summary>Ben ik verplicht om producten te kopen?</summary>
+          <div class="answer"><p>Nee. De analyse staat op zichzelf. U krijgt uw resultaten en het advies mee, en beslist zelf of en wanneer u ermee aan de slag gaat.</p></div>
+        </details>
+        <details>
+          <summary>Wanneer zie ik resultaat?</summary>
+          <div class="answer"><p>Voor de hoofdhuid zelf merken de meeste mensen na vier tot zes weken verschil in jeuk, schilfering of vetheid. Haargroei volgt trager, omdat de haarcyclus nu eenmaal in maanden werkt en niet in weken.</p></div>
+        </details>
+        <details>
+          <summary>Helpt dit ook bij haarverlies?</summary>
+          <div class="answer"><p>Soms wel, soms niet. Een hoofdhuid in evenwicht geeft haar de beste kans, maar bij erfelijk of hormonaal haarverlies is verzorging alleen niet voldoende. We zeggen u eerlijk in welke categorie uw situatie valt.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="tight">
+    <div class="container">
+      <div class="cta-band reveal">
+        <div>
+          <h2>Begin met weten waar u staat.</h2>
+          <p>Twintig minuten meten geeft meer duidelijkheid dan maanden proberen. Uw tweede meting is bovendien gratis.</p>
+        </div>
+        <div class="actions">
+          <a href="#" class="btn btn-light" data-nav="contact">Analyse boeken <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ==================== HAARVERLIES ==================== -->
+<main class="page" id="page-haarverlies">
+
+  <section class="sub-hero dark">
+    <div class="container">
+      <div class="sub-hero-inner">
+        <div class="crumb"><a href="#" data-nav="home">Home</a><span>/</span>Haarverlies</div>
+        <p class="eyebrow">Waarom het gebeurt</p>
+        <h1>Wat is de oorzaak van uw haarverlies?</h1>
+        <p class="lead">Haarverlies kent uiteenlopende oorzaken. In meer dan 25 jaar hebben wij vrijwel elke situatie al gezien. Onze specialisten nemen rustig de tijd om naar uw verhaal te luisteren en samen met u de juiste weg te bepalen.</p>
+        <div class="sub-hero-cta">
+          <a href="#" class="btn btn-light" data-nav="contact">Vrijblijvend adviesgesprek <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a href="#oorzaken" class="btn btn-outline-light">Herken uw situatie</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="oorzaken">
+    <div class="container">
+      <div class="sec-head">
+        <p class="eyebrow">Herken de situatie</p>
+        <h2>Waar komt uw haarverlies vandaan?</h2>
+        <p>Deze zes komen het vaakst voor. Herkent u er niets in, dan is dat geen probleem &mdash; we bekijken het samen.</p>
+      </div>
+      <div class="cause-grid">
+        <div class="cause-card reveal"><h4>Hormonen</h4><p>Schommelingen door leeftijd, zwangerschap of overgang die het haargroeiproces beïnvloeden.</p></div>
+        <div class="cause-card reveal"><h4>Erfelijk</h4><p>Erfelijke haaruitval, vaak geleidelijk en met een herkenbaar patroon binnen de familie.</p></div>
+        <div class="cause-card reveal"><h4>Na een operatie of behandeling</h4><p>Tijdelijk haarverlies als reactie van het lichaam op een medische ingreep.</p></div>
+        <div class="cause-card reveal"><h4>Stress of dieet</h4><p>Een periode van spanning, vermoeidheid of een streng dieet kan de haarcyclus verstoren.</p></div>
+        <div class="cause-card reveal"><h4>Kale plekken (alopecia)</h4><p>Plaatselijke haaruitval, soms plots opkomend, met een aanpak die per situatie verschilt.</p></div>
+        <div class="cause-card reveal"><h4>Hoofdhuid, littekens of medicatie</h4><p>Littekenweefsel of bepaalde medicatie kan de haargroei op die plek blijvend beïnvloeden.</p></div>
+      </div>
+      <div class="cause-feature reveal">
+        <div>
+          <h4>Tijdens of na een chemobehandeling</h4>
+          <p>Een aparte, invoelende begeleiding voor wie tijdens of na chemotherapie een haarwerk of pruik zoekt &mdash; inclusief hulp bij het voorschrift en de terugbetaling.</p>
+        </div>
+        <a href="#" class="btn btn-light" data-nav="oncologie">Lees hoe wij begeleiden <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <p style="margin-top:32px;max-width:660px;">Wij stellen pas een haarwerk voor wanneer dat ook echt de beste oplossing is. Bij sommige oorzaken is een haarwerk helemaal niet nodig en biedt een verzorgingstraject al voldoende soelaas.</p>
+    </div>
+  </section>
+
+  <section class="section-off">
+    <div class="container chat-wrap">
+      <div>
+        <p class="eyebrow" style="margin-bottom:20px;">Twijfelt u?</p>
+        <h2 style="font-size:clamp(26px,2.8vw,34px);">Beschrijf gewoon wat u opmerkt.</h2>
+        <p style="margin-top:20px;">Herkent u uw situatie niet, of weet u niet waar te beginnen? Beschrijf in uw eigen woorden wat u opmerkt aan uw haar of hoofdhuid. Onze assistent denkt met u mee en verwijst u door naar de juiste specialist of pagina &mdash; volledig vrijblijvend.</p>
+        <p style="margin-top:16px;font-size:14px;color:var(--sage-dark);">Liever een mens aan de lijn? Bel gerust 014 00 00 00.</p>
+      </div>
+      <div class="chat-card reveal">
+        <div class="chat-head">
+          <div class="chat-dot">M</div>
+          <div><strong>Madena assistent</strong><span>Meestal binnen enkele seconden</span></div>
+        </div>
+        <div class="chat-bubble">Hallo! Ik help u graag verder. Kan u kort beschrijven wat u opmerkt aan uw haar of hoofdhuid?</div>
+        <div class="chat-bubble user">Ik verlies sinds een paar maanden opvallend veel haar bij het wassen.</div>
+        <div class="chat-bubble">Dat kan verschillende oorzaken hebben. Een gesprek met onze hoofdhuidspecialist geeft hier het meeste duidelijkheid &mdash; zal ik een afspraak voorstellen?</div>
+        <div class="chat-input">
+          <input type="text" placeholder="Typ uw vraag..." aria-label="Typ uw vraag">
+          <button aria-label="Verstuur"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 21l21-9L2 3v7l15 2-15 2z"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="sec-head">
+        <p class="eyebrow">Zelf verderkijken</p>
+        <h2>Weet u al wat u zoekt?</h2>
+      </div>
+      <div class="cat-grid">
+        <a href="#" class="cat-card" data-nav="haarwerken"><span>Haarwerken &amp; pruiken</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="#" class="cat-card" data-nav="hoofdhuid"><span>Hoofdhuidverzorging</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="#" class="cat-card" data-nav="haarwerken"><span>Toupet voor mannen</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="#" class="cat-card" data-nav="haarwerken"><span>Onderhoud &amp; herstel</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="#" class="cat-card" data-nav="oncologie"><span>Hoofddoeken &amp; mutsen</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="#" class="cat-card" data-nav="hoofdhuid"><span>Verzorging &amp; producten</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-off">
+    <div class="container">
+      <div class="sec-head">
+        <p class="eyebrow">Onze aanpak</p>
+        <h2>Rustig, persoonlijk en zonder druk.</h2>
+      </div>
+      <div class="trust-row">
+        <div class="trust-item reveal">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>
+          <div><h4>Vrijblijvend eerste contact</h4><p>Een eerste kennismaking kan telefonisch of via de assistent, zonder verplichting.</p></div>
+        </div>
+        <div class="trust-item reveal">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l3 7h7l-5.5 4.5L18.5 21 12 16.5 5.5 21l2-7.5L2 9h7z"/></svg></div>
+          <div><h4>Op maat gemaakt</h4><p>Elk advies en elk haarwerk wordt afgestemd op uw situatie, niet op een standaardformule.</p></div>
+        </div>
+        <div class="trust-item reveal">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-4.35-9.5-8.5C.7 8.7 2.3 5 6 5c2 0 3.4 1.1 4 2 .6-.9 2-2 4-2 3.7 0 5.3 3.7 3.5 7.5C19 16.65 12 21 12 21z"/></svg></div>
+          <div><h4>In vertrouwen</h4><p>Een discrete ruimte waar u in uw eigen tempo vragen kan stellen en beslissingen kan nemen.</p></div>
+        </div>
+      </div>
+      <div style="margin-top:42px;">
+        <a href="#" class="btn btn-primary" data-nav="contact">Plan uw adviesgesprek <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ==================== ONCOLOGIE / CHEMO ==================== -->
+<main class="page" id="page-oncologie">
+
+  <section class="sub-hero">
+    <div class="container">
+      <div class="sub-hero-split">
+        <div>
+          <div class="crumb"><a href="#" data-nav="home">Home</a><span>/</span>Bij chemo &amp; oncologie</div>
+          <p class="eyebrow">Begeleiding bij chemotherapie</p>
+          <h1>U hoeft dit er niet ook nog bij te regelen.</h1>
+          <p class="lead">Wie een behandeling voor de boeg heeft, heeft al genoeg aan het hoofd. Wij nemen het zoeken, passen en papierwerk van u over &mdash; in een aparte ruimte, op een moment dat het u past.</p>
+          <div class="sub-hero-cta">
+            <a href="#" class="btn btn-primary" data-nav="contact">Afspraak in alle rust <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a href="tel:+3214000000" class="btn btn-outline">014 00 00 00</a>
+          </div>
+        </div>
+        <div class="reveal"><div class="ph ph-sage"><span class="ph-label">Aparte adviesruimte</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="split">
+        <div class="split-copy reveal">
+          <p class="eyebrow">Het belangrijkste advies</p>
+          <h2>Kom bij voorkeur vóór uw eerste behandeling.</h2>
+          <p>Dat klinkt vroeg, en dat is het ook. Maar het is het beste moment: uw eigen haar is er dan nog. Wij kunnen de kleur, de val en de lengte dan rechtstreeks aflezen in plaats van te werken met een foto of een herinnering.</p>
+          <p>Bovendien heeft u dan de tijd om rustig te kiezen. Wie pas komt wanneer het haar al uitvalt, moet vaak beslissen op een moment dat het emotioneel het zwaarst weegt.</p>
+          <p>Kon u niet eerder komen? Dat is geen probleem. Breng dan een foto mee van hoe u uw haar droeg &mdash; ook daarmee komen we ver.</p>
+        </div>
+        <div class="split-visual reveal"><div class="ph"><span class="ph-label">Kleurbepaling</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-off">
+    <div class="container">
+      <div class="sec-head">
+        <p class="eyebrow">Wat u kan verwachten</p>
+        <h2>Een afspraak die anders verloopt dan gewoonlijk.</h2>
+        <p>We plannen deze afspraken bewust ruimer in en, indien u dat wenst, buiten de drukste uren.</p>
+      </div>
+      <div class="trust-row">
+        <div class="trust-item reveal">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+          <div><h4>Achter een gesloten deur</h4><p>Een aparte ruimte, niet in de winkel. Niemand kijkt mee en er staat niemand te wachten.</p></div>
+        </div>
+        <div class="trust-item reveal">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/></svg></div>
+          <div><h4>Breng gerust iemand mee</h4><p>Partner, kind of vriendin: een tweede paar ogen helpt vaak meer dan u denkt.</p></div>
+        </div>
+        <div class="trust-item reveal">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+          <div><h4>Ruim de tijd</h4><p>Reken op een uur tot anderhalf uur. Beslissen hoeft niet dezelfde dag.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="sec-head">
+        <p class="eyebrow">Terugbetaling</p>
+        <h2>Het papierwerk regelen wij mee.</h2>
+        <p>Bij haarverlies door een medische behandeling voorziet de ziekteverzekering in een tegemoetkoming voor een haarprothese. Uw ziekenfonds kan daar bovenop nog een aanvulling geven. Zo verloopt het.</p>
+      </div>
+      <div class="refund-grid">
+        <div class="refund-card reveal">
+          <span class="rnum">STAP 01</span>
+          <h4>Voorschrift van uw arts</h4>
+          <p>Vraag een voorschrift voor een haarprothese aan uw behandelend arts. Vaak regelt uw oncoloog of huisarts dit meteen bij de start van de behandeling.</p>
+        </div>
+        <div class="refund-card reveal">
+          <span class="rnum">STAP 02</span>
+          <h4>Wij maken het dossier op</h4>
+          <p>Bij uw afspraak vullen wij de nodige documenten in en voegen we het aankoopbewijs toe. U hoeft zelf niets uit te zoeken of samen te stellen.</p>
+        </div>
+        <div class="refund-card reveal">
+          <span class="rnum">STAP 03</span>
+          <h4>Indienen bij uw ziekenfonds</h4>
+          <p>U bezorgt het dossier aan uw ziekenfonds, of wij helpen u daarbij. De uitbetaling volgt daarna rechtstreeks aan u.</p>
+        </div>
+      </div>
+      <div class="note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+        <span>Bedragen en voorwaarden verschillen per ziekenfonds en worden periodiek aangepast. Vraag ons gerust naar de actuele stand van zaken &mdash; wij zoeken het voor u na vóór u iets beslist.</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-off">
+    <div class="container">
+      <div class="sec-head">
+        <p class="eyebrow">Naast een haarwerk</p>
+        <h2>Ook voor de dagen dat u iets anders wil.</h2>
+        <p>Niet iedereen draagt een haarwerk van 's ochtends tot 's avonds. Voor thuis, de nacht of een warme dag hebben we alternatieven.</p>
+      </div>
+      <div class="type-grid">
+        <div class="type-card reveal">
+          <h4>Hoofddoeken, mutsen en slaapmutsjes</h4>
+          <p>Zachte materialen zonder harde naden, ontworpen voor een gevoelige hoofdhuid. Ook voor de nacht, wanneer een haarwerk niet comfortabel is.</p>
+          <ul>
+            <li>Naadloze binnenzijde</li>
+            <li>Ademende, koele stoffen</li>
+            <li>In verschillende kleuren en dessins</li>
+          </ul>
+        </div>
+        <div class="type-card reveal">
+          <h4>Verzorging voor een kwetsbare hoofdhuid</h4>
+          <p>Tijdens en na de behandeling reageert uw hoofdhuid anders: droger, gevoeliger, sneller geïrriteerd. Wij adviseren milde verzorging die daarbij past.</p>
+          <ul>
+            <li>Parfumvrije reiniging</li>
+            <li>Kalmerende verzorging</li>
+            <li>Begeleiding bij het terugkomen van uw haar</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="sec-head">
+        <p class="eyebrow">Veelgestelde vragen</p>
+        <h2>Wat mensen ons vaak vragen.</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>Wanneer valt mijn haar uit?</summary>
+          <div class="answer"><p>Dat verschilt sterk per behandeling en per persoon. Uw behandelend arts of oncologisch verpleegkundige kan dit voor uw situatie het best inschatten &mdash; wij doen daar bewust geen uitspraken over. Wat wij wel kunnen: zorgen dat u klaar bent, wanneer het ook gebeurt.</p></div>
+        </details>
+        <details>
+          <summary>Groeit mijn haar daarna anders terug?</summary>
+          <div class="answer"><p>Bij veel mensen komt het haar aanvankelijk met een andere structuur of kleur terug, en verandert dat in de maanden daarna opnieuw. Wij begeleiden u ook in die tussenperiode, bijvoorbeeld met een kortere pruik of een aangepaste verzorging.</p></div>
+        </details>
+        <details>
+          <summary>Kan ik komen zonder dat het in de winkel opvalt?</summary>
+          <div class="answer"><p>Ja. We plannen uw afspraak in een aparte ruimte en, als u dat wenst, aan het begin of einde van de dag. Zeg het gewoon bij het maken van de afspraak.</p></div>
+        </details>
+        <details>
+          <summary>Moet ik meteen beslissen?</summary>
+          <div class="answer"><p>Nee. U mag rustig thuis nadenken, terugkomen, of eerst iemand meebrengen voor een tweede mening. Wij bestellen pas iets wanneer u daar zelf klaar voor bent.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="tight">
+    <div class="container">
+      <div class="cta-band reveal">
+        <div>
+          <h2>Bel gerust, ook als u nog niets zeker weet.</h2>
+          <p>Een telefoontje verplicht u tot niets. Vaak helpt het al om even te horen hoe het praktisch verloopt.</p>
+        </div>
+        <div class="actions">
+          <a href="tel:+3214000000" class="btn btn-light">014 00 00 00 bellen</a>
+          <a href="#" class="btn btn-outline-light" data-nav="contact">Afspraak maken</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ==================== OVER MADENA ==================== -->
+<main class="page" id="page-over">
+
+  <section class="sub-hero">
+    <div class="container">
+      <div class="sub-hero-inner">
+        <div class="crumb"><a href="#" data-nav="home">Home</a><span>/</span>Over Madena</div>
+        <p class="eyebrow">Over Madena</p>
+        <h1>Wij doen dit al 25 jaar. En nog altijd met de deur dicht.</h1>
+        <p class="lead">Madena begon als een klein atelier voor haarwerken en groeide uit tot drie vestigingen. Wat niet veranderde: de tijd die we nemen, en het feit dat u nooit tegen een onbekende hoeft te vertellen wat er aan de hand is.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container two-col">
+      <div>
+        <p class="eyebrow" style="margin-bottom:18px;">Ons verhaal</p>
+        <h2 style="font-size:clamp(26px,2.8vw,34px);">Begonnen aan de kappersstoel, gebleven aan de werktafel.</h2>
+      </div>
+      <div>
+        <p class="quote-mark">Een haarwerk verkopen is eenvoudig. Iemand het gevoel geven dat het van haar is, is het eigenlijke vak.</p>
+        <p>Madena ontstond vanuit de vaststelling dat mensen met haarverlies van het kastje naar de muur werden gestuurd: een kapper voor het knippen, een leverancier voor het haarwerk, een derde partij voor herstellingen, en nergens iemand die het geheel overzag.</p>
+        <p>Wij besloten alles onder één dak te brengen. Advies, aanmeten, atelier, onderhoud en opvolging &mdash; bij dezelfde mensen, in hetzelfde dossier. Dat is nog steeds de kern van hoe we werken.</p>
+        <div class="mini-stats">
+          <div><div class="num">25+ jaar</div><div class="lbl">In het vak</div></div>
+          <div><div class="num">3</div><div class="lbl">Vestigingen in Vlaanderen</div></div>
+          <div><div class="num">1</div><div class="lbl">Atelier, in eigen beheer</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-off">
+    <div class="container">
+      <div class="sec-head">
+        <p class="eyebrow">Waar we op letten</p>
+        <h2>Drie dingen waar wij niet van afwijken.</h2>
+      </div>
+      <div class="values">
+        <div class="value-card reveal">
+          <span class="vnum">01</span>
+          <h4>Eerst luisteren, dan pas voorstellen</h4>
+          <p>Wij beginnen nooit met een product. Eerst willen we weten wat er speelt, hoe lang al, en wat u zelf belangrijk vindt. Soms eindigt zo'n gesprek met de conclusie dat u niets nodig heeft.</p>
+        </div>
+        <div class="value-card reveal">
+          <span class="vnum">02</span>
+          <h4>Geen verkoop onder druk</h4>
+          <p>U krijgt een duidelijke prijs voordat er iets besteld wordt, en u mag daar rustig over nadenken. Wij bellen u niet achterna.</p>
+        </div>
+        <div class="value-card reveal">
+          <span class="vnum">03</span>
+          <h4>Wij blijven bereikbaar na de aankoop</h4>
+          <p>Onderhoud, herstel en bijsturen horen erbij. Een haarwerk is geen eenmalige aankoop maar iets waar u jaren mee verder moet.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="sec-head">
+        <p class="eyebrow">Mijlpalen</p>
+        <h2>Hoe Madena groeide.</h2>
+      </div>
+      <div class="timeline">
+        <div class="tl-row reveal">
+          <div class="tl-year">2000</div>
+          <div class="tl-body"><h4>Het eerste atelier</h4><p>Madena start in Geel als atelier voor haarwerken op maat, met een handvol klanten en één werktafel.</p></div>
+        </div>
+        <div class="tl-row reveal">
+          <div class="tl-year">2008</div>
+          <div class="tl-body"><h4>Samenwerking met La Biosthétique</h4><p>Hoofdhuidanalyse en verzorging worden een vast onderdeel van het aanbod, naast haarwerken.</p></div>
+        </div>
+        <div class="tl-row reveal">
+          <div class="tl-year">2014</div>
+          <div class="tl-body"><h4>Vestiging in Turnhout</h4><p>Een tweede locatie, zodat klanten uit de Kempen niet langer hoeven te reizen voor onderhoud.</p></div>
+        </div>
+        <div class="tl-row reveal">
+          <div class="tl-year">2019</div>
+          <div class="tl-body"><h4>Vestiging in Antwerpen</h4><p>Het atelier verhuist mee naar Antwerpen en wordt uitgebreid met ruimte voor herstellingen en herknoping.</p></div>
+        </div>
+        <div class="tl-row reveal">
+          <div class="tl-year">Vandaag</div>
+          <div class="tl-body"><h4>Eén dossier, drie locaties</h4><p>Uw traject volgt u mee naar elke vestiging. U vertelt uw verhaal één keer.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-off">
+    <div class="container">
+      <div class="head-row">
+        <div class="sec-head">
+          <p class="eyebrow">Het team</p>
+          <h2>De mensen die u zult zien.</h2>
+          <p>Elk teamlid heeft een eigen specialisatie. U wordt gekoppeld aan de persoon die het best bij uw vraag past.</p>
+        </div>
+      </div>
+      <div class="team-grid">
+        <div class="team-card reveal"><div class="ph"><span class="ph-label">Geel</span></div><h4>Haarwerkspecialist</h4><p class="role">Maatwerk &amp; aanmeten</p></div>
+        <div class="team-card reveal"><div class="ph ph-sage"><span class="ph-label">Antwerpen</span></div><h4>Atelierverantwoordelijke</h4><p class="role">Knopen, herstel &amp; kleur</p></div>
+        <div class="team-card reveal"><div class="ph"><span class="ph-label">Turnhout</span></div><h4>Hoofdhuidspecialist</h4><p class="role">Analyse &amp; verzorgingstrajecten</p></div>
+        <div class="team-card reveal"><div class="ph ph-sage"><span class="ph-label">Alle vestigingen</span></div><h4>Onthaal &amp; begeleiding</h4><p class="role">Afspraken &amp; terugbetalingsdossiers</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tight">
+    <div class="container">
+      <div class="cta-band reveal">
+        <div>
+          <h2>Kom eens langs.</h2>
+          <p>De beste manier om te weten of we bij u passen, is een kwartier praten. Dat kost u niets.</p>
+        </div>
+        <div class="actions">
+          <a href="#" class="btn btn-light" data-nav="contact">Afspraak maken <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ==================== CONTACT ==================== -->
+<main class="page" id="page-contact">
+
+  <section class="contact-hero">
+    <div class="container">
+      <div class="contact-hero-top">
+        <div>
+          <div class="crumb"><a href="#" data-nav="home">Home</a><span>/</span>Contact &amp; afspraak</div>
+          <p class="eyebrow">Contact &middot; Afspraak maken</p>
+          <h1 style="font-size:clamp(32px,4vw,46px);">Drie vestigingen, één telefoonnummer.</h1>
+          <p class="lead" style="margin-top:14px;margin-bottom:0;max-width:560px;">Bel ons, mail ons of plan hieronder meteen uw afspraak. Wij nemen altijd eerst even op om uw situatie in te schatten.</p>
+        </div>
+        <div class="actions">
+          <a href="#book" class="btn btn-primary">Afspraak plannen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a href="tel:+3214000000" class="btn btn-outline">014 00 00 00</a>
+        </div>
+      </div>
+      <div class="contact-info-grid">
+        <div class="info-card"><h4>Openingsuren</h4><p>Maandag t.e.m. vrijdag: 9:00&ndash;18:00<br>Zaterdag: 9:00&ndash;16:00<br>Zondag gesloten</p></div>
+        <div class="info-card"><h4>Bereikbaarheid</h4><p>Alle vestigingen liggen op wandelafstand van het centrum, met parking in de directe omgeving.</p></div>
+        <div class="info-card"><h4>Wat u kan verwachten</h4><p>Een rustig, persoonlijk gesprek in een aparte ruimte, zonder tijdsdruk en zonder verplichting.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <div class="map-block ph">
+      <span class="map-pin" style="left:31%;top:44%;"></span>
+      <span class="map-pin" style="left:52%;top:58%;"></span>
+      <span class="map-pin" style="left:68%;top:36%;"></span>
+      <span class="ph-label">Geel &middot; Antwerpen &middot; Turnhout</span>
+    </div>
+  </div>
+
+  <section id="book">
+    <div class="container">
+      <div class="book-head">
+        <p class="eyebrow">Afspraak maken</p>
+        <h2>Kies uw vertrekpunt en uw vestiging.</h2>
+        <p>Wij bellen u altijd eerst even op. Zo kunnen we uw situatie op voorhand inschatten en sturen we u niet naar het verkeerde loket.</p>
+      </div>
+      <div class="book-options">
+        <div class="book-card selected" data-book="Hoofdhuidanalyse">
+          <p class="eyebrow">Eigen atelier &amp; diagnostiek</p>
+          <h4>Hoofdhuidanalyse</h4>
+          <p>Meet de conditie van uw hoofdhuid en ontvang een concreet, persoonlijk advies. Duurt ongeveer twintig minuten.</p>
+          <div class="price">&euro; 50</div>
+        </div>
+        <div class="book-card" data-book="Adviesgesprek">
+          <p class="eyebrow">Vrijblijvend kennismaken</p>
+          <h4>Adviesgesprek</h4>
+          <p>Praat rustig door over haarverlies, haarwerken of verzorging. Zonder verplichting, met ruim de tijd.</p>
+          <div class="price">Gratis</div>
+        </div>
+      </div>
+      <p class="pick-label">Kies uw vestiging</p>
+      <div class="loc-tabs">
+        <button class="loc-tab active" data-loc="Geel">Geel</button>
+        <button class="loc-tab" data-loc="Antwerpen">Antwerpen</button>
+        <button class="loc-tab" data-loc="Turnhout">Turnhout</button>
+      </div>
+      <div class="book-summary">
+        <p class="txt">Uw keuze: <strong id="bookChoice">Hoofdhuidanalyse</strong> in <strong id="bookLoc">Geel</strong></p>
+        <a href="#contactform" class="btn btn-primary btn-sm">Doorgaan <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-off" id="contactform">
+    <div class="container">
+      <div class="form-grid">
+        <div class="form-box">
+          <h3>Liever eerst een bericht?</h3>
+          <form onsubmit="event.preventDefault();this.querySelector('.form-done').style.display='block';">
+            <div class="form-row">
+              <div class="field"><label for="c-naam">Naam</label><input id="c-naam" type="text" placeholder="Uw naam" autocomplete="name"></div>
+              <div class="field"><label for="c-tel">Telefoon</label><input id="c-tel" type="tel" placeholder="Uw telefoonnummer" autocomplete="tel"></div>
+            </div>
+            <div class="form-row">
+              <div class="field"><label for="c-email">E-mail</label><input id="c-email" type="email" placeholder="uw@email.be" autocomplete="email"></div>
+              <div class="field"><label for="c-loc">Vestiging</label>
+                <select id="c-loc"><option>Geel</option><option>Antwerpen</option><option>Turnhout</option><option>Maakt niet uit</option></select>
+              </div>
+            </div>
+            <div class="field full">
+              <label for="c-vraag">Uw vraag</label>
+              <textarea id="c-vraag" placeholder="Beschrijf kort waarmee we u kunnen helpen. Hoe meer context, hoe gerichter we kunnen antwoorden."></textarea>
+            </div>
+            <label class="form-consent"><input type="checkbox"> <span>Ik ga ermee akkoord dat Madena mijn gegevens gebruikt om contact met mij op te nemen over deze vraag.</span></label>
+            <button type="submit" class="btn btn-primary">Bericht verzenden <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+            <p class="form-done" style="display:none;margin-top:18px;font-size:14px;color:var(--green-800);font-weight:600;">Bedankt. Wij nemen binnen één werkdag contact met u op.</p>
+          </form>
+        </div>
+        <div class="contact-side">
+          <h4>Rechtstreeks contact</h4>
+          <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.5 2.1L8 9.6a16 16 0 0 0 6 6l1.1-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.7 2z"/></svg><a href="tel:+3214000000">014 00 00 00 &middot; alle werkdagen</a></div>
+          <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16v16H4z"/><path d="M22 6l-10 7L2 6"/></svg><a href="mailto:info@madena.be">info@madena.be</a></div>
+          <hr>
+          <h4>Onze vestigingen</h4>
+          <span class="loc-line">Madena Geel<span>J.-B. Stessensstraat 1, 2440 Geel</span></span>
+          <span class="loc-line">Madena Antwerpen<span>Plantinkaai 18, 2000 Antwerpen &middot; atelier</span></span>
+          <span class="loc-line">Madena Turnhout<span>Grote Markt 12, 2300 Turnhout</span></span>
+          <hr>
+          <p>Komt u voor een gesprek over haarverlies of een behandeling? Vermeld dat gerust bij het maken van uw afspraak, dan reserveren we een aparte ruimte voor u.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="sec-head">
+        <p class="eyebrow">Voor uw bezoek</p>
+        <h2>Praktisch, kort samengevat.</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>Moet ik een afspraak maken?</summary>
+          <div class="answer"><p>Voor korte vragen of om producten af te halen bent u ook zonder afspraak welkom. Voor advies over haarwerken of een hoofdhuidanalyse werken we uitsluitend op afspraak, zodat er altijd iemand vrij is die de tijd voor u kan nemen.</p></div>
+        </details>
+        <details>
+          <summary>Kan ik iemand meebrengen?</summary>
+          <div class="answer"><p>Graag zelfs. Veel mensen vinden het prettig om een tweede mening bij zich te hebben bij het passen. Er is plaats voor één of twee begeleiders.</p></div>
+        </details>
+        <details>
+          <summary>Is er parking?</summary>
+          <div class="answer"><p>Bij elke vestiging is er parkeergelegenheid in de directe omgeving. In Antwerpen raden we de nabijgelegen ondergrondse parking aan; bel ons gerust vooraf voor de beste route.</p></div>
+        </details>
+        <details>
+          <summary>Kan ik mijn afspraak verzetten?</summary>
+          <div class="answer"><p>Uiteraard. Een telefoontje of mail volstaat. We vragen enkel om het zo vroeg mogelijk te laten weten, zodat we het moment aan iemand anders kunnen geven.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+
+<!-- ==================== JURIDISCH ==================== -->
+<main class="page" id="page-juridisch">
+
+  <section class="sub-hero" style="padding-bottom:clamp(44px,5vw,60px);">
+    <div class="container">
+      <div class="sub-hero-inner">
+        <div class="crumb"><a href="#" data-nav="home">Home</a><span>/</span>Juridisch</div>
+        <p class="eyebrow">Privacy &middot; Cookies &middot; Voorwaarden</p>
+        <h1>Wat wij met uw gegevens doen.</h1>
+        <p class="lead" style="margin-bottom:0;">Kort en in gewone taal. Heeft u een vraag over uw dossier of wil u uw gegevens laten verwijderen? Bel of mail ons &mdash; dat mag altijd, zonder formulier.</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:clamp(48px,5vw,68px);">
+    <div class="container legal-layout">
+      <nav class="legal-nav" aria-label="Juridische onderwerpen">
+        <a href="#privacy">Privacybeleid</a>
+        <a href="#cookies">Cookiebeleid</a>
+        <a href="#voorwaarden">Algemene voorwaarden</a>
+        <a href="#" data-nav="contact">Een vraag stellen</a>
+      </nav>
+
+      <div class="legal-body">
+        <p class="legal-updated">Laatst bijgewerkt: [datum invullen]</p>
+
+        <section id="privacy">
+          <h2>Privacybeleid</h2>
+          <p>Madena VOF verwerkt persoonsgegevens om u te kunnen adviseren, uw afspraak in te plannen en uw dossier op te volgen. Wij verkopen uw gegevens niet en gebruiken ze niet voor doeleinden waarvoor u geen toestemming gaf.</p>
+
+          <h3>Welke gegevens wij bijhouden</h3>
+          <ul>
+            <li>Contactgegevens: naam, telefoonnummer, e-mailadres en desgewenst uw adres.</li>
+            <li>Dossiergegevens: uw voorkeuren, opmetingen, gekozen model en de onderhoudshistoriek van uw haarwerk.</li>
+            <li>Aankoop- en facturatiegegevens, voor zover wettelijk vereist om te bewaren.</li>
+            <li>Bij een terugbetalingsdossier: de gegevens die uw ziekenfonds nodig heeft, uitsluitend met uw medeweten.</li>
+          </ul>
+
+          <h3>Waarom wij ze bijhouden</h3>
+          <p>Uw dossier zorgt ervoor dat u uw verhaal niet telkens opnieuw hoeft te vertellen en dat elke vestiging weet welk model, welke kleur en welke pasvorm bij u horen. Zonder die gegevens kunnen wij geen onderhoud of vervanging leveren die klopt.</p>
+
+          <h3>Hoe lang</h3>
+          <p>Wij bewaren uw dossier zolang u klant bent en gedurende de wettelijke bewaartermijn daarna. Wil u eerder verwijderd worden, dan volstaat een bericht.</p>
+          <div class="todo"><strong>Nog in te vullen:</strong> concrete bewaartermijnen per categorie, de identiteit van de verwerkingsverantwoordelijke met ondernemingsnummer, en eventuele verwerkers (boekhoudpakket, afsprakensysteem, nieuwsbriefdienst).</div>
+
+          <h3>Uw rechten</h3>
+          <p>U mag op elk moment inzage vragen in uw dossier, het laten corrigeren of laten verwijderen, en bezwaar maken tegen bepaalde verwerkingen. Een telefoontje of mail naar info@madena.be volstaat; wij reageren binnen dertig dagen.</p>
+          <p>Bent u niet tevreden over hoe wij met uw gegevens omgaan, dan kan u terecht bij de Gegevensbeschermingsautoriteit.</p>
+        </section>
+
+        <section id="cookies">
+          <h2>Cookiebeleid</h2>
+          <p>Deze website gebruikt cookies om te werken en om te begrijpen welke pagina's mensen nuttig vinden. U beslist zelf wat u toelaat.</p>
+          <ul>
+            <li><strong>Noodzakelijk</strong> &mdash; houden uw sessie en uw cookiekeuze bij. Deze kunnen niet uitgeschakeld worden.</li>
+            <li><strong>Statistiek</strong> &mdash; geanonimiseerde bezoekcijfers, zodat we zien welke informatie ontbreekt.</li>
+            <li><strong>Marketing</strong> &mdash; enkel wanneer u daar uitdrukkelijk toestemming voor geeft.</li>
+          </ul>
+          <p>U kan uw keuze op elk moment aanpassen via de cookie-instellingen onderaan de pagina, of door de cookies in uw browser te wissen.</p>
+          <div class="todo"><strong>Nog in te vullen:</strong> de concrete cookielijst met naam, aanbieder en levensduur, zodra de analyse- of marketingtools gekozen zijn.</div>
+        </section>
+
+        <section id="voorwaarden">
+          <h2>Algemene voorwaarden</h2>
+
+          <h3>Afspraken</h3>
+          <p>Adviesgesprekken en analyses gebeuren op afspraak. Kan u niet komen, laat het ons dan tijdig weten, zodat wij het moment aan iemand anders kunnen geven.</p>
+
+          <h3>Bestellingen en maatwerk</h3>
+          <p>U krijgt altijd een concrete prijs vóór er iets besteld wordt. Voor maatwerk vragen wij een voorschot, omdat het stuk specifiek voor u wordt gemaakt en niet doorverkocht kan worden. Wat u betaalt en wanneer, staat op uw bestelbon.</p>
+
+          <h3>Levertijden</h3>
+          <p>De vermelde levertijden zijn een inschatting op basis van onze ervaring. Loopt er iets uit, dan verwittigen wij u zelf, zonder dat u erachteraan moet bellen.</p>
+
+          <h3>Herroeping en hygiëne</h3>
+          <p>Haarwerken en pruiken zijn om hygiënische redenen uitgesloten van het herroepingsrecht zodra ze gedragen of aangepast zijn. Daarom laten wij u eerst uitgebreid passen. Ongeopende verzorgingsproducten kan u wel terugbrengen.</p>
+
+          <h3>Garantie en herstel</h3>
+          <p>Op productiefouten geldt de wettelijke garantie. Slijtage door dagelijks gebruik valt daar niet onder, maar herstel in ons eigen atelier is wel altijd mogelijk.</p>
+          <div class="todo"><strong>Nog in te vullen:</strong> voorschotpercentage, betalingstermijn, verwijlintresten, garantieperiode en de bevoegde rechtbank &mdash; bij voorkeur na nazicht door uw boekhouder of jurist.</div>
+        </section>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+</div><!-- /#main -->
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="logo" data-nav="home"><span class="mark"></span>MADENA</a>
+        <p>Haar en hoofdhuid, in vertrouwde handen. Drie vestigingen in Vlaanderen, één persoonlijke aanpak en een eigen atelier.</p>
+        <div class="footer-socials">
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+          <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+          <a href="mailto:info@madena.be" aria-label="E-mail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16v16H4z"/><path d="M22 6l-10 7L2 6"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>Diensten</h5>
+        <ul>
+          <li><a href="#" data-nav="haarwerken">Haarwerken &amp; pruiken</a></li>
+          <li><a href="#" data-nav="haarwerken">Toupet voor mannen</a></li>
+          <li><a href="#" data-nav="hoofdhuid">Hoofdhuidverzorging</a></li>
+          <li><a href="#" data-nav="haarverlies">Haarverlies</a></li>
+          <li><a href="#" data-nav="oncologie">Bij chemo &amp; oncologie</a></li>
+          <li><a href="#" data-nav="haarwerken">Onderhoud &amp; herstel</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Madena</h5>
+        <ul>
+          <li><a href="#" data-nav="over">Over Madena</a></li>
+          <li><a href="#" data-nav="contact">Madena Geel</a></li>
+          <li><a href="#" data-nav="contact">Madena Antwerpen</a></li>
+          <li><a href="#" data-nav="contact">Madena Turnhout</a></li>
+          <li><a href="#" data-nav="contact">Contact &amp; afspraak</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Blijf op de hoogte</h5>
+        <p style="font-size:14px;">Af en toe een bericht over haar- en hoofdhuidverzorging. Geen wekelijkse mails, dat beloven we.</p>
+        <form class="newsletter-form" onsubmit="event.preventDefault();this.reset();this.nextElementSibling.textContent='Bedankt voor uw aanmelding.';">
+          <input type="email" placeholder="Uw e-mailadres" aria-label="E-mailadres" required>
+          <button type="submit">Aanmelden</button>
+        </form>
+        <p class="footer-note">U kan zich op elk moment weer uitschrijven.</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Madena VOF &middot; BTW BE 0000.000.000</p>
+      <div class="footer-bottom-links">
+        <a href="#" data-nav="juridisch">Privacybeleid</a>
+        <a href="#" data-nav="juridisch">Cookiebeleid</a>
+        <a href="#" data-nav="juridisch">Algemene voorwaarden</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="Terug naar boven">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ---------- pagina-router ---------- */
+  var pages = {};
+  document.querySelectorAll('.page').forEach(function(p){
+    pages[p.id.replace('page-','')] = p;
+  });
+  var topLinks = document.querySelectorAll('.nav-links > a[data-nav]');
+  var megaTrigger = document.getElementById('megaTrigger');
+  var servicePages = ['haarverlies','haarwerken','hoofdhuid','oncologie'];
+
+  function revealIn(scope){
+    var els = (scope || document).querySelectorAll('.reveal');
+    if(!('IntersectionObserver' in window)){
+      els.forEach(function(el){ el.classList.add('in'); });
+      return;
+    }
+    els.forEach(function(el, i){
+      if(el.dataset.observed) return;
+      el.dataset.observed = '1';
+      el.style.transitionDelay = (Math.min(i, 6) * 55) + 'ms';
+      observer.observe(el);
+    });
+  }
+
+  var observer = ('IntersectionObserver' in window) ? new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){
+        e.target.classList.add('in');
+        observer.unobserve(e.target);
+      }
+    });
+  }, {rootMargin:'0px 0px -8% 0px', threshold:0.06}) : null;
+
+  function goTo(name){
+    if(!pages[name]) name = 'home';
+    Object.keys(pages).forEach(function(k){ pages[k].classList.remove('active'); });
+    pages[name].classList.add('active');
+    topLinks.forEach(function(a){ a.classList.toggle('active', a.dataset.nav === name); });
+    if(megaTrigger) megaTrigger.classList.toggle('active', servicePages.indexOf(name) !== -1);
+    closeMenu();
+    window.scrollTo({top:0, behavior:'auto'});
+    revealIn(pages[name]);
+    if(history.replaceState) history.replaceState(null, '', '#' + name);
+  }
+
+  document.addEventListener('click', function(e){
+    var el = e.target.closest('[data-nav]');
+    if(!el) return;
+    e.preventDefault();
+    goTo(el.dataset.nav);
+  });
+
+  /* ---------- mobiel menu ---------- */
+  var burger = document.getElementById('hamburger');
+  function closeMega(){
+    document.body.classList.remove('mega-open');
+    if(megaTrigger) megaTrigger.setAttribute('aria-expanded','false');
+  }
+  function closeMenu(){
+    document.body.classList.remove('menu-open','no-scroll');
+    if(burger) burger.setAttribute('aria-expanded','false');
+    closeMega();
+  }
+
+  /* uitklapmenu oplossingen: klik en toetsenbord */
+  if(megaTrigger){
+    megaTrigger.addEventListener('click', function(e){
+      e.stopPropagation();
+      var open = !document.body.classList.contains('mega-open');
+      document.body.classList.toggle('mega-open', open);
+      megaTrigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    document.addEventListener('click', function(e){
+      if(!e.target.closest('.has-mega')) closeMega();
+    });
+    document.querySelector('.has-mega').addEventListener('focusout', function(e){
+      if(!e.relatedTarget || !e.relatedTarget.closest('.has-mega')) closeMega();
+    });
+  }
+  if(burger){
+    burger.addEventListener('click', function(){
+      var open = document.body.classList.toggle('menu-open');
+      document.body.classList.toggle('no-scroll', open);
+      burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  }
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape'){ closeMenu(); if(megaTrigger) megaTrigger.focus(); }
+  });
+
+  /* ---------- nav bij scrollen ---------- */
+  var nav = document.getElementById('siteNav');
+  var toTop = document.getElementById('toTop');
+  function onScroll(){
+    var y = window.scrollY || window.pageYOffset;
+    if(nav) nav.classList.toggle('scrolled', y > 12);
+    if(toTop) toTop.classList.toggle('show', y > 700);
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+  if(toTop){
+    toTop.addEventListener('click', function(){
+      window.scrollTo({top:0, behavior:'smooth'});
+    });
+  }
+
+  /* ---------- afspraak: keuze + vestiging ---------- */
+  var choiceEl = document.getElementById('bookChoice');
+  var locEl = document.getElementById('bookLoc');
+  document.querySelectorAll('.book-card').forEach(function(card){
+    card.addEventListener('click', function(){
+      document.querySelectorAll('.book-card').forEach(function(c){ c.classList.remove('selected'); });
+      card.classList.add('selected');
+      if(choiceEl) choiceEl.textContent = card.dataset.book || '';
+    });
+  });
+  document.querySelectorAll('.loc-tab').forEach(function(tab){
+    tab.addEventListener('click', function(){
+      document.querySelectorAll('.loc-tab').forEach(function(t){ t.classList.remove('active'); });
+      tab.classList.add('active');
+      if(locEl) locEl.textContent = tab.dataset.loc || '';
+    });
+  });
+
+  /* ---------- FAQ: één tegelijk open ---------- */
+  document.querySelectorAll('.faq').forEach(function(group){
+    var items = group.querySelectorAll('details');
+    items.forEach(function(d){
+      d.addEventListener('toggle', function(){
+        if(!d.open) return;
+        items.forEach(function(o){ if(o !== d) o.open = false; });
+      });
+    });
+  });
+
+  /* ---------- start ---------- */
+  var start = (location.hash || '').replace('#','');
+  goTo(pages[start] ? start : 'home');
+})();
+</script>
+
+</body>
+</html>
