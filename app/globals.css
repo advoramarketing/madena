@@ -989,6 +989,22 @@ footer{background:var(--bg-nav);border-top:1px solid var(--line);padding-top:76p
   line-height:1;letter-spacing:-0.02em;margin:auto 0 10px;padding-top:18px;
 }
 .cost-grid .bedrag.tbd{font-size:20px;color:var(--sage-dark);}
+.cost-grid .bedrag{margin-bottom:6px;}
+.cost-grid .bedrag-sub{font-size:13px;color:var(--sage-dark);margin-bottom:0;}
+
+/* ---------- MARKERING VOOR TIJDELIJKE INHOUD ---------- */
+/* Bewust opvallend: dit hoort weg te zijn voor de site echt live gaat. Zie
+   components/Testimonials.tsx en de prijzen in lib/site.ts. */
+.placeholder-tag{
+  display:inline-block;align-self:flex-start;
+  font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;
+  background:#B4541F;color:#FFF6EC;
+  padding:4px 9px;border-radius:999px;margin-bottom:14px;
+}
+.placeholder-note{
+  font-size:13px;font-weight:600;color:#D98B5A !important;
+  margin-top:14px;
+}
 @media (max-width:980px){
   .cost-grid{grid-template-columns:1fr;}
 }

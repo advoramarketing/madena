@@ -36,15 +36,7 @@ Bewust nog niet aangesloten, dit volgt later:
 
 ## Nog aan te leveren
 
-Deze gegevens komen uit de mockup en zijn nog niet echt:
-
-- Telefoonnummer `014 00 00 00` en het BTW-nummer in `lib/site.ts`
-- De huisnummers van de drie vestigingen (nazien)
-- Alle foto's — overal staan nu plaatshouders
-- De sociale profielen in de voettekst
-- De `[datum invullen]` en de `todo`-blokken op `/juridisch`
-- **Richtprijzen voor haarwerken** — het blok "Wat het kost" op de homepage
-  toont nu "op aanvraag". Er is bewust geen bedrag verzonnen.
-- **Echte klantenreacties** — zie de toelichting in
-  `components/Testimonials.tsx`. Bij twee of meer schakelt de weergave vanzelf
-  over naar een raster; verzin er geen.
+Zie **[TODO.md](TODO.md)**. Let vooral op de eerste tabel daar: de
+klantenreacties en de richtprijzen zijn nu tijdelijk ingevuld met verzonnen
+gegevens en staan met een oranje label op de site. Die moeten weg vóór de site
+echt in gebruik gaat.

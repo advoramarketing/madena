@@ -32,6 +32,21 @@ export const site = {
   ],
 } as const;
 
+/**
+ * Prijzen.
+ *
+ * `voorlopig: true` betekent dat het bedrag verzonnen is om de opmaak te kunnen
+ * beoordelen; de site toont er dan een zichtbare markering bij. Zet het op
+ * false zodra Madena het echte bedrag bevestigd heeft — dan verdwijnt de
+ * markering vanzelf.
+ */
+export const prijzen = {
+  adviesgesprek: { bedrag: "Gratis", voorlopig: false },
+  hoofdhuidanalyse: { bedrag: "€ 50", voorlopig: false },
+  confectie: { bedrag: "vanaf € 495", voorlopig: true },
+  maatwerk: { bedrag: "vanaf € 1.450", voorlopig: true },
+} as const;
+
 /** Routes op één plek, zodat een slug-wijziging niet door alle pagina's moet. */
 export const routes = {
   home: "/",

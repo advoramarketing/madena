@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { routes, site } from "@/lib/site";
+import { prijzen, routes, site } from "@/lib/site";
 import { ArrowRight, Check, Info } from "@/components/Icons";
 import { Placeholder } from "@/components/Placeholder";
 import { CtaBand } from "@/components/CtaBand";
@@ -173,22 +173,26 @@ export default function HomePage() {
             <div className="info-card reveal">
               <h4>Adviesgesprek</h4>
               <p>Rustig doorpraten over uw situatie, zonder verplichting en met ruim de tijd.</p>
-              <div className="bedrag">Gratis</div>
+              <div className="bedrag">{prijzen.adviesgesprek.bedrag}</div>
             </div>
             <div className="info-card reveal">
               <h4>Hoofdhuidanalyse</h4>
               <p>Twee metingen, resultaat meteen op het scherm. Uw tweede meting is gratis.</p>
-              <div className="bedrag">€ 50</div>
+              <div className="bedrag">{prijzen.hoofdhuidanalyse.bedrag}</div>
             </div>
             <div className="info-card reveal">
-              {/* TODO: richtprijzen aanleveren door Madena. Bewust geen bedrag
-                  verzonnen — een fout getal hier kost meer dan het oplevert. */}
+              {prijzen.confectie.voorlopig ? (
+                <span className="placeholder-tag">Voorlopig bedrag</span>
+              ) : null}
               <h4>Haarwerken &amp; pruiken</h4>
               <p>
-                De prijs hangt af van het materiaal, de kap en de mate van maatwerk. Confectie ligt
-                aanzienlijk lager dan volledig handgeknoopt maatwerk.
+                De prijs hangt af van het materiaal, de kap en de mate van maatwerk. U krijgt altijd een
+                concrete prijs vóór er iets besteld wordt.
               </p>
-              <div className="bedrag tbd">Richtprijs op aanvraag</div>
+              <div className="bedrag">{prijzen.confectie.bedrag}</div>
+              <p className="bedrag-sub">
+                Confectie, op maat afgewerkt. Volledig handgeknoopt maatwerk {prijzen.maatwerk.bedrag}.
+              </p>
             </div>
           </div>
           <div className="note">
