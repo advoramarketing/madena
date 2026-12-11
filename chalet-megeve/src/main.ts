@@ -388,7 +388,7 @@ function camTarget() {
 async function goTo(pos: THREE.Vector3, target: THREE.Vector3, walk: boolean, forceFade = false) {
   const from = camera.position.clone();
   const near = from.distanceTo(pos) < 7 && Math.abs(from.y - pos.y) < 1.2 && walker.los(from.x, from.z, pos.x, pos.z, pos.y - 0.4);
-  const useFade = forceFade || (!near && !SHOT);
+  const useFade = forceFade || !near;
   const arrive = () => {
     if (walk) {
       walker.placeEye(pos, target);
@@ -403,6 +403,12 @@ async function goTo(pos: THREE.Vector3, target: THREE.Vector3, walk: boolean, fo
     lights.settle(camera.position, zoneAt(camera.position));
   };
   tween = null;
+  // opnames (?shot): geen vlucht door muren en geen fade op de klok, meteen ter plaatse
+  if (!near && SHOT && !forceFade) {
+    walker.enabled = false;
+    arrive();
+    return;
+  }
   if (useFade) {
     fade.style.opacity = '1';
     await wait(300);

@@ -34,11 +34,11 @@ Elk punt is pas afgevinkt na een visuele of geautomatiseerde controle in deze bo
 - [x] Mobiel (iPhone 13-emulatie): intro, start, joystick zichtbaar, menu bruikbaar.
 - [x] Prestaties gemeten met `__api.perf()` (scènepass, kwaliteit hoog): 359 tot 459 draw calls en 1,77 tot 1,88 miljoen driehoeken per standpunt (buiten, salon, keuken, master, masterbadkamer, wellness, inkom), 250 geometrieën, ongeveer 250 texturen, 167 MB JS-geheugen. Dat past in het desktopbudget uit `NOTES/techniek.md` (tot 1.000 draw calls) en ligt rond het budget voor middenklasse (400). Op telefoons zakt de interface automatisch naar kwaliteit laag (kleinere sondes, minder lampen, geen AO). Een echte framerate is hier niet te meten: SwiftShader rendert op de CPU.
 - [x] Geen lange streepjes (em dash, en dash) in teksten, documenten en code: zoekopdracht over md, ts, html, css, mjs, json, py en txt (zonder `node_modules`) en over de gebouwde `dist/` geeft 0 treffers.
-- [ ] `npm run build` slaagt en `dist/` is een statische site.
+- [x] `npm run build` slaagt en `dist/` is een statische site: met een gewone bestandsserver (`python3 -m http.server` in `dist/`) laadt de site zonder fouten in de console en zonder mislukte verzoeken.
 
 ## Oplevering
 
 - [x] `README.md` met starten, bediening, structuur en URL-opties.
 - [x] `NOTES/assets.md` en `NOTES/assumpties.md`.
-- [ ] Stilstaande beelden in `export/stills/` (binnen en buiten).
-- [ ] Videorondleiding `export/rondleiding.mp4`.
+- [x] Stilstaande beelden in `export/stills/` (binnen en buiten): 29 beelden, waarvan 10 buiten (vier hoeken overdag en 's nachts, terras en voordeur bij schemering), 15 binnen bij schemering en 4 binnen overdag, op kwaliteit hoog.
+- [x] Videorondleiding `export/rondleiding.mp4`: 68 seconden, 1280 x 720, eerst rond het chalet in de schemering, dan 14 ruimtes met zachte overvloeiers (de vlucht tussen kamers ging in de opnamemodus door muren; die stukken zijn eruit, en de opnamemodus springt voortaan meteen naar de volgende kamer).
