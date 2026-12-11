@@ -1,0 +1,8 @@
+[
+  {"name":"l-ext-so","pos":[-24,9,26],"target":[-1,3.5,0],"fov":45},
+  {"name":"l-ext-far","pos":[-60,22,70],"target":[0,4,0],"fov":40},
+  {"name":"l-int-salon","pos":[-9.5,6.46,2.2],"target":[-4,6.2,-1.5],"fov":70},
+  {"name":"l-int-biblio","pos":[9.5,7.9,3.0],"target":[3,7.6,0.0],"fov":70},
+  {"name":"l-ext-dusk","mode":"schemering","pos":[-24,9,26],"target":[-1,3.5,0],"fov":45},
+  {"name":"l-ext-night","mode":"nacht","pos":[-24,9,26],"target":[-1,3.5,0],"fov":45}
+]

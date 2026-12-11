@@ -59,6 +59,8 @@ Niets getekend. De opstelling hieronder volgt de logica van het plan: filtratie 
 | 11 | Zwembadrobot en slangen op een haak | `wol-grafiet`, haak `staal-zwart` | 45 x 45 x 30 | Onder de werkbank |
 | 12 | Brandblusser en EHBO-koffer | Rood gelakt staal (functioneel, enige afwijking van het palet), koffer `keramiek` wit | Ø 15 x 50 en 40 x 15 x 30 | Naast de deur naar de wellness |
 | 13 | Lineaire armaturen | `keramiek` wit, opaal `glas` | 120 x 8 x 6 | Twee stuks aan het plafond, midden van de ruimte |
+| 14 | Leidingen met kleurcodes en kranen | `rvs`, kleurbanden rood en blauw (functioneel) | Ø 5 tot 11 | Langs de wanden op H 220, gebundeld per functie |
+| 15 | Logboek en schema's in een map | Map `leer-tabak`, klembord `eik-vloer` | 35 x 5 x 30 | Op de werkbank |
 
 ## 7. Verlichting
 

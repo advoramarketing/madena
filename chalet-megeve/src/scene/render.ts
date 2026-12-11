@@ -1,0 +1,77 @@
+// Renderer en nabewerking: N8AO (ambient occlusion), bloom, AgX-tonemapping, SMAA.
+import * as THREE from 'three';
+import { EffectComposer, RenderPass, EffectPass, BloomEffect, ToneMappingEffect, ToneMappingMode, SMAAEffect, SMAAPreset, VignetteEffect } from 'postprocessing';
+import { N8AOPostPass } from 'n8ao';
+
+export type Quality = 'hoog' | 'midden' | 'laag';
+
+export function detectQuality(): Quality {
+  const q = new URLSearchParams(location.search).get('q');
+  if (q === 'hoog' || q === 'midden' || q === 'laag') return q;
+  const mobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || Math.min(screen.width, screen.height) < 600;
+  return mobile ? 'laag' : 'hoog';
+}
+
+export class Renderer {
+  renderer: THREE.WebGLRenderer;
+  composer: EffectComposer;
+  ao: any;
+  bloom: BloomEffect;
+  tone: ToneMappingEffect;
+  exposure = 1;
+  private renderPass: RenderPass;
+
+  constructor(container: HTMLElement, public scene: THREE.Scene, public camera: THREE.PerspectiveCamera, public quality: Quality) {
+    const r = new THREE.WebGLRenderer({ antialias: false, powerPreference: 'high-performance', stencil: false, depth: true, preserveDrawingBuffer: false });
+    const pr = quality === 'hoog' ? Math.min(window.devicePixelRatio, 1.5) : quality === 'midden' ? Math.min(window.devicePixelRatio, 1.25) : 1;
+    r.setPixelRatio(pr);
+    r.setSize(container.clientWidth, container.clientHeight);
+    r.outputColorSpace = THREE.SRGBColorSpace;
+    r.toneMapping = THREE.NoToneMapping;
+    r.shadowMap.enabled = true;
+    r.shadowMap.type = THREE.PCFShadowMap;
+    r.localClippingEnabled = true;
+    container.appendChild(r.domElement);
+    this.renderer = r;
+
+    const composer = new EffectComposer(r, { frameBufferType: THREE.HalfFloatType, multisampling: 0 });
+    this.renderPass = new RenderPass(scene, camera);
+    composer.addPass(this.renderPass);
+    if (quality !== 'laag') {
+      const w = container.clientWidth, h = container.clientHeight;
+      const ao = new N8AOPostPass(scene, camera, w, h);
+      ao.configuration.aoRadius = 0.9;
+      ao.configuration.distanceFalloff = 0.5;
+      ao.configuration.intensity = 2.2;
+      ao.configuration.aoSamples = quality === 'hoog' ? 16 : 8;
+      ao.configuration.denoiseSamples = quality === 'hoog' ? 8 : 4;
+      ao.configuration.denoiseRadius = 10;
+      ao.configuration.halfRes = quality !== 'hoog';
+      ao.configuration.gammaCorrection = false;
+      ao.configuration.color = new THREE.Color('#1a1410');
+      composer.addPass(ao);
+      this.ao = ao;
+    }
+    this.bloom = new BloomEffect({ luminanceThreshold: 1.0, luminanceSmoothing: 0.25, intensity: 0.55, mipmapBlur: true, radius: 0.7 });
+    this.tone = new ToneMappingEffect({ mode: ToneMappingMode.AGX });
+    const vignette = new VignetteEffect({ offset: 0.32, darkness: 0.38 });
+    composer.addPass(new EffectPass(camera, this.bloom, this.tone, vignette));
+    composer.addPass(new EffectPass(camera, new SMAAEffect({ preset: quality === 'hoog' ? SMAAPreset.HIGH : SMAAPreset.MEDIUM })));
+    this.composer = composer;
+  }
+
+  setExposure(e: number) {
+    this.exposure = e;
+    // AgX in postprocessing gebruikt renderer.toneMappingExposure
+    this.renderer.toneMappingExposure = e;
+  }
+
+  resize(w: number, h: number) {
+    this.renderer.setSize(w, h);
+    this.composer.setSize(w, h);
+  }
+
+  render(dt: number) {
+    this.composer.render(dt);
+  }
+}

@@ -79,13 +79,13 @@ Eén accent per ruimte, samen hoogstens 3 % van het zichtbare oppervlak (bible 1
 
 | Accent | Bijbel | Hex | Gebruikt in |
 |---|---|---|---|
-| Bordeaux | A-1 | `#5E1F24` | Eetkamer, masterslaapkamer |
-| Ossenbloed | A-2 | `#6B2326` | Bibliotheekhoek (boekbanden, één kleed) |
-| Bosgroen | A-3 | `#2F4A3A` | Bibliotheekhoek (gordijnen), slaapkamer 1 |
-| Salie | A-4 | `#7C8466` | Wellness, massage, loggia, badkamers |
-| Oker | A-5 | `#B9893A` | Inkomhal, salon, slaapkamer 3, skiroom, terras |
-| Inktblauw | A-6 | `#1F2B3D` | Slaapkamer 2, circulatie R+2, fitness |
-| Stoffig terracotta | A-7 | `#A86B4F` | Keuken, slaapkamer 4, wellness-handdoeken |
+| Bordeaux | A-1 | `#5E1F24` | Eetkamer, masterslaapkamer, masterbadkamer, toilet 5 |
+| Ossenbloed | A-2 | `#6B2326` | Bibliotheekhoek (kussens, plaid, boekbanden), gastentoilet R+2 |
+| Bosgroen | A-3 | `#2F4A3A` | Bibliotheekhoek (gordijnen, fauteuils), slaapkamer 1, toilet 1, balkon R+2-B |
+| Salie | A-4 | `#7C8466` | Wellness, massage, loggia, badkamer 1 |
+| Oker | A-5 | `#B9893A` | Inkomhal, gang Dgt 1, gastentoilet RDC, salon, balkon R+2-A, skiroom, slaapkamer 3, badkamer 3, toilet 3, terras |
+| Inktblauw | A-6 | `#1F2B3D` | Fitness, slaapkamer 2, badkamer 2, toilet 2, balkon R+1-A, gang Dgt 3, circulatie R+2 |
+| Stoffig terracotta | A-7 | `#A86B4F` | Keuken, wasruimte, slaapkamer 4, badkamer 4, toilet 4, handdoeken wellness en terras |
 
 ## 3. Licht- en natuurkleuren (geen materialen)
 
