@@ -3,3 +3,4 @@ plan/*.pdf
 tools/analysis/__pycache__/
 node_modules/
 dist/
+export/shots/
