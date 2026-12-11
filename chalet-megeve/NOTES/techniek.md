@@ -88,7 +88,7 @@ Alle drie zitten in r187 (`ACESFilmicToneMapping = 4`, `AgXToneMapping = 6`, `Ne
 - **Neutral** als schakelbare "materiaalmodus" voor als de klant afwerkingen vergelijkt (stof, hout, steen): kleuren blijven daar het dichtst bij de staal.
 - ACES gebruiken we niet.
 - Vergelijk op eigen beelden met het officiële voorbeeld `webgl_tonemapping` [8].
-- **Bijgestuurd na de fotorondes:** op de eigen beelden maakte AgX de warm verlichte kamers grijs en flets. Neutral hield hout, steen en stof warm zoals in de referenties, dus Neutral is nu de standaard. De belichting binnen is daarvoor iets verlaagd. Sinds de kamersondes betrouwbaar opgenomen worden (een tweede opname zodra de lampen branden) dragen ze meer licht bij, dus staan belichting en omgevingssterkte binnen nu op 0,92 en 0,75 overdag, 0,88 en 0,4 bij schemering, 1,0 en 0,38 's nachts.
+- **Bijgestuurd na de fotorondes:** op de eigen beelden maakte AgX de warm verlichte kamers grijs en flets. Neutral hield hout, steen en stof warm zoals in de referenties, dus Neutral is nu de standaard. De belichting binnen is daarvoor iets verlaagd. Sinds de kamersondes betrouwbaar opgenomen worden (een tweede opname zodra de lampen branden) dragen ze meer licht bij, dus staan belichting en omgevingssterkte binnen nu op 0,85 en 0,75 overdag, 0,88 en 0,4 bij schemering, 1,0 en 0,38 's nachts. Overdag branden de binnenlampen op 40 procent mee (de stand `lampsOn: 'binnen'`), omdat het daglicht alleen via de sonde binnenkomt en de kamers anders te donker blijven.
 
 **Implementatie:**
 

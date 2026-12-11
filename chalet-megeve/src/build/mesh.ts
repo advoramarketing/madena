@@ -90,8 +90,9 @@ export class MeshBuilder {
       this.tri(mat, p[0], p[1], p[2], n, uvs[0], uvs[1], uvs[2]);
       this.tri(mat, p[0], p[2], p[3], n, uvs[0], uvs[2], uvs[3]);
     };
-    // eikenhout (deuren, omlijstingen, dorpels, trappen): de nerf loopt langs de langste zijde van elk vlak
-    const grain = mat.startsWith('oak-');
+    // eiken omlijstingen, dorpels en trappen: de nerf loopt langs de langste zijde van elk vlak
+    // (deurbladen niet: hun textuur staat al gedraaid, zodat de planken rechtop staan)
+    const grain = mat.startsWith('oak-') && mat !== 'oak-door';
     const uvA = (w: number, h: number) => (grain && h > w ? [[0, 0], [0, w], [h, w], [h, 0]] : [[0, 0], [w, 0], [w, h], [0, h]]);
     q(1, [P(-1, -1, 1), P(1, -1, 1), P(1, 1, 1), P(-1, 1, 1)], [0, 1, 0], uvA(sx, sz)); // boven
     q(2, [P(-1, -1, -1), P(1, -1, -1), P(1, 1, -1), P(-1, 1, -1)], [0, -1, 0], uvA(sx, sz)); // onder

@@ -72,7 +72,8 @@ Elke keuze die niet rechtstreeks uit de plannen volgt, staat hier. De plannen zi
 - Binnen en buiten krijgen elk een eigen belichting en omgevingssterkte. Binnen brandt het hemelslicht (dat geen muren kent) grotendeels uit, anders kleurt de paarse schemer de kamers roze.
 - Bloom wordt opgeteld in plaats van met 'screen' gemengd (dat gaf roze kringen rond lampen) en reageert enkel op echt felle bronnen.
 - Spiegels tonen de omgeving op volle sterkte, ook al is de omgevingssterkte binnen gedempt.
-- Elke kamer heeft een eigen lichtsonde (kubusopname). Die wordt een halve seconde na het binnenkomen nog eens opgenomen, zodat de lampen van de kamer zeker meetellen. Zonder die tweede opname bleven spiegels soms zwart.
+- Elke kamer heeft een eigen lichtsonde (kubusopname). Die wordt een halve seconde na het binnenkomen nog eens opgenomen, zodat de lampen van de kamer zeker meetellen. Zonder die tweede opname bleven spiegels soms zwart. De sonde kijkt nu ook tot aan de hemelbol (6 km): eerst stopte ze op 400 m, waardoor de ramen in de opname zwart waren en spiegels een donker gat toonden.
+- Overdag branden de binnenlampen zacht mee (40 procent, buitenlampen uit). Zonder echte lichtweerkaatsing via de ramen zagen de kamers er overdag donker en grijs uit, en de dagstand is de stand waarmee de rondleiding opent. Warm lamplicht als aanvulling op het daglicht past ook bij de referentiebeelden van luxe chalets.
 - Een glanzend vlak vlak bij een lamp gaf soms een piek boven het bereik van de beeldbuffer. Dat maakte het hele beeld zwart. Elke shader begrenst nu zijn uitvoer.
 - Kleine ruimtes (WC's, bergingen) toont de rondleiding eerst van net buiten de deur, door de opening, zoals een vastgoedfoto. Het tweede beeld staat binnen.
 - Marmer en onyx zijn procedureel: lange, vloeiende aders die komen en gaan, geen foto's.

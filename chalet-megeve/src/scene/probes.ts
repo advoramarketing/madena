@@ -10,6 +10,8 @@ export interface Probe {
   pos: THREE.Vector3;
   env: THREE.Texture | null;
   mode: string;
+  /** de opname bevat al een tweede weerkaatsing */
+  bounced?: boolean;
 }
 
 /** punt diep in de zone (zo ver mogelijk van de randen) */
@@ -43,7 +45,8 @@ export class Probes {
   constructor(private renderer: THREE.WebGLRenderer, private scene: THREE.Scene, ctx: Ctx, size = 128) {
     this.pmrem = new THREE.PMREMGenerator(renderer);
     this.cubeRT = new THREE.WebGLCubeRenderTarget(size, { type: THREE.HalfFloatType, generateMipmaps: false });
-    this.cubeCam = new THREE.CubeCamera(0.05, 400, this.cubeRT);
+    // ver genoeg voor de hemelbol (straal 5000): anders zien de ramen in de sonde zwart en tonen spiegels een donker gat
+    this.cubeCam = new THREE.CubeCamera(0.05, 6000, this.cubeRT);
     for (const z of ctx.zones) {
       if (z.type === 'vide' || z.level === null) continue;
       if (z.area_calc < 0.8 && z.type !== 'wc') continue;
@@ -64,14 +67,16 @@ export class Probes {
     }
   }
 
-  /** neem de sonde op; tijdens de opname geen omgevingslicht (anders telt het buitenlicht dubbel) */
-  capture(id: string, mode: string, hide: THREE.Object3D[] = []) {
+  /** neem de sonde op; tijdens de eerste opname geen omgevingslicht (anders telt het buitenlicht dubbel).
+   *  Met bounce dient de vorige opname van deze kamer als omgevingslicht: een tweede weerkaatsing,
+   *  zodat wat de sonde ziet (en dus wat spiegels tonen) even helder is als de kamer zelf. */
+  capture(id: string, mode: string, hide: THREE.Object3D[] = [], bounce = false) {
     const pr = this.probes.get(id);
     if (!pr) return null;
     if (pr.env && pr.mode === mode) return pr.env;
     const env = this.scene.environment;
     const shadowAuto = this.renderer.shadowMap.autoUpdate;
-    this.scene.environment = null;
+    this.scene.environment = bounce && pr.env ? pr.env : null;
     const vis = hide.map((o) => o.visible);
     hide.forEach((o) => (o.visible = false));
     this.cubeCam.position.copy(pr.pos);
@@ -84,6 +89,7 @@ export class Probes {
     if (pr.env) pr.env.dispose();
     pr.env = rt.texture;
     pr.mode = mode;
+    pr.bounced = bounce;
     return pr.env;
   }
 
@@ -97,6 +103,12 @@ export class Probes {
       out.push(+(s / (S * S)).toFixed(3));
     }
     return out;
+  }
+
+  /** heeft de opname voor deze lichtstand al een tweede weerkaatsing */
+  bounced(id: string, mode: string) {
+    const pr = this.probes.get(id);
+    return !!pr?.env && pr.mode === mode && !!pr.bounced;
   }
 
   /** is de sonde voor deze lichtstand al opgenomen */

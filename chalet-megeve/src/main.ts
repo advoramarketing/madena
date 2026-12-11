@@ -104,7 +104,14 @@ const OVERRIDE: Record<string, View & { alt?: View }> = {
   'RDC-Local_Technique': { pos: [10.4, 2.62, -1.75], target: [7.4, 1.85, -4.4], alt: { pos: [7.25, 2.62, -3.05], target: [10.3, 1.95, -3.6] } },
   'R1-Chambre_1': { pos: [-7.2, 3.9, -4.7], target: [-8.6, 3.2, -2.2], fov: 60, alt: { pos: [-7.25, 3.9, -1.75], target: [-9.6, 3.35, -4.7], fov: 60 } },
   'R1-Sdb_5': { pos: [10.4, 5.3, -3.35], target: [8.4, 4.4, -5.0], fov: 60, alt: { pos: [9.4, 5.26, -3.3], target: [11.0, 4.55, -5.0], fov: 60 } },
-  'R1-Rgt': { pos: [-1.23, 5.26, -2.8], target: [-1.0, 4.5, -5.0], fov: 62, alt: { pos: [-1.3, 5.26, -2.75], target: [-0.8, 4.3, -4.6], fov: 56 } },
+  'R1-WC_5': { pos: [10.27, 5.26, -2.15], target: [11.0, 4.45, -2.1], fov: 76, alt: { pos: [10.32, 5.26, -2.75], target: [10.95, 4.4, -2.0], fov: 68 } },
+  'R1-Rgt': { pos: [-1.23, 5.26, -2.8], target: [-1.0, 4.5, -5.0], fov: 62, alt: { pos: [-0.95, 5.26, -4.8], target: [-1.25, 4.6, -2.7], fov: 62 } },
+  'R1-WC_1': { pos: [-5.6, 3.9, -4.85], target: [-4.3, 2.95, -4.75], fov: 72, alt: { pos: [-5.45, 3.9, -4.55], target: [-4.4, 3.0, -5.1], fov: 72 } },
+  'R1-Sdb_1': { pos: [-10.0, 3.9, -1.1], target: [-9.2, 3.2, 0.3], fov: 70, alt: { pos: [-7.4, 3.9, -0.95], target: [-8.4, 3.2, 0.35], fov: 70 } },
+  'R1-Sdb_2': { pos: [-8.45, 3.9, 2.5], target: [-10.3, 3.1, 1.0], fov: 70, alt: { pos: [-10.3, 3.9, 2.35], target: [-8.6, 3.1, 0.9], fov: 70 } },
+  'R1-WC_2': { pos: [-7.62, 3.9, 1.78], target: [-7.65, 2.85, 0.7], fov: 74, alt: { pos: [-7.36, 3.9, 1.72], target: [-7.95, 3.0, 0.75], fov: 72 } },
+  'R1-WC_4': { pos: [8.3, 5.26, -1.42], target: [8.2, 4.25, -0.25], fov: 70, alt: { pos: [7.95, 5.26, -1.38], target: [8.6, 4.4, -0.35], fov: 70 } },
+  'R1-Dgt_3': { pos: [4.9, 5.26, -1.6], target: [-1.0, 4.75, -2.0], fov: 60, alt: { pos: [1.9, 5.26, -2.2], target: [1.5, 4.6, -4.9], fov: 64 } },
   'R2-Arrière_cuisine': { pos: [10.2, 7.91, -2.4], target: [8.6, 7.35, -5.3], fov: 60, alt: { pos: [8.7, 7.91, -3.9], target: [11.0, 7.3, -4.6], fov: 60 } },
   'R2-Salon_réception': { pos: [-10.3, 6.48, 2.6], target: [-5.3, 6.15, 0.1] },
   'R2-Salle_à_manger': { pos: [-9.5, 6.48, -5.2], target: [-5.5, 6.1, -3.2] },
@@ -314,10 +321,10 @@ let recapT = 0;
 function applyEnvironment(id: string | null, recap = false) {
   envZone = id;
   envWait = 0;
-  if (!recap) recapT = id ? 0.5 : 0;
+  if (!recap) recapT = id && !probes.bounced(id, mode) ? 0.5 : 0;
   atmo.hemi.intensity = MODES[mode].hemiIntensity * (id ? HEMI_IN[mode] : 1);
   if (id) {
-    scene.environment = probes.capture(id, mode) ?? atmo.skyEnv;
+    scene.environment = probes.capture(id, mode, [], recap) ?? atmo.skyEnv;
     scene.environmentIntensity = MODES[mode].envInside;
   } else {
     scene.environment = atmo.skyEnv;
@@ -352,6 +359,7 @@ function setMode(m: Mode) {
   const d = atmo.setMode(m);
   R.setExposure(d.exposure);
   lights.setLampsOn(d.lampsOn);
+  lights.scale = d.lampScale;
   probes.invalidate();
   scene.environment = atmo.skyEnv;
   updateEnvironment(true);

@@ -4,3 +4,4 @@ tools/analysis/__pycache__/
 node_modules/
 dist/
 export/shots/
+export/frames/

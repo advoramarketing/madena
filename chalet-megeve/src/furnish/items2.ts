@@ -28,8 +28,9 @@ export function kitchenRun(k: Kit, p: RunP) {
       const cx = x0 + cw * (i + 0.5);
       const isSink = p.sinkAt !== undefined && Math.abs(cx - p.sinkAt) < cw / 2;
       const rows = isSink ? 1 : 3;
-      const hs = [0.62, 0.21, 0.21].slice(0, rows);
-      if (rows === 1) hs[0] = h - 0.16;
+      // fronten van de plint tot net onder het werkblad (eerst stak de bovenste lade erboven uit)
+      const avail = h - 0.15;
+      const hs = rows === 1 ? [avail] : [avail * 0.5, avail * 0.25, avail * 0.25];
       let y = 0.1;
       for (let j = 0; j < rows; j++) {
         k.box(front, cw - 0.006, hs[j] - 0.006, 0.02, cx, y + hs[j] / 2, d / 2 - 0.01, { r: 0.002, grain: 'y' });

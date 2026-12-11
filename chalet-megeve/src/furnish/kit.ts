@@ -99,7 +99,9 @@ export function matVC(key: string): THREE.Material {
         sh.uniforms.uMirror = mirrorBoost;
         sh.fragmentShader = 'uniform float uMirror;\n' + sh.fragmentShader.replace(
           '#include <lights_fragment_maps>',
-          '#include <lights_fragment_maps>\n#if defined( RE_IndirectSpecular )\n  radiance *= uMirror;\n#endif',
+          // de sonde ziet plafonds en ramen donkerder dan het oog (geen meervoudige weerkaatsing):
+          // nooit donkerder dan de gemiddelde helderheid van de kamer, zo toont een spiegel geen zwart gat
+          '#include <lights_fragment_maps>\n#if defined( RE_IndirectSpecular )\n  radiance = max( radiance, iblIrradiance * ( 0.8 * RECIPROCAL_PI ) ) * uMirror;\n#endif',
         );
       };
       sm.customProgramCacheKey = () => 'mirror-boost';

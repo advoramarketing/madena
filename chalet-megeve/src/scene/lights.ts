@@ -26,6 +26,8 @@ export class LightManager {
   private segs: Seg[] = [];
   private lit: LightSpec[] = [];
   private lampsOn = false;
+  /** overdag: lampen binnen aan, buitenlampen uit */
+  private lampsIn = false;
   private acc = 1;
   private litRooms = new Set<string>();
   private t = 0;
@@ -69,8 +71,10 @@ export class LightManager {
     return false;
   }
 
-  setLampsOn(on: boolean) {
-    this.lampsOn = on;
+  setLampsOn(v: boolean | 'binnen') {
+    const on = v !== false;
+    this.lampsOn = v === true;
+    this.lampsIn = v === 'binnen';
     this.acc = 1;
     for (const m of allVCMats()) {
       const k = m.name.replace('+vc', '');
@@ -91,6 +95,7 @@ export class LightManager {
   private active(s: LightSpec) {
     if (s.always || s.kind === 'fire') return true;
     if (this.lampsOn) return true;
+    if (this.lampsIn && s.floor !== 'buiten') return true;
     return !!s.room && this.litRooms.has(s.room);
   }
 
