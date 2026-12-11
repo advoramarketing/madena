@@ -1,0 +1,341 @@
+{
+ "boven-RDC": {
+  "floor": "RDC",
+  "pos": [
+   0.15,
+   36.523,
+   -0.53
+  ],
+  "fov": 28,
+  "pts": [
+   {
+    "id": "RDC-Entrée",
+    "type": "entree",
+    "x": 0.5325,
+    "y": 0.5256
+   },
+   {
+    "id": "RDC-Salle_de_sport",
+    "type": "gym",
+    "x": 0.6335,
+    "y": 0.378
+   },
+   {
+    "id": "RDC-Local_Technique",
+    "type": "technique",
+    "x": 0.7935,
+    "y": 0.33
+   },
+   {
+    "id": "RDC-Espace_wellness",
+    "type": "wellness",
+    "x": 0.7692,
+    "y": 0.6198
+   },
+   {
+    "id": "RDC-esc-sport",
+    "type": "trap",
+    "x": 0.5849,
+    "y": 0.4689
+   },
+   {
+    "id": "RDC-porche",
+    "type": "porche",
+    "x": 0.5661,
+    "y": 0.2659
+   },
+   {
+    "id": "RDC-esc-sas",
+    "type": "trap",
+    "x": 0.5514,
+    "y": 0.2218
+   },
+   {
+    "id": "RDC-esc-hoofd-1",
+    "type": "trap",
+    "x": 0.5167,
+    "y": 0.3606
+   },
+   {
+    "id": "RDC-esc-dgt1-entree",
+    "type": "trap",
+    "x": 0.4291,
+    "y": 0.4244
+   },
+   {
+    "id": "RDC-esc-buiten",
+    "type": "trap",
+    "x": 0.4495,
+    "y": 0.5378
+   },
+   {
+    "id": "RDC-Buanderie",
+    "type": "buanderie",
+    "x": 0.229,
+    "y": 0.3075
+   },
+   {
+    "id": "RDC-WC_invités_rdc",
+    "type": "wc",
+    "x": 0.3522,
+    "y": 0.3049
+   },
+   {
+    "id": "RDC-Massage",
+    "type": "massage",
+    "x": 0.2214,
+    "y": 0.586
+   },
+   {
+    "id": "RDC-Ski_room",
+    "type": "skiroom",
+    "x": 0.3435,
+    "y": 0.5586
+   },
+   {
+    "id": "RDC-Dgt_1",
+    "type": "gang",
+    "x": 0.3527,
+    "y": 0.4062
+   },
+   {
+    "id": "RDC-esc-ski",
+    "type": "trap",
+    "x": 0.3436,
+    "y": 0.6617
+   },
+   {
+    "id": "RDC-palier-ski",
+    "type": "palier",
+    "x": 0.3062,
+    "y": 0.6548
+   }
+  ]
+ },
+ "boven-R1": {
+  "floor": "R1",
+  "pos": [
+   0.15,
+   38.853,
+   -0.53
+  ],
+  "fov": 28,
+  "pts": [
+   {
+    "id": "R1-Sdb_5",
+    "type": "sdb_master",
+    "x": 0.8235,
+    "y": 0.2857
+   },
+   {
+    "id": "R1-WC_5",
+    "type": "wc",
+    "x": 0.8426,
+    "y": 0.4098
+   },
+   {
+    "id": "R1-Chambre_5_master",
+    "type": "master",
+    "x": 0.6973,
+    "y": 0.636
+   },
+   {
+    "id": "R1-Chambre_4",
+    "type": "chambre",
+    "x": 0.6938,
+    "y": 0.3103
+   },
+   {
+    "id": "R1-WC_3",
+    "type": "wc",
+    "x": 0.6163,
+    "y": 0.5047
+   },
+   {
+    "id": "R1-Chambre_3",
+    "type": "chambre",
+    "x": 0.5269,
+    "y": 0.6355
+   },
+   {
+    "id": "R1-Rgt",
+    "type": "rangement",
+    "x": 0.4611,
+    "y": 0.2607
+   },
+   {
+    "id": "R1-Dgt_3",
+    "type": "gang",
+    "x": 0.5522,
+    "y": 0.4302
+   },
+   {
+    "id": "R1-WC_4",
+    "type": "wc",
+    "x": 0.7645,
+    "y": 0.4947
+   },
+   {
+    "id": "R1-Sdb_4",
+    "type": "sdb",
+    "x": 0.6179,
+    "y": 0.2728
+   },
+   {
+    "id": "R1-Sdb_3",
+    "type": "sdb",
+    "x": 0.6016,
+    "y": 0.6287
+   },
+   {
+    "id": "R1-esc-hoofd-2",
+    "type": "trap",
+    "x": 0.5176,
+    "y": 0.3594
+   },
+   {
+    "id": "R1-esc-buiten",
+    "type": "trap",
+    "x": 0.4485,
+    "y": 0.6178
+   },
+   {
+    "id": "R1-esc-dgt2-dgt3",
+    "type": "trap",
+    "x": 0.4106,
+    "y": 0.42
+   },
+   {
+    "id": "R1-palier-buiten",
+    "type": "palier",
+    "x": 0.4189,
+    "y": 0.491
+   },
+   {
+    "id": "R1-Chambre_1",
+    "type": "chambre",
+    "x": 0.2368,
+    "y": 0.3573
+   },
+   {
+    "id": "R1-WC_2",
+    "type": "wc",
+    "x": 0.2535,
+    "y": 0.5942
+   },
+   {
+    "id": "R1-Chambre_2",
+    "type": "chambre",
+    "x": 0.3546,
+    "y": 0.585
+   },
+   {
+    "id": "R1-Dgt_2",
+    "type": "gang",
+    "x": 0.367,
+    "y": 0.3737
+   },
+   {
+    "id": "R1-WC_1",
+    "type": "wc",
+    "x": 0.3252,
+    "y": 0.2613
+   },
+   {
+    "id": "R1-Sdb_1",
+    "type": "sdb",
+    "x": 0.2174,
+    "y": 0.5083
+   },
+   {
+    "id": "R1-Sdb_2",
+    "type": "sdb",
+    "x": 0.1952,
+    "y": 0.6156
+   }
+  ]
+ },
+ "boven-R2": {
+  "floor": "R2",
+  "pos": [
+   0.15,
+   41.483,
+   -0.53
+  ],
+  "fov": 28,
+  "pts": [
+   {
+    "id": "R2-Arrière_cuisine",
+    "type": "arriere_cuisine",
+    "x": 0.8167,
+    "y": 0.3221
+   },
+   {
+    "id": "R2-Coin_biblio",
+    "type": "biblio",
+    "x": 0.7619,
+    "y": 0.5988
+   },
+   {
+    "id": "R2-Circulation",
+    "type": "circulation",
+    "x": 0.5284,
+    "y": 0.4751
+   },
+   {
+    "id": "R2-Wc_invités_étage",
+    "type": "wc",
+    "x": 0.4783,
+    "y": 0.2607
+   },
+   {
+    "id": "R2-Ch_-",
+    "type": "chambre_froide",
+    "x": 0.603,
+    "y": 0.3625
+   },
+   {
+    "id": "R2-Ch_+",
+    "type": "chambre_froide",
+    "x": 0.6078,
+    "y": 0.2441
+   },
+   {
+    "id": "R2-Cuisine",
+    "type": "cuisine",
+    "x": 0.7053,
+    "y": 0.323
+   },
+   {
+    "id": "R2-esc-hoofd-2",
+    "type": "trap",
+    "x": 0.5151,
+    "y": 0.369
+   },
+   {
+    "id": "R2-esc-salon",
+    "type": "trap",
+    "x": 0.406,
+    "y": 0.4194
+   },
+   {
+    "id": "R2-Salle_à_manger",
+    "type": "salle_a_manger",
+    "x": 0.2725,
+    "y": 0.3222
+   },
+   {
+    "id": "R2-Salon_réception",
+    "type": "salon",
+    "x": 0.3016,
+    "y": 0.5721
+   },
+   {
+    "id": "R2-Logia",
+    "type": "logia",
+    "x": 0.5265,
+    "y": 0.6944
+   }
+  ]
+ }
+}
