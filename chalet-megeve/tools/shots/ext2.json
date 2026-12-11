@@ -1,0 +1,6 @@
+[
+  {"name":"ext-so-links","pos":[-24,9,26],"target":[-1,3.5,0],"fov":45},
+  {"name":"ext-ne","pos":[6,10,-28],"target":[0,4,-2],"fov":45},
+  {"name":"ext-so-dicht","pos":[3,3.2,16],"target":[2,3.5,3],"fov":55},
+  {"name":"ext-ne-entree","pos":[1.5,2.2,-14],"target":[2,2.4,-5],"fov":55}
+]

@@ -26,6 +26,8 @@ export interface Opening {
   exterior: boolean;
   out?: 1 | -1;
   frame_t: number;
+  /** echte muurdikte rond de opening (min, max) langs de normaal */
+  wall_t?: [number, number];
   hinge?: V2;
   swing?: V2;
   facade?: string;

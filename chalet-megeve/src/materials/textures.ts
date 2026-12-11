@@ -173,7 +173,7 @@ export function larchCladding(seed = 13, size = 1024): TexSet {
   return cached('larch' + seed, () => {
     const tileM = 2.4, boardW = 0.2, n = Math.round(tileM / boardW);
     const r = rng(seed);
-    const tones = Array.from({ length: n }, () => jit(hex(['#7d6a58', '#8a7766', '#6e5c4b', '#968676'][Math.floor(r() * 4)]), r, 0.18));
+    const tones = Array.from({ length: n }, () => jit(hex(['#7b6754', '#82705e', '#74614f', '#8a7865'][Math.floor(r() * 4)]), r, 0.08));
     const fb = makeFbm(seed, 4, 5), gr = makeFbm(seed + 1, 16, 4), weather = makeFbm(seed + 2, 2, 4);
     const gen: Gen = (u, v) => {
       const x = u * n, k = Math.floor(x) % n, fx = x - Math.floor(x);
@@ -196,32 +196,73 @@ export function larchCladding(seed = 13, size = 1024): TexSet {
 }
 
 // ------------------------------------------------------------------ steen
-/** Breuksteenmuur met kalkmortel (sokkel, haard). */
-export function rubbleStone(seed = 5, size = 1024, tileM = 2.0, tones = ['#9c968b', '#a89d8a', '#8d8578', '#b3a892', '#7f786d', '#a3907a']): TexSet {
-  return cached('rubble' + seed + size + tones.join(), () => {
+/** Breuksteenmuur in lagen (Savoie): afgeronde stenen van wisselende lengte, terugliggende kalkvoegen. */
+export function rubbleStone(seed = 5, size = 1024, tileM = 2.0, tones = ['#9a9387', '#a89c88', '#8a8276', '#b3a891', '#7d776d', '#a08d76', '#948b7c', '#b8ad99']): TexSet {
+  return cached('rubble2' + seed + size + tileM + tones.join(), () => {
     const T = tones.map(hex);
-    const wor = makeWorley(seed, 7, 0.95);
-    const fb = makeFbm(seed + 1, 8, 5), fb2 = makeFbm(seed + 2, 3, 4);
-    const mortar = hex('#c9bfae');
-    const gen: Gen = (u, v) => {
-      const w = wor(u, v, 1, 1.65);
-      const edge = w.d2 - w.d1;
-      const n = fb(u, v), n2 = fb2(u, v);
-      const tone = T[Math.floor(w.id * T.length)];
-      const stoneH = smooth(0.0, 0.18, edge);
-      let c: RGB = mixc(tone, [tone[0] * 0.78, tone[1] * 0.76, tone[2] * 0.74], n);
-      c = mixc(c, [tone[0] * 1.1, tone[1] * 1.06, tone[2] * 0.98], smooth(0.55, 0.8, n2) * 0.5);
-      const isMortar = edge < 0.06;
-      if (isMortar) c = mixc(mixc(mortar, [150, 140, 125], n * 0.6), c, smooth(0.03, 0.06, edge));
-      const h = isMortar ? 0.1 + n * 0.1 : 0.35 + stoneH * 0.45 + (n - 0.5) * 0.25;
-      return { c, h, r: isMortar ? 0.95 : 0.78 + (n - 0.5) * 0.2 };
+    const r = rng(seed);
+    // lagen met wisselende hoogte (in meter), herschaald zodat ze precies de tegel vullen
+    const hs: number[] = [];
+    let tot = 0;
+    while (tot < tileM - 0.1) { const h = 0.13 + r() * 0.2; hs.push(h); tot += h; }
+    const k = tileM / tot;
+    const rows: { y0: number; y1: number; cuts: number[]; tone: RGB[]; dy: number[]; sh: number[] }[] = [];
+    let acc = 0;
+    for (const h of hs) {
+      const y0 = acc / tileM, y1 = (acc + h * k) / tileM;
+      acc += h * k;
+      const cuts: number[] = [];
+      let x = r() * 0.1;
+      while (x < 1 + cuts.length * 0 && x < 1) { cuts.push(x); x += (0.16 + r() * 0.36) / tileM; }
+      const tone = cuts.map(() => jit(T[Math.floor(r() * T.length)], r, 0.18));
+      const dy = cuts.map(() => (r() - 0.5) * 0.5);
+      const sh = cuts.map(() => 0.84 + r() * 0.16);
+      rows.push({ y0, y1, cuts, tone, dy, sh });
+    }
+    const fb = makeFbm(seed + 1, 8, 5), fb2 = makeFbm(seed + 2, 3, 4), edge = makeFbm(seed + 3, 24, 3);
+    const warp = makeFbm(seed + 4, 6, 3), fine = makeFbm(seed + 5, 64, 3);
+    const mortar = hex('#b3a996');
+    const mortarW = 0.011 / tileM;
+    const gen: Gen = (u0, v0) => {
+      const u = (u0 + (warp(u0, v0) - 0.5) * 0.02 + 1) % 1, v = Math.min(0.99999, Math.max(0, v0 + (warp(u0 + 0.37, v0 + 0.11) - 0.5) * 0.012));
+      let ri = rows.length - 1;
+      for (let i = 0; i < rows.length; i++) if (v < rows[i].y1) { ri = i; break; }
+      const row = rows[ri];
+      const uu = (u - row.cuts[0] + 1) % 1;
+      let si = 0;
+      for (let i = 0; i < row.cuts.length; i++) if (uu >= (row.cuts[i] - row.cuts[0] + 1) % 1 - 1e-9 && (row.cuts[i] - row.cuts[0] + 1) % 1 <= uu) si = i;
+      const a = (row.cuts[si] - row.cuts[0] + 1) % 1;
+      const b = si + 1 < row.cuts.length ? (row.cuts[si + 1] - row.cuts[0] + 1) % 1 : 1;
+      const cx = (a + b) / 2, hw = (b - a) / 2;
+      const hh = ((row.y1 - row.y0) / 2) * row.sh[si];
+      const cy = (row.y0 + row.y1) / 2 + row.dy[si] * ((row.y1 - row.y0) / 2 - hh);
+      // afgeronde rechthoek, randen verstoord door ruis
+      const px = Math.abs(uu - cx) - (hw - mortarW), py = Math.abs(v - cy) - (hh - mortarW);
+      const rad = Math.min(hw, hh) * 0.32;
+      const qx = Math.max(px + rad, 0), qy = Math.max(py + rad, 0);
+      let sd = Math.hypot(qx, qy) + Math.min(Math.max(px + rad, py + rad), 0) - rad;
+      sd += (edge(u, v) - 0.5) * 0.016;
+      const n = fb(u, v), n2 = fb2(u, v), f = fine(u, v);
+      const tone = row.tone[si];
+      const inside = sd < 0;
+      const depth = clamp01(-sd / (Math.min(hw, hh) * 0.8));
+      let c: RGB = mixc(tone, [tone[0] * 0.7, tone[1] * 0.68, tone[2] * 0.66], n * 0.9 + (f - 0.5) * 0.5);
+      c = mixc(c, [tone[0] * 1.15, tone[1] * 1.1, tone[2] * 1.02], smooth(0.55, 0.85, n2) * 0.5);
+      c = mixc(c, [118, 112, 84], smooth(0.78, 0.9, fb2(u * 3.1, v * 2.7)) * 0.35);
+      c = mixc([c[0] * 0.72, c[1] * 0.7, c[2] * 0.68], c, smooth(0, 0.3, depth));
+      if (!inside) {
+        const m = mixc(mortar, [128, 120, 108], n * 0.6 + (f - 0.5) * 0.6);
+        return { c: m, h: 0.06 + n * 0.08 + f * 0.04, r: 0.97 };
+      }
+      const pillow = Math.pow(depth, 0.45);
+      return { c, h: 0.28 + pillow * 0.5 + (n - 0.5) * 0.22 + (f - 0.5) * 0.08, r: 0.78 + (n - 0.5) * 0.2 };
     };
-    return toTextures(size, size, gen, 2.6, [tileM, tileM]);
+    return toTextures(size, size, gen, 3.2, [tileM, tileM]);
   });
 }
 
 /** Grote natuursteentegels (kalksteen, travertijn) met fijne voeg. */
-export function stoneTiles(o: { seed?: number; tone?: string; tileW?: number; tileH?: number; tileM?: number; rough?: number; veins?: number; size?: number } = {}): TexSet {
+export function stoneTiles(o: { seed?: number; tone?: string; tileW?: number; tileH?: number; tileM?: number; rough?: number; veins?: number; pores?: number; size?: number } = {}): TexSet {
   return cached('tiles' + JSON.stringify(o), () => {
     const seed = o.seed ?? 9, tone = hex(o.tone ?? '#cdbfa6'), tw = o.tileW ?? 0.9, th = o.tileH ?? 0.6, tileM = o.tileM ?? 1.8;
     const nx = Math.round(tileM / tw), ny = Math.round(tileM / th);
@@ -236,9 +277,9 @@ export function stoneTiles(o: { seed?: number; tone?: string; tileW?: number; ti
       const t = tvar[(row * nx + ix) % tvar.length];
       const n = fb(u, v);
       const vv = vein(u * 0.7 + n * 0.3, v * 0.7);
-      const vm = (o.veins ?? 0.3) * smooth(0.03, 0.0, Math.abs(vv - 0.5));
+      const vm = (o.veins ?? 0.3) * smooth(0.02, 0.0, Math.abs(vv - 0.5));
       const p = pores(u, v);
-      const pore = p.d1 < 0.12 && p.id > 0.7 ? 1 : 0;
+      const pore = p.d1 < 0.12 && p.id > 1 - 0.3 * (o.pores ?? 1) ? 1 : 0;
       let c: RGB = mixc(t, [t[0] * 0.86, t[1] * 0.84, t[2] * 0.8], n * 0.8);
       c = mixc(c, [t[0] * 0.7, t[1] * 0.66, t[2] * 0.6], vm);
       c = mixc(c, [t[0] * 0.75, t[1] * 0.72, t[2] * 0.68], pore * 0.6);

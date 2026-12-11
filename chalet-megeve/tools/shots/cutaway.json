@@ -1,0 +1,7 @@
+[
+  {"name":"cut-rdc","api":"__api.hide('dak',true); __api.clip(1.9)","pos":[-4,26,22],"target":[0,0,-0.5],"fov":45},
+  {"name":"cut-r1","api":"__api.hide('dak',true); __api.clip(5.4)","pos":[-4,30,22],"target":[0,3,-0.5],"fov":45},
+  {"name":"cut-r2","api":"__api.hide('dak',true); __api.clip(8.4)","pos":[-4,33,22],"target":[0,5.5,-0.5],"fov":45},
+  {"name":"ext-so-links","api":"__api.hide('dak',false); __api.clip(null)","pos":[-24,9,26],"target":[-1,3.5,0],"fov":45},
+  {"name":"ext-ne","pos":[6,10,-28],"target":[0,4,-2],"fov":45}
+]

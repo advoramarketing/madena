@@ -1,0 +1,233 @@
+{
+ "plaster": {
+  "tile": [
+   3,
+   3
+  ],
+  "size": 512
+ },
+ "plaster-warm": {
+  "tile": [
+   3,
+   3
+  ],
+  "size": 512
+ },
+ "plaster-ceiling": {
+  "tile": [
+   3,
+   3
+  ],
+  "size": 512
+ },
+ "oldwood-ceiling": {
+  "tile": [
+   3,
+   3
+  ],
+  "size": 1024
+ },
+ "oldwood-beam": {
+  "tile": [
+   1.6,
+   1.6
+  ],
+  "size": 512
+ },
+ "larch-interior": {
+  "tile": [
+   2.4,
+   2.4
+  ],
+  "size": 512
+ },
+ "wellness-wall": {
+  "tile": [
+   2.4,
+   2.4
+  ],
+  "size": 1024
+ },
+ "bath-wall": {
+  "tile": [
+   2.4,
+   2.4
+  ],
+  "size": 1024
+ },
+ "oak-floor": {
+  "tile": [
+   4.4,
+   4.4
+  ],
+  "size": 1024
+ },
+ "oak-chevron": {
+  "tile": [
+   2.4,
+   2.4
+  ],
+  "size": 1024
+ },
+ "limestone-floor": {
+  "tile": [
+   1.8,
+   1.8
+  ],
+  "size": 1024
+ },
+ "wellness-floor": {
+  "tile": [
+   2.4,
+   2.4
+  ],
+  "size": 1024
+ },
+ "slate-floor": {
+  "tile": [
+   1.8,
+   1.8
+  ],
+  "size": 512
+ },
+ "flagstone": {
+  "tile": [
+   2.4,
+   2.4
+  ],
+  "size": 512
+ },
+ "concrete-floor": {
+  "tile": [
+   3,
+   3
+  ],
+  "size": 512
+ },
+ "stone-facade": {
+  "tile": [
+   2,
+   2
+  ],
+  "size": 1024
+ },
+ "stone-chimney": {
+  "tile": [
+   1.4,
+   1.4
+  ],
+  "size": 512
+ },
+ "stone-sill": {
+  "tile": [
+   3,
+   3
+  ],
+  "size": 512
+ },
+ "larch-facade": {
+  "tile": [
+   2.4,
+   2.4
+  ],
+  "size": 1024
+ },
+ "larch-soffit": {
+  "tile": [
+   2.4,
+   2.4
+  ],
+  "size": 512
+ },
+ "larch-fascia": {
+  "tile": [
+   1.6,
+   1.6
+  ],
+  "size": 512
+ },
+ "shutter": {
+  "tile": [
+   1.2,
+   1.2
+  ],
+  "size": 512
+ },
+ "lauze": {
+  "tile": [
+   3,
+   2.7
+  ],
+  "size": 1024
+ },
+ "log": {
+  "tile": [
+   1,
+   1
+  ],
+  "size": 256
+ },
+ "oak-trim": {
+  "tile": [
+   1.2,
+   1.2
+  ],
+  "size": 256
+ },
+ "oak-sill": {
+  "tile": [
+   1.2,
+   1.2
+  ],
+  "size": 256
+ },
+ "oak-door": {
+  "tile": [
+   1.6,
+   1.6
+  ],
+  "size": 512
+ },
+ "oak-stair": {
+  "tile": [
+   1.28,
+   1.28
+  ],
+  "size": 512
+ },
+ "oak-rail": {
+  "tile": [
+   0.8,
+   0.8
+  ],
+  "size": 256
+ },
+ "larch-deck": {
+  "tile": [
+   2.8,
+   2.8
+  ],
+  "size": 512
+ },
+ "pool-tile": {
+  "tile": [
+   1.6,
+   1.6
+  ],
+  "size": 512
+ },
+ "paver": {
+  "tile": [
+   2.4,
+   2.4
+  ],
+  "size": 512
+ },
+ "snow": {
+  "tile": [
+   6,
+   6
+  ],
+  "size": 512
+ }
+}

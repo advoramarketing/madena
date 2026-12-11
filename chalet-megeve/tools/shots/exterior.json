@@ -1,0 +1,6 @@
+[
+  {"name":"ext-so-links","pos":[-24,9,26],"target":[-1,3.5,0],"fov":45},
+  {"name":"ext-so-rechts","pos":[18,8,26],"target":[1,3.5,0],"fov":45},
+  {"name":"ext-ne","pos":[6,10,-28],"target":[0,4,-2],"fov":45},
+  {"name":"ext-top","pos":[0.5,45,4],"target":[0,0,0],"fov":40}
+]

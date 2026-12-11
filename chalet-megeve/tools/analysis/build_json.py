@@ -188,9 +188,21 @@ DROP_FINAL = {'RDC-auto17'}  # zwaaiboog van Fe-19, zelfde opening als RDC-auto4
 def footprint(key):
     F = EX['floors'][key]
     W = unary_union([Polygon(r['outer'], r['holes']) for r in F['wall_union']]).buffer(0)
+    # openingen dichten (de muur is in het plan bij elke opening onderbroken)
+    rects = []
+    for o in RJ[key]['openings']:
+        if o.get('c') and o.get('u') and o.get('width') and o.get('depth'):
+            c, u, w = o['c'], o['u'], o['width']
+            n = (-u[1], u[0]); a, b = o['depth']
+            rects.append(Polygon([(c[0] + u[0] * sx * w / 2 + n[0] * t, c[1] + u[1] * sx * w / 2 + n[1] * t) for sx, t in [(-1, a), (1, a), (1, b), (-1, b)]]))
+    W = unary_union([W] + rects).buffer(0)
     Wc = W.buffer(0.6, resolution=4).buffer(-0.6, resolution=4)
     polys = Wc.geoms if hasattr(Wc, 'geoms') else [Wc]
-    return unary_union([Polygon(p.exterior) for p in polys if p.area > 5])
+    fp = unary_union([Polygon(p.exterior) for p in polys if p.area > 5])
+    if fp.geom_type != 'Polygon':
+        print('   !! voetafdruk', key, 'bestaat uit', len(fp.geoms), 'delen; grootste genomen')
+        fp = max(fp.geoms, key=lambda q: q.area)
+    return fp
 
 
 def outside_side(fp, o):
@@ -336,6 +348,46 @@ def roof_of(z):
     return 'dak-links' if sum(xs) / len(xs) < -1.9 else 'dak-rechts'
 
 
+
+def _orect(c, u, w, a, b):
+    n = (-u[1], u[0])
+    pts = [(c[0] + u[0] * s * w / 2 + n[0] * t, c[1] + u[1] * s * w / 2 + n[1] * t) for s, t in [(-1, a), (1, a), (1, b), (-1, b)]]
+    return Polygon(pts)
+
+
+def fill_openings(W, openings):
+    """In het plan is de muur bij elke opening onderbroken. Vul de opening terug met de muurdikte van de
+    aangrenzende muurstukken (projectie op de normaal), begrensd tot de diepte van het openingssymbool."""
+    fills = []
+    for o in openings:
+        c, u, w = o['c'], o['u'], o['width']
+        d0, d1 = o['depth']
+        n = (-u[1], u[0])
+        ts = []
+        for side in (-1, 1):
+            s0, s1 = (w / 2, w / 2 + 0.16)
+            pts = [(c[0] + u[0] * side * s * 1 + n[0] * t, c[1] + u[1] * side * s + n[1] * t) for s, t in [(s0, d0 - 0.3), (s1, d0 - 0.3), (s1, d1 + 0.3), (s0, d1 + 0.3)]]
+            stub = W.intersection(Polygon(pts))
+            if stub.is_empty or stub.area < 1e-4:
+                continue
+            for g in (stub.geoms if hasattr(stub, 'geoms') else [stub]):
+                if g.geom_type != 'Polygon':
+                    continue
+                for x, y in g.exterior.coords:
+                    ts.append((x - c[0]) * n[0] + (y - c[1]) * n[1])
+        if ts:
+            a, b = max(min(ts), d0 - 0.05), min(max(ts), d1 + 0.05)
+        else:
+            a, b = d0, d1
+        if b - a < 0.03:
+            a, b = d0, d1
+        o['wall_t'] = [R(a), R(b)]
+        fills.append(_orect(c, u, w + 0.004, a, b))
+    if not fills:
+        return W
+    return unary_union([W] + fills).buffer(0)
+
+
 def wall_pieces(floors_out):
     env = box(-16, -12, 16, 12)
     keys = ['RDC', 'R1', 'R2']
@@ -349,6 +401,8 @@ def wall_pieces(floors_out):
     for k, key in enumerate(keys):
         F = EX['floors'][key]
         W = unary_union([Polygon(r['outer'], r['holes']) for r in F['wall_union']]).buffer(0)
+        fo = next(f for f in floors_out if f['id'] == key)
+        W = fill_openings(W, fo['openings'])
         zs = usable[key]; cs = cells[key]
         # R+2: muren tussen volume links en volume rechts horen bij het hoge volume (rechts)
         assign = list(range(len(zs)))
@@ -359,15 +413,18 @@ def wall_pieces(floors_out):
                 continue
             owner = z
             if key == 'R2' and roof_of(z) == 'dak-links':
-                # stukken binnen 0,35 m van een zone van het hoge volume gaan naar die zone
-                dz = [(Polygon(q['poly'], q['holes']).distance(p), q) for q in zs if roof_of(q) == 'dak-rechts']
-                near = [q for d, q in dz if d < 0.35]
-                if near:
-                    for g in (p.geoms if hasattr(p, 'geoms') else [p]):
-                        dd = [(Polygon(q['poly'], q['holes']).distance(g), q) for q in near]
-                        d0, q0 = min(dd, key=lambda t: t[0])
-                        pieces.append((g, q0 if d0 < 0.35 else z))
-                    continue
+                # muurdelen binnen 0,35 m van een zone van het hoge volume gaan naar die zone (zij lopen door tot het hoge dak)
+                Dz = [q for q in zs if roof_of(q) == 'dak-rechts']
+                Dbuf = unary_union([Polygon(q['poly'], q['holes']).buffer(0.35) for q in Dz]).buffer(0)
+                near_p, far_p = p.intersection(Dbuf), p.difference(Dbuf)
+                for g in (far_p.geoms if hasattr(far_p, 'geoms') else [far_p]):
+                    if g.geom_type == 'Polygon' and g.area > 1e-4:
+                        pieces.append((g, z))
+                for g in (near_p.geoms if hasattr(near_p, 'geoms') else [near_p]):
+                    if g.geom_type == 'Polygon' and g.area > 1e-4:
+                        q0 = min(Dz, key=lambda q: Polygon(q['poly'], q['holes']).distance(g))
+                        pieces.append((g, q0))
+                continue
             for g in (p.geoms if hasattr(p, 'geoms') else [p]):
                 pieces.append((g, owner))
         res = []
