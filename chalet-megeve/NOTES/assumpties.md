@@ -1,0 +1,60 @@
+# Aannames en keuzes
+
+Elke keuze die niet rechtstreeks uit de plannen volgt, staat hier. De plannen zijn "plans de principe": het model is een ontwerpvisualisatie, geen uitvoeringsplan. Onderaan staat een lijst van punten die de opdrachtgever best bevestigt.
+
+## Project en werkwijze
+
+- **Projectmap.** De repository bevat een ander project (een Next.js-website). Het chalet staat volledig in de submap `chalet-megeve/`, zodat niets van de bestaande site verandert.
+- **Geen externe opslag.** Het plan en de afgeleide gegevens blijven in de repository. Er is niets naar externe diensten gestuurd.
+- **Geen beschermde beelden of modellen.** Alle meubels, materialen en texturen zijn procedureel gemaakt. Referenties staan als tekstbronnen in de design bible.
+
+## Plannen en geometrie
+
+- Muren, openingen, trappen, balkons, zwembad en dakomtrek komen uit de vectoren van de PDF (zie `NOTES/plan-analyse.md`).
+- Vloerpakket 0,30 m tussen afgewerkte vloer en plafond eronder.
+- Raamhoogtes en borstweringen volgen de ramenlijst. Binnendeuren 210 cm (RDC 202 cm) zoals op het plan. Deuren zonder code: 210 cm.
+- De voordeur Fe-19 hangt in de diepe doorgang bovenaan de portiektrap, op de lijn van de getekende deurboog.
+- Kleine restzones in dagkanten en spleten (minder dan 0,25 m²) zijn geen ruimte; de vloer loopt er gewoon door.
+- De gesloten ruimte van 3,2 m² naast de lift op het RDC (geen deur, geen label) is een technische schacht. Op R+2 is de smalle strook naast de lift ook een schacht.
+- Open ruimtes zonder muur (salon en eetkamer, keuken, bibliotheek en circulatie) zijn voor de zones en de infopanelen gescheiden door een denkbeeldige lijn; in 3D blijven ze open.
+
+## Peilen en terrein
+
+- Peilen volgens de peilsymbolen (zie `NOTES/niveaus.md`).
+- Terrein NE op ±0,00 (voordeurtrap van 7 treden, schuifpui fitness op +0,11, technische deur met borstwering -30).
+- Terrein SO links op ±0,00 (skideur), terras SO rechts op +1,05 (wellness en onderkant buitentrap).
+- Het terrein rondom is een zachte helling naar het zuidwesten met droge stenen keermuurtjes; het perceel zelf staat niet in het dossier.
+- **Overdekte buitentrap.** De lange trap tussen beide volumes is onverwarmd (geen isolatie aan de trapzijde) en loopt van het terras op +1,05 naar Dgt 3. Hij is overdekt met een plat dak op ongeveer +6,0 en heeft onderaan een bordes op terraspeil.
+
+## Dak (interpretatie)
+
+- Twee zadeldaken, nok evenwijdig aan de lange gevels zoals de stippellijnen op R+2 tonen.
+- **Helling 50% (26,6 graden).** De design bible noemt 50 tot 70% voor Megève; 50% houdt de massa rustig en geeft toch een hoge kathedraalruimte (nok 9,92 m boven ±0,00 links en 11,30 m rechts).
+- Muurplaat 2,50 m boven de afgewerkte vloer van R+2 aan de NE-gevel; aan de SO-gevel iets hoger door de nok die niet exact in het midden ligt.
+- Oversteken zoals getekend: 0,7 m NE, 1,1 tot 1,3 m SO (boven de balkons, wat de regel van Megève volgt dat balkons onder het overstek liggen), kopgevels 0,4 tot 0,9 m.
+- Dakbedekking: lauzes (natuursteenplaten) in grijze en roestbruine tinten, met vier dakvensters zoals getekend.
+- Op R+2 zijn de plafonds open tot onder het dak, met zichtbare spanten, gordingen en een gepleisterd of houten dakbeschot.
+
+## Gevels (interpretatie)
+
+- Stenen sokkel in breuksteen tot ongeveer 1,0 m boven het terrein van het RDC, daarboven gevelbekleding in verweerd lariks (verticale planken met latten), zoals de design bible voorschrijft voor Megève.
+- Volume NO: het RDC in steen (het ligt half in de helling), daarboven hout.
+- Ramen en deuren in donker geolied eiken of lariks met dunne profielen; diepe dagkanten.
+- Houten luiken op de gewone ramen (niet op de grote glaspuien), uitgevoerd als vlakke, gepatineerde paneelluiken.
+- Balkons met massieve houten borstwering met eenvoudig uitgezaagde planken (geen kitsch), op houten consoles.
+- Schoorsteen van de salonhaard in steen, door het lage dak.
+
+## Inrichting en materialen
+
+- Stijl, palet en materialen volgens `NOTES/design-bible.md`.
+- Zwembad: kuip volgens de plaat op het plan (17,81 m²), diepte 1,40 m aangenomen, waterlijn 12 cm onder de rand.
+- Sauna en infraroodcabine en hammam volgens de cabines die op het plan getekend zijn; inrichting naar de design bible.
+- Bedmaten zoals getekend (180, 160 en 200 x 200 cm).
+
+## Te bevestigen door de opdrachtgever
+
+1. Dakhelling (nu 50%) en dakbedekking (nu lauzes): het PLU van Megève en de wens van de klant bepalen dit.
+2. De lezing van de lange trap tussen beide volumes als overdekte buitentrap.
+3. Terreinpeilen rondom (NE op ±0,00, terras SO op +1,05) en de inplanting op het perceel.
+4. Gevelmaterialen: hoogte van de stenen sokkel en de soort gevelhout.
+5. Diepte van het zwembad en de inrichting van de wellness (sauna met infrarood, hammam, douche).
