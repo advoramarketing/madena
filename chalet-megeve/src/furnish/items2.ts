@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import type { Kit } from './kit';
 import { flames, waterMaterial } from './fx';
 
-const WARM = '#ffd8ae';
+const WARM = '#ffe4c8';
 
 // ------------------------------------------------------------------ keuken
 export interface RunP { w: number; d?: number; h?: number; front?: string; top?: string; sinkAt?: number; hobAt?: number; uppers?: 'shelves' | 'cabinets' | 'none'; upperFront?: string; ceil?: number; tall?: 'left' | 'right' | 'both'; tallW?: number; steel?: boolean }

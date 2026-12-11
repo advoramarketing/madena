@@ -56,6 +56,8 @@ Elke keuze die niet rechtstreeks uit de plannen volgt, staat hier. De plannen zi
 - Op basis van het Pinterest-bord "Chalet de luxe Megève" en de bronnen in `NOTES/referenties.md`: oud hout op de wanden met ledlijnen, onyx en calacatta, verlichte steen- en zoutwanden, bouclé-fauteuils, schapenvachten, boomstamtafels, zwart-witfoto's van bergen, bubbelluster en een sterrenhemel in de massageruimte. Alles is zelf gemodelleerd; de beelden dienen enkel als inspiratie.
 - Gasten-WC's: wanden in calacatta, plafond in oud hout. De WC op het RDC krijgt een verlichte onyxwand achter de fontein en een wand in oud hout.
 - Badkamers en gangen: plafond in oud hout in plaats van pleisterwerk, voor een warmer geheel.
+- Alle andere WC's (R+1 en de gasten-WC op R+2): boven het inbouwreservoir een plankje in travertijn met een takje in een vaas en een verlichte strook onyx tot bijna aan het plafond.
+- Bijkeuken: eiken fronten met een blad in marmer in plaats van rvs, met een tweede plafondspot. Het professionele fornuis blijft.
 - Houten oppervlakken: fijne, bijna evenwijdige jaarringen met een zachte vlam (vroeger een golvend patroon dat op multiplex leek).
 
 ## Technische ingrepen in het plan
@@ -70,6 +72,10 @@ Elke keuze die niet rechtstreeks uit de plannen volgt, staat hier. De plannen zi
 - Binnen en buiten krijgen elk een eigen belichting en omgevingssterkte. Binnen brandt het hemelslicht (dat geen muren kent) grotendeels uit, anders kleurt de paarse schemer de kamers roze.
 - Bloom wordt opgeteld in plaats van met 'screen' gemengd (dat gaf roze kringen rond lampen) en reageert enkel op echt felle bronnen.
 - Spiegels tonen de omgeving op volle sterkte, ook al is de omgevingssterkte binnen gedempt.
+- Elke kamer heeft een eigen lichtsonde (kubusopname). Die wordt een halve seconde na het binnenkomen nog eens opgenomen, zodat de lampen van de kamer zeker meetellen. Zonder die tweede opname bleven spiegels soms zwart.
+- Een glanzend vlak vlak bij een lamp gaf soms een piek boven het bereik van de beeldbuffer. Dat maakte het hele beeld zwart. Elke shader begrenst nu zijn uitvoer.
+- Kleine ruimtes (WC's, bergingen) toont de rondleiding eerst van net buiten de deur, door de opening, zoals een vastgoedfoto. Het tweede beeld staat binnen.
+- Marmer en onyx zijn procedureel: lange, vloeiende aders die komen en gaan, geen foto's.
 
 ## Te bevestigen door de opdrachtgever
 

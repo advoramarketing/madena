@@ -4,7 +4,7 @@ import * as THREE from 'three';
 import type { Kit } from './kit';
 import { flames, paintingTexture, mountainPhoto } from './fx';
 
-const WARM = '#ffd8ae';
+const WARM = '#ffe4c8';
 const r = (seed: number) => {
   let s = seed * 9301 + 49297;
   return () => ((s = (s * 9301 + 49297) % 233280) / 233280);

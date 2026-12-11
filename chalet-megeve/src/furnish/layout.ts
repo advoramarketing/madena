@@ -111,7 +111,7 @@ export class Placer {
     this.k.push(x, this.floorY, z, 0);
     this.k.cylB('bronze-satin', 0.05, 0.05, 0.012, 0, hh - 0.006, 0, { seg: 16 });
     this.k.cylB('bulb', 0.035, 0.035, 0.004, 0, hh - 0.01, 0, { seg: 14 });
-    this.k.light(0, hh - 0.1, 0, '#ffd8ae', intensity, 5);
+    this.k.light(0, hh - 0.1, 0, '#ffe4c8', intensity, 5);
     this.k.pop();
     return this;
   }

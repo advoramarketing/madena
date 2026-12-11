@@ -3,6 +3,14 @@ import * as THREE from 'three';
 import { EffectComposer, RenderPass, EffectPass, BlendFunction, BloomEffect, ToneMappingEffect, ToneMappingMode, SMAAEffect, SMAAPreset, VignetteEffect } from 'postprocessing';
 import { N8AOPostPass } from 'n8ao';
 
+// Een spiegelend vlak (glas, gepolijste steen) vlak bij een lamp geeft pieken boven het bereik van de
+// half-float beeldbuffer (65504). Die worden oneindig, de bloom verspreidt ze en het hele beeld wordt zwart.
+// Daarom begrenst elke standaardshader zijn uitvoer ruim onder die grens.
+THREE.ShaderChunk.opaque_fragment = THREE.ShaderChunk.opaque_fragment.replace(
+  'gl_FragColor = vec4( outgoingLight, diffuseColor.a );',
+  'gl_FragColor = vec4( min( outgoingLight, vec3( 8000.0 ) ), diffuseColor.a );',
+);
+
 export type Quality = 'hoog' | 'midden' | 'laag';
 
 export function detectQuality(): Quality {

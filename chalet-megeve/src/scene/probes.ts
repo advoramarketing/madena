@@ -87,13 +87,25 @@ export class Probes {
     return pr.env;
   }
 
+  /** diagnose: gemiddelde helderheid per kubusvlak van de laatste opname */
+  stats() {
+    const S = this.cubeRT.width, buf = new Uint16Array(S * S * 4), out: number[] = [];
+    for (let f = 0; f < 6; f++) {
+      this.renderer.readRenderTargetPixels(this.cubeRT, 0, 0, S, S, buf, f);
+      let s = 0;
+      for (let i = 0; i < buf.length; i += 4) s += THREE.DataUtils.fromHalfFloat(buf[i]) + THREE.DataUtils.fromHalfFloat(buf[i + 1]) + THREE.DataUtils.fromHalfFloat(buf[i + 2]);
+      out.push(+(s / (S * S)).toFixed(3));
+    }
+    return out;
+  }
+
   /** is de sonde voor deze lichtstand al opgenomen */
   fresh(id: string, mode: string) {
     const pr = this.probes.get(id);
     return !!pr?.env && pr.mode === mode;
   }
 
-  invalidate() {
-    for (const p of this.probes.values()) p.mode = '';
+  invalidate(id?: string) {
+    for (const [k, p] of this.probes) if (!id || k === id) p.mode = '';
   }
 }

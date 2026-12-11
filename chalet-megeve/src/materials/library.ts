@@ -135,7 +135,7 @@ const DEFS: Record<string, Def> = {
   // luxe-afwerking (referenties: NOTES/referenties.md)
   onyx: { tex: () => T.marble('#e7c58f', '#a8682e', 121, 512, 1.1), rough: 0.18, normalScale: 0.2, physical: { clearcoat: 0.5, clearcoatRoughness: 0.15 } },
   'onyx-lit': { tex: () => T.marble('#f0cf98', '#b0702f', 123, 512, 1.4), rough: 0.25, normalScale: 0.2, emissive: '#ffffff', emissiveIntensity: 0.0, emissiveMap: true },
-  calacatta: { tex: () => T.marble('#f2eee8', '#b5965f', 125, 1024, 1.8), rough: 0.16, normalScale: 0.25, physical: { clearcoat: 0.45, clearcoatRoughness: 0.12 } },
+  calacatta: { tex: () => T.marble('#f3f0eb', '#a49682', 125, 1024, 1.8), rough: 0.16, normalScale: 0.25, physical: { clearcoat: 0.45, clearcoatRoughness: 0.12 } },
   'stone-lit': { tex: () => T.marble('#d2b58c', '#8f6d48', 127, 512, 1.6), rough: 0.75, normalScale: 1.6, emissive: '#ffffff', emissiveIntensity: 0.0, emissiveMap: true },
   'salt-lit': { tex: () => T.stoneTiles({ seed: 129, tone: '#e9b48e', tileW: 0.2, tileH: 0.1, tileM: 0.8, rough: 0.7, veins: 0.3, pores: 0.3, size: 512 }), normalScale: 0.9, emissive: '#ffffff', emissiveIntensity: 0.0, emissiveMap: true },
   'fur-dark': { tex: () => T.boucle('#6e5846', 131, 256, 0.14), rough: 1, normalScale: 2.6, physical: { sheen: 0.9, sheenRoughness: 0.9, sheenColor: new THREE.Color('#c9b39a') } },

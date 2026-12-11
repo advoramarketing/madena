@@ -1,5 +1,5 @@
 // Neemt beelden vanuit vaste camerapunten (wereldcoördinaten, oog op loophoogte).
-// Gebruik: node tools/shots/views.mjs url outdir modus '[["naam",[x,y,z],[tx,ty,tz]],...]'
+// Gebruik: node tools/shots/views.mjs url outdir modus '[["naam",[x,y,z],[tx,ty,tz],fov?],...]'
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
@@ -16,8 +16,8 @@ await page.waitForFunction(() => window.__ready === true, null, { timeout: 60000
 await page.evaluate(async (m) => { await window.__api.mode(m); }, mode);
 if (process.env.TUNE) await page.evaluate((t) => window.__api.tune(t), JSON.parse(process.env.TUNE));
 const settle = async (n = 9) => { const f0 = await page.evaluate(() => window.__api.frames()); await page.waitForFunction((f) => window.__api.frames() >= f, f0 + n, { timeout: 300000, polling: 200 }); };
-for (const [name, pos, target] of views) {
-  await page.evaluate(([p, t]) => window.__api.view(p, t), [pos, target]);
+for (const [name, pos, target, fov] of views) {
+  await page.evaluate(([p, t, f]) => window.__api.view(p, t, f ?? 45), [pos, target, fov]);
   await settle();
   await page.screenshot({ path: path.join(outDir, `${name}.png`) });
   console.log('beeld', name);

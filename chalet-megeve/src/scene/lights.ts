@@ -35,7 +35,7 @@ export class LightManager {
 
   constructor(scene: THREE.Scene, private ctx: Ctx, private specs: LightSpec[], n = 10) {
     for (let i = 0; i < n; i++) {
-      const l = new THREE.PointLight('#ffd8ae', 0, 6, 2);
+      const l = new THREE.PointLight('#ffe4c8', 0, 6, 2);
       l.castShadow = false;
       l.name = 'pool-' + i;
       scene.add(l);
@@ -95,7 +95,7 @@ export class LightManager {
   }
 
   /** algemene sterkte van de binnenlampen (fijnregeling per lichtstand) */
-  scale = 1;
+  scale = 0.75;
 
   update(cam: THREE.Vector3, zone: ZoneX | null, dt: number) {
     this.t += dt;

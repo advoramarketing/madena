@@ -409,11 +409,15 @@ export function leather(tone = '#7a4a2a', seed = 41, size = 512, tileM = 0.5): T
 export function marble(tone = '#e8e0d2', vein = '#9a8c7a', seed = 43, size = 1024, tileM = 1.2): TexSet {
   return cached('marble' + tone + vein + seed, () => {
     const t = hex(tone), vc = hex(vein);
-    const fb = makeFbm(seed, 2, 7), fb2 = makeFbm(seed + 1, 3, 6);
+    const fb = makeFbm(seed, 2, 5), fb2 = makeFbm(seed + 1, 3, 5), fb3 = makeFbm(seed + 2, 2, 4), fine = makeFbm(seed + 3, 32, 3);
     const gen: Gen = (u, v) => {
-      const n = fb(u, v), m = fb2(u, v);
-      const s = Math.sin((u * 3 + v * 1.5 + n * 4) * Math.PI);
-      const vm = Math.pow(1 - Math.abs(s), 18) * 0.8 + Math.pow(1 - Math.abs(Math.sin((u * 7 - v * 2 + m * 6) * Math.PI)), 40) * 0.5;
+      const n = fb(u, v), m = fb2(u, v), q = fb3(u, v);
+      // lange, vloeiende aders: een diagonale golf die de ruis enkel vervormt (geen gesloten lusjes)
+      const s = Math.sin((u * 2 + v + n * 1.8 + m * 0.6 + (fine(u, v) - 0.5) * 0.05) * Math.PI);
+      const a = 1 - Math.abs(s), b = 1 - Math.abs(Math.sin((u * 5 - v * 2 + m * 2.2 + n * 0.7) * Math.PI));
+      // aders komen en gaan: sterk op de ene plek, bijna weg op de andere
+      const fa = 0.3 + 0.7 * smooth(0.35, 0.62, q), fbv = smooth(0.42, 0.66, 1 - q);
+      const vm = (Math.pow(a, 60) * 0.75 + Math.pow(a, 9) * 0.12) * fa + Math.pow(b, 160) * 0.4 * fbv;
       const c: RGB = mixc(mixc(t, [t[0] * 0.94, t[1] * 0.92, t[2] * 0.9], m), vc, clamp01(vm));
       return { c, h: 0.5, r: 0.18 + m * 0.08 };
     };

@@ -1,0 +1,44 @@
+# Checklist
+
+Elk punt is pas afgevinkt na een visuele of geautomatiseerde controle in deze bouwomgeving (headless Chromium met SwiftShader). Waar een controle hoort, staat erbij hoe ze gebeurd is.
+
+## Fasen
+
+- [x] Fase 0: project opgezet (Vite, Three.js r187, TypeScript), mappenstructuur, Playwright-scripts in `tools/`.
+- [x] Fase 1: design bible in `NOTES/design-bible.md` met genummerde bronnen, aangevuld met `NOTES/referenties.md` (Pinterest-bord van de opdrachtgever, enkel inspiratie).
+- [x] Fase 2: techniekonderzoek in `NOTES/techkeuze.md` en `NOTES/techniek.md`, met eigen metingen.
+- [x] Fase 3: plananalyse uit de PDF (vectoren, kalibratie, peilen) naar `data/chalet.json`, met overlays in `NOTES/validatie/`.
+- [x] Fase 4: ruimtefiches per ruimte in `NOTES/ruimtes/`.
+- [x] Fase 5: architectuur uit de JSON: muren, ramen, deuren, trappen, lift, daken, gevels, terras, zwembad en omgeving.
+- [x] Fase 6: inrichting en afwerking van alle ruimtes, binnen en buiten.
+- [x] Fase 7: licht en sfeer in drie standen (dag, schemering, nacht).
+- [x] Fase 8: wandeling en interface.
+- [x] Fase 9: kwaliteitscontrole (zie hieronder).
+- [x] Fase 10: oplevering (zie hieronder).
+
+## Plan en opdracht
+
+- [x] Het plan-PDF in `plan/` is enkel gelezen, nooit gewijzigd (de wijzigingsdatum is die van het binnenhalen). Het staat in `.gitignore` en gaat niet mee naar de repository; `plan/LEESMIJ.md` legt dat uit.
+- [x] Niet gebouwd: Fe-03, Fe-22, Fe-24, Fe-25 en de "fenêtre condamnée" naast Fe-14. Gecontroleerd in `data/chalet.json`: deze codes komen er niet in voor; op die plaatsen staat een volle muur.
+- [x] Oriëntatie: plan-boven wijst naar het noordoosten (NE boven), in het model, de minimap en de doorsnede. Vermeld in de interface.
+- [x] Alle 37 ruimtes van het plan zijn ingericht, plus terras, balkons, loggia en omgeving.
+- [x] Geen auteursrechtelijk beschermde foto's of modellen: alle meubels zijn parametrisch gemodelleerd, alle texturen procedureel gegenereerd (`tools/gen-textures.ts`). Bronnen van inspiratie staan in `NOTES/design-bible.md`, `NOTES/referenties.md` en `NOTES/assets.md`.
+
+## Kwaliteitscontrole
+
+- [ ] Elke ruimte vanuit twee standpunten bekeken en goedgekeurd (rondleiding `tools/shots/room-tour.mjs`, standen a en b).
+- [x] Buiten vanuit vier hoeken, overdag en 's nachts (`tools/shots/stills-ext.json`): zuidwest, zuidoost, noordoost en noordwest. Bij nacht branden de ramen, de terrasverlichting en de grondspots langs de noordgevels.
+- [x] Trappen: elke trap op en af met de echte wandelbesturing (botsing en vloerhoogte), en door alle 40 deuren (`tools/debug/walk_node.ts`).
+- [x] Botsing: je loopt niet door muren of meubels (zelfde test, plus wandelen in de interfacetest).
+- [x] Interface op desktop (`tools/shots/ui-check.mjs`): intro, start, wandelen, ruimtelijst, verdiepingskeuze, lichtstanden, doorsnede, orbit, bediening, fotomodus, rondleiding, lift naar R+2. Geen fouten in de console.
+- [x] Mobiel (iPhone 13-emulatie): intro, start, joystick zichtbaar, menu bruikbaar.
+- [x] Prestaties gemeten met `__api.perf()` (scènepass, kwaliteit hoog): 359 tot 459 draw calls en 1,77 tot 1,88 miljoen driehoeken per standpunt (buiten, salon, keuken, master, masterbadkamer, wellness, inkom), 250 geometrieën, ongeveer 250 texturen, 167 MB JS-geheugen. Dat past in het desktopbudget uit `NOTES/techniek.md` (tot 1.000 draw calls) en ligt rond het budget voor middenklasse (400). Op telefoons zakt de interface automatisch naar kwaliteit laag (kleinere sondes, minder lampen, geen AO). Een echte framerate is hier niet te meten: SwiftShader rendert op de CPU.
+- [ ] Geen lange streepjes (em dash, en dash) in teksten, documenten en code.
+- [ ] `npm run build` slaagt en `dist/` is een statische site.
+
+## Oplevering
+
+- [x] `README.md` met starten, bediening, structuur en URL-opties.
+- [x] `NOTES/assets.md` en `NOTES/assumpties.md`.
+- [ ] Stilstaande beelden in `export/stills/` (binnen en buiten).
+- [ ] Videorondleiding `export/rondleiding.mp4`.

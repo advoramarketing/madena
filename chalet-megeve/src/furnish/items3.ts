@@ -4,8 +4,8 @@
 // Zelfde conventies als items.ts: voorkant naar +z, achterkant tegen de muur op z = 0 waar vermeld.
 import type { Kit } from './kit';
 
-const WARM = '#ffd8ae';
-const LED = '#ffcf8f';
+const WARM = '#ffe4c8';
+const LED = '#ffdcae';
 
 function rnd(seed: number) {
   let s = seed >>> 0 || 1;
@@ -322,7 +322,7 @@ export function litStoneWall(k: Kit, p: { w: number; h: number; y0?: number; mat
       k.boxB(m, bw, 0.095, 0.03 + R() * 0.02, x + bw / 2, y0 + y, 0.035, { uvOff: [R() * 3, R() * 3] });
     }
   }
-  k.light(0, y0 + p.h * 0.5, 0.5, '#ffbf80', p.light ?? 10, 3.5, 'strip', { always: true });
+  k.light(0, y0 + p.h * 0.5, 0.5, '#ffd09a', p.light ?? 10, 3.5, 'strip', { always: true });
 }
 
 /** dumbbellnis in hout met verlichte leggers en staande halters; achterkant tegen de muur */

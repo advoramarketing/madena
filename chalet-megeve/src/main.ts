@@ -92,18 +92,29 @@ const section = new Section(renderer);
 section.attach([built.arch, built.roof, built.site, furn.root], [built.arch, built.roof]);
 const walker = new Walker(camera, renderer.domElement, built.ctx, built.steps, furn.colliders, built.pool.poly);
 lights.los = (ax, az, bx, bz, y) => walker.los(ax, az, bx, bz, y);
-probes.relocate((x, z, y) => walker.blockedAt(x, z, y, 0.3));
+// sondes niet in een meubel en niet vlak onder een hanglamp (die vult anders de weerspiegeling); plafondspots hangen hoger en tellen niet
+probes.relocate((x, z, y) => walker.blockedAt(x, z, y, 0.3) || furn.lights.some((l) => l.kind === 'lamp' && l.pos.y > y + 1.6 && l.pos.y < y + 2.15 && Math.hypot(l.pos.x - x, l.pos.z - z) < 0.75));
 let mode: Mode = 'dag';
 
 // ---------------------------------------------------------------- standpunten per kamer
-type View = { pos: number[]; target: number[] };
+type View = { pos: number[]; target: number[]; fov?: number };
 const OVERRIDE: Record<string, View & { alt?: View }> = {
-  'RDC-Entrée': { pos: [1.75, 2.65, -2.1], target: [0.55, 2.2, 0.9] },
+  'RDC-Entrée': { pos: [2.05, 2.65, -2.75], target: [0.75, 2.15, 0.9], alt: { pos: [1.55, 2.65, 1.0], target: [1.45, 2.1, -2.6] } },
+  'RDC-Salle_de_sport': { pos: [4.3, 1.72, -0.35], target: [4.3, 1.25, -5.0], alt: { pos: [4.25, 1.72, -5.2], target: [3.9, 1.25, -0.6] } },
   'RDC-Local_Technique': { pos: [10.4, 2.62, -1.75], target: [7.4, 1.85, -4.4], alt: { pos: [7.25, 2.62, -3.05], target: [10.3, 1.95, -3.6] } },
+  'R1-Chambre_1': { pos: [-7.2, 3.9, -4.7], target: [-8.6, 3.2, -2.2], fov: 60, alt: { pos: [-7.25, 3.9, -1.75], target: [-9.6, 3.35, -4.7], fov: 60 } },
+  'R1-Sdb_5': { pos: [10.4, 5.3, -3.35], target: [8.4, 4.4, -5.0], fov: 60, alt: { pos: [9.4, 5.26, -3.3], target: [11.0, 4.55, -5.0], fov: 60 } },
+  'R1-Rgt': { pos: [-1.23, 5.26, -2.8], target: [-1.0, 4.5, -5.0], fov: 62, alt: { pos: [-1.3, 5.26, -2.75], target: [-0.8, 4.3, -4.6], fov: 56 } },
+  'R2-Arrière_cuisine': { pos: [10.2, 7.91, -2.4], target: [8.6, 7.35, -5.3], fov: 60, alt: { pos: [8.7, 7.91, -3.9], target: [11.0, 7.3, -4.6], fov: 60 } },
   'R2-Salon_réception': { pos: [-10.3, 6.48, 2.6], target: [-5.3, 6.15, 0.1] },
   'R2-Salle_à_manger': { pos: [-9.5, 6.48, -5.2], target: [-5.5, 6.1, -3.2] },
   'R2-Coin_biblio': { pos: [9.9, 7.93, 3.3], target: [5.9, 7.6, -0.2] },
   'R2-Cuisine': { pos: [4.9, 7.93, -1.9], target: [7.0, 7.55, -4.2] },
+};
+/** enkel een vaste tweede hoek (de eerste kiest het algoritme goed) */
+const ALT: Record<string, View> = {
+  'R1-Chambre_5_master': { pos: [7.9, 5.26, 3.3], target: [10.4, 4.8, -0.5] },
+  'R1-Chambre_3': { pos: [1.89, 5.26, 1.46], target: [-0.3, 4.7, 2.48] },
 };
 function centroid(r: V2[]): V2 {
   let a = 0, cx = 0, cz = 0;
@@ -210,7 +221,7 @@ function doorView(id: string) {
   if (!z || z.level === null) return null;
   const ring = z.poly as V2[];
   const c = centroid(ring);
-  const doors: { pos: V2; dir: V2; w: number; placard: boolean }[] = [];
+  const doors: { pos: V2; c: V2; dir: V2; w: number; placard: boolean }[] = [];
   for (const o of built.ctx.openings) {
     if (o.outSign !== 0 || !o.type.startsWith('porte') || !(o.zones ?? []).includes(id)) continue;
     let d: V2 = [o.n[0], o.n[1]];
@@ -219,7 +230,7 @@ function doorView(id: string) {
     // net voorbij de dagkant, zodat de camera echt in de ruimte (en haar lichtsonde) staat
     let t = 0.2;
     while (t < 0.6 && !built.ctx.zonesAt([o.c[0] + d[0] * t, o.c[1] + d[1] * t]).some((zz) => zz.id === id)) t += 0.05;
-    doors.push({ pos: [o.c[0] + d[0] * t, o.c[1] + d[1] * t], dir: d, w: o.width, placard: o.type === 'porte-placard' });
+    doors.push({ pos: [o.c[0] + d[0] * t, o.c[1] + d[1] * t], c: [o.c[0], o.c[1]], dir: d, w: o.width, placard: o.type === 'porte-placard' });
   }
   // gewone deur voor kastdeur, dan de breedste
   doors.sort((a, b) => +a.placard - +b.placard || b.w - a.w);
@@ -239,12 +250,28 @@ function doorView(id: string) {
   const free = (ang: number) => walker.rayFree(p[0], p[1], Math.cos(ang), Math.sin(ang), 6, y + 1.0);
   const side = free(main + 0.6) > free(main - 0.6) ? 1 : -1;
   const alt = main + side * 0.6;
-  return { ...look(main, 2, -0.75), fov: 62, alt: { ...look(alt, 2, -0.55), fov: 62 } };
+  const inside = look(main, 2, -1.0);
+  // eerste beeld van net buiten de deur, door de opening naar binnen (zoals een vastgoedfoto):
+  // binnenin staat de camera in zo'n kleine ruimte altijd tegen een dagkant
+  if (!best.placard) for (const back of [0.95, 0.8, 1.15, 0.65]) {
+    const po: V2 = [best.c[0] - best.dir[0] * back, best.c[1] - best.dir[1] * back];
+    const outZ = built.ctx.zonesAt(po).find((q) => q.id !== id && Math.abs(q.lo - y) < 0.3 && !['balcon', 'terrasse', 'porche', 'trap'].includes(q.type));
+    if (outZ && !walker.blockedAt(po[0], po[1], y + 0.9, 0.15)) {
+      const tx = best.c[0] + best.dir[0] * 1.3, tz = best.c[1] + best.dir[1] * 1.3;
+      return {
+        pos: [+po[0].toFixed(2), +ey.toFixed(2), +po[1].toFixed(2)] as [number, number, number],
+        target: [+tx.toFixed(2), +(ey - 0.6).toFixed(2), +tz.toFixed(2)] as [number, number, number],
+        fov: 56,
+        alt: { ...inside, fov: 68 },
+      };
+    }
+  }
+  return { ...inside, fov: 68, alt: { ...look(alt, 2, -0.8), fov: 68 } };
 }
 function computeHotspot(room: RoomInfo) {
   const o = OVERRIDE[room.id];
   if (o) {
-    room.hotspot = { pos: o.pos as [number, number, number], target: o.target as [number, number, number] };
+    room.hotspot = { pos: o.pos as [number, number, number], target: o.target as [number, number, number], fov: o.fov };
     return;
   }
   const small = room.area < 4.5 ? doorView(room.id) : null;
@@ -280,9 +307,14 @@ let envZone: string | null = '__init';
 let envWait = 0;
 /** hemelslicht binnen: de hemisfeerlamp kent geen muren; binnen grotendeels uit (anders kleurt de paarse schemer de kamers roze) */
 const HEMI_IN: Record<Mode, number> = { dag: 0.6, schemering: 0.12, nacht: 0.12 };
-function applyEnvironment(id: string | null) {
+/** spiegels zien de sonde zonder haar eigen omgevingslicht: iets ophalen zodat ze als spiegel lezen */
+let MIRROR_K = 0.92;
+/** een halve seconde na het binnenkomen de sonde nog eens opnemen: dan branden de lampen van de kamer zeker */
+let recapT = 0;
+function applyEnvironment(id: string | null, recap = false) {
   envZone = id;
   envWait = 0;
+  if (!recap) recapT = id ? 0.5 : 0;
   atmo.hemi.intensity = MODES[mode].hemiIntensity * (id ? HEMI_IN[mode] : 1);
   if (id) {
     scene.environment = probes.capture(id, mode) ?? atmo.skyEnv;
@@ -292,7 +324,7 @@ function applyEnvironment(id: string | null) {
     scene.environmentIntensity = MODES[mode].envIntensity;
   }
   R.setExposure(id ? MODES[mode].exposureIn : MODES[mode].exposure);
-  mirrorBoost.value = 0.92 / Math.max(0.2, scene.environmentIntensity);
+  mirrorBoost.value = MIRROR_K / Math.max(0.2, scene.environmentIntensity);
 }
 /** kamersonde volgen; een nieuwe opname pas als de lampen van de kamer aan zijn (anders blijft ze donker) */
 function updateEnvironment(force = false, dt = 0) {
@@ -301,6 +333,13 @@ function updateEnvironment(force = false, dt = 0) {
   if (force) {
     lights.settle(camera.position, z);
     return applyEnvironment(id);
+  }
+  if (recapT > 0 && id && id === envZone) {
+    recapT -= dt;
+    if (recapT <= 0) {
+      probes.invalidate(id);
+      applyEnvironment(id, true);
+    }
   }
   if (id === envZone) return;
   if (!id || probes.fresh(id, mode)) return applyEnvironment(id);
@@ -627,10 +666,10 @@ const api = {
   altView(id: string) {
     const r = roomById.get(id);
     if (!r) return null;
-    const o = OVERRIDE[id]?.alt ?? smallAlt.get(id);
+    const o = OVERRIDE[id]?.alt ?? ALT[id] ?? smallAlt.get(id);
     const v = o ? { pos: o.pos as [number, number, number], target: o.target as [number, number, number] } : pickView(id, [r.hotspot.pos[0], r.hotspot.pos[2]]);
     if (!v) return null;
-    setFov(smallAlt.get(id)?.fov ?? 45);
+    setFov(o?.fov ?? 45);
     walker.placeEye(new THREE.Vector3(...v.pos), new THREE.Vector3(...v.target));
     walker.enabled = true;
     nav = 'wandel';
@@ -665,7 +704,44 @@ const api = {
   },
   exterior: () => exteriorView(),
   /** fijnregeling van belichting tijdens de kwaliteitscontrole */
-  tune(o: { exposure?: number; env?: number; envInside?: number; bloom?: number; lamps?: number; tm?: number; hemi?: number }) {
+  /** diagnose: rechtstreeks renderen (zonder nabewerking) en ongeldige pixels tellen */
+  raw(hideMats?: string[]) {
+    const hidden: THREE.Object3D[] = [];
+    if (hideMats) scene.traverse((o) => { const m = (o as THREE.Mesh).material as THREE.Material | undefined; if (o.visible && m && !Array.isArray(m) && hideMats.some((h) => (m.name ?? '').startsWith(h))) { o.visible = false; hidden.push(o); } });
+    const W = 64, H = 40, rt = new THREE.WebGLRenderTarget(W, H, { type: THREE.FloatType });
+    R.renderer.setRenderTarget(rt);
+    R.renderer.render(scene, camera);
+    R.renderer.setRenderTarget(null);
+    const buf = new Float32Array(W * H * 4);
+    R.renderer.readRenderTargetPixels(rt, 0, 0, W, H, buf);
+    rt.dispose();
+    for (const o of hidden) o.visible = true;
+    let nan = 0, sum = 0;
+    for (let i = 0; i < buf.length; i += 4) { const v = buf[i] + buf[i + 1] + buf[i + 2]; if (!Number.isFinite(v)) nan++; else sum += v; }
+    return { nan, avg: +(sum / Math.max(1, W * H - nan)).toFixed(3) };
+  },
+  /** prestaties: draw calls en driehoeken van de scènepass vanuit de huidige camera */
+  perf() {
+    const info = R.renderer.info;
+    info.autoReset = false;
+    info.reset();
+    R.renderer.render(scene, camera);
+    const r = { calls: info.render.calls, tris: info.render.triangles, geos: info.memory.geometries, tex: info.memory.textures };
+    info.autoReset = true;
+    return r;
+  },
+  /** diagnose: helderheid van de laatste sonde-opname per kubusvlak */
+  probeStats: () => probes.stats(),
+  /** diagnose: materiaalnamen in de scène (met aantal meshes) */
+  mats(filter = '') {
+    const c: Record<string, number> = {};
+    scene.traverse((o) => { const m = (o as THREE.Mesh).material as THREE.Material | undefined; if (m && !Array.isArray(m) && (m.name ?? '').includes(filter)) c[m.name + (m.onBeforeCompile.toString().includes('uMirror') ? ' [boost]' : '')] = (c[m.name] ?? 0) + 1; });
+    return c;
+  },
+  /** diagnose: camera en de actieve lichtpunten */
+  dbg: () => ({ cam: camera.position.toArray(), fov: camera.fov, near: camera.near, slots: lights.slots.filter((s) => s.light.intensity > 0).map((s) => ({ p: s.light.position.toArray().map((v) => +v.toFixed(2)), i: +s.light.intensity.toFixed(2), d: s.light.distance, id: s.spec?.room })) }),
+  tune(o: { exposure?: number; env?: number; envInside?: number; bloom?: number; lamps?: number; tm?: number; hemi?: number; mirror?: number }) {
+    if (o.mirror !== undefined) MIRROR_K = o.mirror;
     if (o.lamps !== undefined) lights.scale = o.lamps;
     if (o.tm !== undefined) R.tone.mode = o.tm;
     if (o.hemi !== undefined) { HEMI_IN[mode] = o.hemi; probes.invalidate(); }
