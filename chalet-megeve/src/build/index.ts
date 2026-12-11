@@ -8,7 +8,8 @@ import { buildFloors } from './floors';
 import { buildRoofs, eaves } from './roof';
 import { buildOpenings } from './openings';
 import { buildStairs, type StepInfo } from './stairs';
-import { buildBalconies, buildDownpipes, buildPool, buildTerrain } from './exterior';
+import { buildBalconies, buildDownpipes, buildPool, buildTerrain, DRIVE, FORECOURT } from './exterior';
+import { buildTrees } from './trees';
 import { mat } from '../materials/library';
 
 export interface Built {
@@ -53,6 +54,7 @@ export function buildChalet(spec: ChaletSpec): Built {
   const arch = a.build(mat);
   const roof = r.build(mat);
   const site = s.build(mat, { cast: false, receive: true });
+  site.add(buildTrees(fp, [DRIVE, FORECOURT]));
   lap('meshes');
   return { ctx, arch, roof, site, steps, pool, timings };
 }

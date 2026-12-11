@@ -93,6 +93,7 @@ export class Kit {
   colliders: Collider[] = [];
   /** losse objecten (vlammen, water, schilderijen met eigen textuur) */
   specials: THREE.Object3D[] = [];
+  allSpecials: THREE.Object3D[] = [];
   m = new THREE.Matrix4();
   private stack: THREE.Matrix4[] = [];
   room: string | null = null;
@@ -277,6 +278,8 @@ export class Kit {
       flush();
     }
     for (const s of this.specials) g.add(s);
+    this.allSpecials.push(...this.specials);
+    this.specials = [];
     this.parts.clear();
     return g;
   }

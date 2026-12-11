@@ -78,7 +78,7 @@ const DEFS: Record<string, Def> = {
   'glass-roof': { color: '#3c4446', rough: 0.06, metal: 0.2, transparent: true, opacity: 0.55, side: THREE.DoubleSide },
   // terrein
   water: { color: '#2f6f73', rough: 0.05, metal: 0.0, transparent: true, opacity: 0.72, envMapIntensity: 1.6 },
-  snow: { tex: () => T.snow(53, 512, 6), rough: 0.6, normalScale: 0.6 },
+  snow: { tex: () => T.snow(53, 512, 6), tint: '#e3e8ee', rough: 0.62, normalScale: 0.6 },
 
   // ---------------------------------------------------------------- meubels en textiel
   'fab-boucle': { tex: () => T.boucle('#e2d9ca', 37, 256, 0.22), rough: 0.97, normalScale: 1.2, physical: { sheen: 0.6, sheenRoughness: 0.8, sheenColor: new THREE.Color('#fff6e8') } },
@@ -123,8 +123,8 @@ const DEFS: Record<string, Def> = {
   ash: { color: '#3a3633', rough: 1 },
   firebrick: { color: '#3b2f29', rough: 0.95 },
   candle: { color: '#f2ebde', rough: 0.55, emissive: '#ffcf8a', emissiveIntensity: 0.0 },
-  lampshade: { color: '#efe2c9', rough: 0.9, side: THREE.DoubleSide, emissive: '#ffcf96', emissiveIntensity: 0.0 },
-  'lamp-glass': { color: '#f3e7d2', rough: 0.25, transparent: true, opacity: 0.55, emissive: '#ffd49a', emissiveIntensity: 0.0, side: THREE.DoubleSide },
+  lampshade: { color: '#efe2c9', rough: 0.9, emissive: '#ffcf96', emissiveIntensity: 0.0 },
+  'lamp-glass': { color: '#f3e7d2', rough: 0.25, transparent: true, opacity: 0.55, emissive: '#ffd49a', emissiveIntensity: 0.0 },
   bulb: { color: '#fff3dc', rough: 0.3, emissive: '#ffd59a', emissiveIntensity: 0.6 },
   'led-strip': { color: '#fff1d6', rough: 0.5, emissive: '#ffcf8f', emissiveIntensity: 0.0 },
   'stone-lava': { color: '#3b3836', rough: 0.95 },

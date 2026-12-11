@@ -59,7 +59,7 @@ export class Ctx {
         px.bb = bboxOf(p.poly);
         px.roof = typeof p.top === 'string' ? this.roofs.get(p.top) ?? null : null;
         const roof = px.roof;
-        px.topAt = roof ? (x, z) => this.roofInner(roof, x, z) + 0.02 : () => p.top as number;
+        px.topAt = roof ? (x, z) => this.roofInner(roof, x, z) + 0.2 : () => p.top as number;
         px.zoneRef = this.zoneById.get(p.zone);
         this.pieces.push(px);
       }

@@ -8,6 +8,7 @@ import { makeFbm } from '../materials/noise';
 
 export const TERRACE: V2[] = [[-2.45, 4.25], [11.95, 4.3], [11.95, 9.6], [-2.45, 9.6]];
 export const TERRACE_Y = 1.05;
+export const DRIVE: V2[] = [[2.0, -13.4], [7.2, -13.4], [9.5, -24], [14, -40], [8.5, -40], [4.2, -24]];
 export const FORECOURT: V2[] = [[-3.2, -13.5], [11.0, -13.5], [11.0, -6.75], [-3.2, -6.75]];
 
 function insideWall(ctx: Ctx, p: V2, y: number) {
@@ -149,7 +150,7 @@ const fb = makeFbm(97, 3, 5);
 export function terrainY(x: number, z: number): number {
   let h = 0;
   if (z > 11) h -= (z - 11) * 0.16 + Math.max(0, z - 30) * 0.12;
-  if (z < -16) h += (-16 - z) * 0.2 + Math.max(0, -30 - z) * 0.15;
+  if (z < -16) h += (-16 - z) * 0.14 + Math.max(0, -34 - z) * 0.08;
   const r = Math.hypot(x, z * 1.6);
   const w = Math.min(1, Math.max(0, (r - 20) / 30));
   h += (fb((x + 500) / 400, (z + 500) / 400) - 0.5) * 6 * w;
@@ -201,8 +202,7 @@ export function buildTerrain(ctx: Ctx, mb: MeshBuilder, footprint: V2[]) {
   g.dispose();
 
   // voorplein en oprit (sneeuwvrij gemaakt, natuursteen)
-  const drive: V2[] = [[2.0, -13.4], [7.2, -13.4], [9.5, -24], [14, -40], [8.5, -40], [4.2, -24]];
-  const court = union(mp(FORECOURT), mp(drive));
+  const court = union(mp(FORECOURT), mp(DRIVE));
   const courtCut = diff(court, mp(fp));
   mb.polyH('paver', courtCut, (x, z) => terrainY(x, z) + 0.03, true);
   // terras op +1,05 met keermuur in breuksteen

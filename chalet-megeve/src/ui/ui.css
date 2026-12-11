@@ -1172,6 +1172,7 @@
 }
 .cm-intro-foot {
   position: absolute;
+  pointer-events: none;
   left: 0;
   right: 0;
   bottom: 26px;
@@ -1697,4 +1698,11 @@
     transition-duration: 1ms !important;
     transition-delay: 0s !important;
   }
+}
+
+/* lage schermen (liggende telefoon, klein venster): intro compacter, voetregel weg */
+@media (max-height: 560px) {
+  .cm-intro-title { font-size: clamp(40px, 7vw, 72px); margin-top: 6px; }
+  .cm-intro-inner { padding: 12px; }
+  .cm-intro-foot { display: none; }
 }

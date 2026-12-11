@@ -229,5 +229,166 @@
    6
   ],
   "size": 512
+ },
+ "fab-boucle": {
+  "tile": [
+   0.22,
+   0.22
+  ],
+  "size": 256
+ },
+ "fab-linen": {
+  "tile": [
+   0.1,
+   0.1
+  ],
+  "size": 256
+ },
+ "fab-linen-white": {
+  "tile": [
+   0.08,
+   0.08
+  ],
+  "size": 256
+ },
+ "fab-wool": {
+  "tile": [
+   0.16,
+   0.16
+  ],
+  "size": 256
+ },
+ "fab-wool-dark": {
+  "tile": [
+   0.16,
+   0.16
+  ],
+  "size": 256
+ },
+ "fab-velvet": {
+  "tile": [
+   0.05,
+   0.05
+  ],
+  "size": 256
+ },
+ "sheepskin": {
+  "tile": [
+   0.09,
+   0.09
+  ],
+  "size": 256
+ },
+ "leather-cognac": {
+  "tile": [
+   0.45,
+   0.45
+  ],
+  "size": 512
+ },
+ "leather-dark": {
+  "tile": [
+   0.45,
+   0.45
+  ],
+  "size": 512
+ },
+ "wood-oak": {
+  "tile": [
+   2,
+   2
+  ],
+  "size": 512
+ },
+ "wood-walnut": {
+  "tile": [
+   2,
+   2
+  ],
+  "size": 512
+ },
+ "wood-smoked": {
+  "tile": [
+   2,
+   2
+  ],
+  "size": 512
+ },
+ "wood-old": {
+  "tile": [
+   1.4,
+   1.4
+  ],
+  "size": 512
+ },
+ "stone-dark": {
+  "tile": [
+   3,
+   3
+  ],
+  "size": 512
+ },
+ "travertine": {
+  "tile": [
+   1.4,
+   1.4
+  ],
+  "size": 512
+ },
+ "marble": {
+  "tile": [
+   1.6,
+   1.6
+  ],
+  "size": 1024
+ },
+ "hammam-mosaic": {
+  "tile": [
+   0.6,
+   0.6
+  ],
+  "size": 1024
+ },
+ "sauna-wood": {
+  "tile": [
+   1.2,
+   1.2
+  ],
+  "size": 512
+ },
+ "rug-wool": {
+  "tile": [
+   0.6,
+   0.6
+  ],
+  "size": 512
+ },
+ "rug-dark": {
+  "tile": [
+   0.6,
+   0.6
+  ],
+  "size": 512
+ },
+ "rug-berber": {
+  "tile": [
+   0.5,
+   0.5
+  ],
+  "size": 512
+ },
+ "towel": {
+  "tile": [
+   0.06,
+   0.06
+  ],
+  "size": 256
+ },
+ "bark": {
+  "tile": [
+   0.8,
+   0.8
+  ],
+  "size": 256
  }
 }

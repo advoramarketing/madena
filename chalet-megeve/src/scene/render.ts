@@ -25,6 +25,7 @@ export class Renderer {
     const r = new THREE.WebGLRenderer({ antialias: false, powerPreference: 'high-performance', stencil: false, depth: true, preserveDrawingBuffer: false });
     const pr = quality === 'hoog' ? Math.min(window.devicePixelRatio, 1.5) : quality === 'midden' ? Math.min(window.devicePixelRatio, 1.25) : 1;
     r.setPixelRatio(pr);
+    this.basePR = pr;
     r.setSize(container.clientWidth, container.clientHeight);
     r.outputColorSpace = THREE.SRGBColorSpace;
     r.toneMapping = THREE.NoToneMapping;
@@ -58,6 +59,41 @@ export class Renderer {
     composer.addPass(new EffectPass(camera, this.bloom, this.tone, vignette));
     composer.addPass(new EffectPass(camera, new SMAAEffect({ preset: quality === 'hoog' ? SMAAPreset.HIGH : SMAAPreset.MEDIUM })));
     this.composer = composer;
+  }
+
+  private basePR = 1;
+  private photoOn = false;
+
+  /** kwaliteit tijdens het gebruik bijstellen: pixelverhouding en ambient occlusion */
+  setQuality(q: Quality) {
+    this.quality = q;
+    const dpr = window.devicePixelRatio;
+    this.basePR = q === 'hoog' ? Math.min(dpr, 1.5) : q === 'midden' ? Math.min(dpr, 1.25) : Math.min(dpr, 0.85);
+    this.applyPR();
+    if (this.ao) {
+      this.ao.enabled = q !== 'laag';
+      this.ao.configuration.aoSamples = q === 'hoog' ? 16 : 8;
+      this.ao.configuration.denoiseSamples = q === 'hoog' ? 8 : 4;
+      this.ao.configuration.halfRes = q !== 'hoog';
+    }
+  }
+
+  /** fotomodus: hogere resolutie en meer AO-stalen */
+  setPhoto(on: boolean) {
+    this.photoOn = on;
+    this.applyPR();
+    if (this.ao) {
+      this.ao.configuration.aoSamples = on ? 32 : this.quality === 'hoog' ? 16 : 8;
+      this.ao.configuration.denoiseSamples = on ? 12 : this.quality === 'hoog' ? 8 : 4;
+      this.ao.configuration.halfRes = on ? false : this.quality !== 'hoog';
+    }
+  }
+
+  private applyPR() {
+    const pr = this.photoOn ? Math.min(2, window.devicePixelRatio * 1.5) : this.basePR;
+    this.renderer.setPixelRatio(pr);
+    const el = this.renderer.domElement.parentElement!;
+    this.resize(el.clientWidth || window.innerWidth, el.clientHeight || window.innerHeight);
   }
 
   setExposure(e: number) {

@@ -1,0 +1,299 @@
+// Wandelen in eerste persoon: toetsen, muis, aanraking en joystick, met botsing tegen muren en meubels,
+// trappen die je echt oploopt en geen val over balustrades of in trapgaten.
+import * as THREE from 'three';
+import type { Ctx } from '../build/context';
+import type { StepInfo } from '../build/stairs';
+import type { Collider } from '../furnish/kit';
+import type { V2 } from '../core/spec';
+import { TERRACE, TERRACE_Y, terrainY } from '../build/exterior';
+
+const EYE = 1.62;
+const RADIUS = 0.24;
+const STEP_UP = 0.42;
+const STEP_DOWN = 0.6;
+const WALK = 1.45;
+const RUN = 3.0;
+
+type Seg = { x0: number; z0: number; x1: number; z1: number; y0: number; y1: number };
+type Area = { ring: V2[]; y: number; bb: [number, number, number, number] };
+
+function pip(x: number, z: number, r: V2[]) {
+  let c = false;
+  for (let i = 0, j = r.length - 1; i < r.length; j = i++) {
+    const [xi, zi] = r[i], [xj, zj] = r[j];
+    if (zi > z !== zj > z && x < ((xj - xi) * (z - zi)) / (zj - zi) + xi) c = !c;
+  }
+  return c;
+}
+const bbOf = (r: V2[]): [number, number, number, number] => {
+  let x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9;
+  for (const [x, z] of r) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); z0 = Math.min(z0, z); z1 = Math.max(z1, z); }
+  return [x0, x1, z0, z1];
+};
+
+export class Walker {
+  /** voeten */
+  pos = new THREE.Vector3();
+  yaw = 0;
+  pitch = -0.05;
+  enabled = false;
+  private vy = 0;
+  private keys = new Set<string>();
+  private joy = new THREE.Vector2();
+  private segs: Seg[] = [];
+  private areas: Area[] = [];
+  private noGo: V2[][] = [];
+  private grid = new Map<string, number[]>();
+  private drag: { id: number; x: number; y: number } | null = null;
+  private touches = new Map<number, { x: number; y: number }>();
+  /** de bezoeker heeft zelf bewogen (onderbreekt een rondleiding of overgang) */
+  onUserMove: (() => void) | null = null;
+
+  constructor(private camera: THREE.PerspectiveCamera, private dom: HTMLElement, ctx: Ctx, steps: StepInfo[], colliders: Collider[], pool: V2[]) {
+    for (const p of ctx.pieces) {
+      const top = typeof p.top === 'number' ? p.top : 99;
+      for (const r of [p.poly, ...p.holes])
+        for (let i = 0; i < r.length; i++) {
+          const a = r[i], b = r[(i + 1) % r.length];
+          this.segs.push({ x0: a[0], z0: a[1], x1: b[0], z1: b[1], y0: p.base, y1: top });
+        }
+    }
+    for (const c of colliders) {
+      const r = c.poly;
+      for (let i = 0; i < r.length; i++) {
+        const a = r[i], b = r[(i + 1) % r.length];
+        this.segs.push({ x0: a[0], z0: a[1], x1: b[0], z1: b[1], y0: c.y0, y1: c.y1 });
+      }
+    }
+    // liftschacht: de kooi is enkel via de knoppen bereikbaar
+    const sh = ctx.spec.lift.shaft as V2[];
+    for (let i = 0; i < sh.length; i++) {
+      const a = sh[i], b = sh[(i + 1) % sh.length];
+      this.segs.push({ x0: a[0], z0: a[1], x1: b[0], z1: b[1], y0: -5, y1: 30 });
+    }
+    // ruimtelijk raster voor de segmenten
+    this.segs.forEach((s, i) => {
+      const gx0 = Math.floor(Math.min(s.x0, s.x1)), gx1 = Math.floor(Math.max(s.x0, s.x1));
+      const gz0 = Math.floor(Math.min(s.z0, s.z1)), gz1 = Math.floor(Math.max(s.z0, s.z1));
+      for (let gx = gx0; gx <= gx1; gx++) for (let gz = gz0; gz <= gz1; gz++) {
+        const k = gx + ',' + gz;
+        let a = this.grid.get(k);
+        if (!a) this.grid.set(k, (a = []));
+        a.push(i);
+      }
+    });
+    // beloopbare vlakken
+    for (const z of ctx.zones) {
+      if (z.type === 'vide' || z.type === 'trap' || z.level === null) continue;
+      const ring = (z.floor_poly ?? z.poly) as V2[];
+      this.areas.push({ ring, y: z.lo, bb: bbOf(ring) });
+    }
+    for (const s of steps) this.areas.push({ ring: s.poly, y: s.top, bb: bbOf(s.poly) });
+    for (const l of ctx.spec.stair_landings) this.areas.push({ ring: l.poly as V2[], y: l.level, bb: bbOf(l.poly as V2[]) });
+    for (const b of ctx.spec.balconies) this.areas.push({ ring: b.poly as V2[], y: b.level, bb: bbOf(b.poly as V2[]) });
+    this.areas.push({ ring: TERRACE, y: TERRACE_Y, bb: bbOf(TERRACE) });
+    if (pool.length) this.noGo.push(pool);
+    this.bind();
+  }
+
+  /** hoogste beloopbare vlak onder (x, z) dat binnen bereik ligt van hoogte y */
+  groundAt(x: number, z: number, y: number, up = STEP_UP, down = STEP_DOWN): number | null {
+    for (const r of this.noGo) if (pip(x, z, r)) return null;
+    let best: number | null = null;
+    for (const a of this.areas) {
+      if (x < a.bb[0] || x > a.bb[1] || z < a.bb[2] || z > a.bb[3]) continue;
+      if (a.y > y + up || a.y < y - down) continue;
+      if (!pip(x, z, a.ring)) continue;
+      if (best === null || a.y > best) best = a.y;
+    }
+    if (best === null) {
+      // terrein buiten het huis
+      const inside = this.areas.some((a) => a.y > -5 && x >= a.bb[0] && x <= a.bb[1] && z >= a.bb[2] && z <= a.bb[3] && pip(x, z, a.ring));
+      if (!inside) {
+        const t = terrainY(x, z);
+        if (t <= y + up && t >= y - 3) best = t;
+      }
+    }
+    return best;
+  }
+
+  private bind() {
+    window.addEventListener('keydown', (e) => {
+      if (!this.enabled) return;
+      const t = e.target as HTMLElement;
+      if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA')) return;
+      const k = e.key.toLowerCase();
+      if (['w', 'a', 's', 'd', 'q', 'e', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright', 'shift', 'z'].includes(k)) {
+        this.keys.add(k);
+        if (k.startsWith('arrow')) e.preventDefault();
+        this.onUserMove?.();
+      }
+    });
+    window.addEventListener('keyup', (e) => this.keys.delete(e.key.toLowerCase()));
+    window.addEventListener('blur', () => this.keys.clear());
+    const el = this.dom;
+    el.addEventListener('pointerdown', (e) => {
+      if (!this.enabled) return;
+      if (e.pointerType === 'touch') {
+        this.touches.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      } else {
+        this.drag = { id: e.pointerId, x: e.clientX, y: e.clientY };
+        el.setPointerCapture(e.pointerId);
+      }
+    });
+    el.addEventListener('pointermove', (e) => {
+      if (!this.enabled) return;
+      const sens = e.pointerType === 'touch' ? 0.006 : 0.0042;
+      let p: { x: number; y: number } | undefined;
+      if (e.pointerType === 'touch') p = this.touches.get(e.pointerId);
+      else if (this.drag && this.drag.id === e.pointerId) p = this.drag;
+      if (!p) return;
+      const dx = e.clientX - p.x, dy = e.clientY - p.y;
+      p.x = e.clientX;
+      p.y = e.clientY;
+      this.yaw += dx * sens;
+      this.pitch = THREE.MathUtils.clamp(this.pitch - dy * sens, -1.2, 1.2);
+      if (Math.abs(dx) + Math.abs(dy) > 1) this.onUserMove?.();
+    });
+    const end = (e: PointerEvent) => {
+      this.touches.delete(e.pointerId);
+      if (this.drag?.id === e.pointerId) this.drag = null;
+    };
+    el.addEventListener('pointerup', end);
+    el.addEventListener('pointercancel', end);
+    el.addEventListener(
+      'wheel',
+      (e) => {
+        if (!this.enabled) return;
+        this.camera.fov = THREE.MathUtils.clamp(this.camera.fov + e.deltaY * 0.02, 35, 85);
+        this.camera.updateProjectionMatrix();
+      },
+      { passive: true },
+    );
+  }
+
+  setJoystick(x: number, y: number) {
+    this.joy.set(x, y);
+    if (x || y) this.onUserMove?.();
+  }
+
+  /** naar een standpunt springen: oogpositie en kijkdoel */
+  placeEye(eye: THREE.Vector3, target: THREE.Vector3) {
+    const g = this.groundAt(eye.x, eye.z, eye.y - EYE + 0.3, 0.9, 2.5);
+    this.pos.set(eye.x, g ?? eye.y - EYE, eye.z);
+    const d = target.clone().sub(eye);
+    this.yaw = Math.atan2(d.x, -d.z);
+    this.pitch = Math.atan2(d.y, Math.hypot(d.x, d.z));
+    this.vy = 0;
+    this.apply();
+  }
+
+  /** van de camera overnemen (na een overgang) */
+  fromCamera() {
+    const dir = new THREE.Vector3();
+    this.camera.getWorldDirection(dir);
+    const eye = this.camera.position;
+    const g = this.groundAt(eye.x, eye.z, eye.y - EYE + 0.3, 0.9, 2.5);
+    this.pos.set(eye.x, g ?? eye.y - EYE, eye.z);
+    this.yaw = Math.atan2(dir.x, -dir.z);
+    this.pitch = Math.asin(THREE.MathUtils.clamp(dir.y, -1, 1));
+  }
+
+  eye(out = new THREE.Vector3()) {
+    return out.set(this.pos.x, this.pos.y + EYE, this.pos.z);
+  }
+
+  private apply() {
+    this.camera.position.set(this.pos.x, this.pos.y + EYE, this.pos.z);
+    const cp = Math.cos(this.pitch);
+    this.camera.lookAt(this.pos.x + Math.sin(this.yaw) * cp, this.pos.y + EYE + Math.sin(this.pitch), this.pos.z - Math.cos(this.yaw) * cp);
+  }
+
+  blockedAt(x: number, z: number, y: number, radius = RADIUS) {
+    // botsing van een cirkel met de segmenten in de buurt (lichaam van knie tot hoofd)
+    const lo = y + 0.3, hi = y + 1.75;
+    const gx = Math.floor(x), gz = Math.floor(z);
+    const seen = new Set<number>();
+    for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) {
+      const a = this.grid.get(gx + i + ',' + (gz + j));
+      if (!a) continue;
+      for (const k of a) {
+        if (seen.has(k)) continue;
+        seen.add(k);
+        const s = this.segs[k];
+        if (s.y1 < lo || s.y0 > hi) continue;
+        const ex = s.x1 - s.x0, ez = s.z1 - s.z0;
+        const l2 = ex * ex + ez * ez || 1e-9;
+        const t = THREE.MathUtils.clamp(((x - s.x0) * ex + (z - s.z0) * ez) / l2, 0, 1);
+        const dx = x - (s.x0 + ex * t), dz = z - (s.z0 + ez * t);
+        if (dx * dx + dz * dz < radius * radius) return true;
+      }
+    }
+    return false;
+  }
+
+  /** vrije zichtlijn op hoogte y tussen twee punten (muren en hoge meubels) */
+  los(ax: number, az: number, bx: number, bz: number, y: number) {
+    const dx = bx - ax, dz = bz - az;
+    for (const s of this.segs) {
+      if (y < s.y0 || y > s.y1) continue;
+      const ex = s.x1 - s.x0, ez = s.z1 - s.z0;
+      const den = dx * ez - dz * ex;
+      if (Math.abs(den) < 1e-9) continue;
+      const t = ((s.x0 - ax) * ez - (s.z0 - az) * ex) / den;
+      const u = ((s.x0 - ax) * dz - (s.z0 - az) * dx) / den;
+      if (t > 0.001 && t < 0.999 && u >= 0 && u <= 1) return false;
+    }
+    return true;
+  }
+
+  private tryMove(nx: number, nz: number): boolean {
+    if (this.blockedAt(nx, nz, this.pos.y)) return false;
+    const g = this.groundAt(nx, nz, this.pos.y);
+    if (g === null) return false;
+    // ook de rand van de voet moet steun hebben (geen halve stap over een trapgat)
+    this.pos.x = nx;
+    this.pos.z = nz;
+    if (g > this.pos.y) this.pos.y = Math.min(g, this.pos.y + STEP_UP);
+    return true;
+  }
+
+  update(dt: number) {
+    if (!this.enabled) return;
+    dt = Math.min(dt, 0.1);
+    const k = this.keys;
+    let f = 0, s = 0, turn = 0;
+    if (k.has('w') || k.has('z') || k.has('arrowup')) f += 1;
+    if (k.has('s') || k.has('arrowdown')) f -= 1;
+    if (k.has('a') || k.has('q')) s -= 1;
+    if (k.has('d') || k.has('e')) s += 1;
+    if (k.has('arrowleft')) turn -= 1;
+    if (k.has('arrowright')) turn += 1;
+    f += this.joy.y;
+    s += this.joy.x * 0.6;
+    if (Math.abs(this.joy.x) > 0.25) turn += this.joy.x * 0.9;
+    this.yaw += turn * dt * 1.6;
+    const len = Math.hypot(f, s);
+    if (len > 1) { f /= len; s /= len; }
+    const speed = k.has('shift') ? RUN : WALK;
+    const fx = Math.sin(this.yaw), fz = -Math.cos(this.yaw);
+    const dx = (fx * f - fz * s) * speed * dt;
+    const dz = (fz * f + fx * s) * speed * dt;
+    if (dx || dz) {
+      // in kleine stappen, met glijden langs muren
+      const n = Math.max(1, Math.ceil(Math.hypot(dx, dz) / 0.08));
+      for (let i = 0; i < n; i++) {
+        if (!this.tryMove(this.pos.x + dx / n, this.pos.z + dz / n)) {
+          if (!this.tryMove(this.pos.x + dx / n, this.pos.z)) this.tryMove(this.pos.x, this.pos.z + dz / n);
+        }
+      }
+    }
+    // zwaartekracht: zacht naar de vloer onder je
+    const g = this.groundAt(this.pos.x, this.pos.z, this.pos.y, 0.05, 3);
+    if (g !== null && g < this.pos.y - 0.001) {
+      this.vy = Math.min(this.vy + 9.8 * dt, 6);
+      this.pos.y = Math.max(g, this.pos.y - Math.max(this.vy * dt, (this.pos.y - g) * Math.min(1, dt * 12)));
+    } else this.vy = 0;
+    this.apply();
+  }
+}

@@ -595,9 +595,9 @@ export function curtain(k: Kit, p: { w: number; h: number; tint?: string; rod?: 
     shape.push([x, 0.035 + Math.sin((i / 4) * Math.PI * 2) * 0.03 - 0.008]);
   }
   k.push(0, 0, 0, 0, -Math.PI / 2);
-  k.extrude('fab-linen', shape, p.h - 0.02, 0, 0, -(p.h - 0.02) / 2 - 0.01, { tint: p.tint ?? '#f4eee4', curveSeg: 2 });
+  k.extrude('fab-linen', shape, p.h - 0.02, 0, 0, (p.h - 0.02) / 2 + 0.01, { tint: p.tint ?? '#f4eee4', curveSeg: 2 });
   k.pop();
-  if (p.rod !== false) k.cyl('bronze', 0.012, 0.012, p.w + 0.1, 0, p.h + 0.02, 0.05, { rz: Math.PI / 2, seg: 8 });
+  if (p.rod !== false) k.cyl('bronze', 0.012, 0.012, p.w + 0.1, 0, p.h + 0.02, -0.035, { rz: Math.PI / 2, seg: 8 });
 }
 
 // ------------------------------------------------------------------ haard
