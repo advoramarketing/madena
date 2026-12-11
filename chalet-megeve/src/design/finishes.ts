@@ -7,7 +7,7 @@ const F = (floor: string, wall: string, ceiling = 'plaster-ceiling', skirting: s
 
 const BY_TYPE: Record<string, Finish> = {
   entree: F('limestone-floor', 'plaster', 'oldwood-ceiling', 'stone-trim'),
-  gym: F('oak-floor', 'plaster', 'plaster-ceiling'),
+  gym: F('oak-floor', 'plaster', 'oldwood-ceiling'),
   technique: F('concrete-floor', 'plaster-plain', 'plaster-plain', null),
   wellness: F('wellness-floor', 'wellness-wall', 'oldwood-ceiling', null),
   buanderie: F('limestone-floor', 'plaster', 'plaster-ceiling', 'stone-trim'),

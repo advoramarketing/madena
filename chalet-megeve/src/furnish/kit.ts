@@ -45,6 +45,8 @@ export interface PrimOpts {
   keepUV?: boolean;
   /** UV-schaal (meter per tegel blijft in het materiaal; hier extra factor) */
   uvScale?: number;
+  /** UV-verschuiving (meter), om herhaling tussen gelijke onderdelen te breken */
+  uvOff?: [number, number];
 }
 
 const _m = new THREE.Matrix4();
@@ -53,7 +55,7 @@ const _e = new THREE.Euler();
 const _v = new THREE.Vector3();
 const _s = new THREE.Vector3(1, 1, 1);
 
-function boxUV(g: THREE.BufferGeometry, grain: 'x' | 'y' | 'z' = 'x', scale = 1) {
+function boxUV(g: THREE.BufferGeometry, grain: 'x' | 'y' | 'z' = 'x', scale = 1, off: [number, number] = [0, 0]) {
   const p = g.getAttribute('position') as THREE.BufferAttribute;
   const n = g.getAttribute('normal') as THREE.BufferAttribute;
   const uv = new Float32Array(p.count * 2);
@@ -64,8 +66,8 @@ function boxUV(g: THREE.BufferGeometry, grain: 'x' | 'y' | 'z' = 'x', scale = 1)
     if (ay >= ax && ay >= az) { u = x; v = z; if (grain === 'z') { u = z; v = x; } }
     else if (ax >= az) { u = z; v = y; if (grain === 'y') { u = y; v = z; } }
     else { u = x; v = y; if (grain === 'y') { u = y; v = x; } }
-    uv[i * 2] = u * scale;
-    uv[i * 2 + 1] = v * scale;
+    uv[i * 2] = (u + off[0]) * scale;
+    uv[i * 2 + 1] = (v + off[1]) * scale;
   }
   g.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
 }
@@ -125,8 +127,8 @@ export class Kit {
       _e.set(o.rx ?? 0, o.ry ?? 0, o.rz ?? 0, 'YXZ');
       geo.applyMatrix4(_m.makeRotationFromEuler(_e));
     }
-    if (!o.keepUV) boxUV(geo, o.grain, o.uvScale ?? 1);
-    else if (!geo.getAttribute('uv')) boxUV(geo, o.grain, o.uvScale ?? 1);
+    if (!o.keepUV) boxUV(geo, o.grain, o.uvScale ?? 1, o.uvOff);
+    else if (!geo.getAttribute('uv')) boxUV(geo, o.grain, o.uvScale ?? 1, o.uvOff);
     geo.translate(x, y, z);
     const c = new THREE.Color(o.tint ?? '#ffffff');
     const n = geo.getAttribute('position').count;

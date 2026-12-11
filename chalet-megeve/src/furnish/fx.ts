@@ -191,6 +191,103 @@ export function paintingTexture(seed: number, wPx = 512, hPx = 384): THREE.Textu
   return t;
 }
 
+/** zwart-witfoto van een berglandschap in de mist met een witte passe-partout (procedureel) */
+export function mountainPhoto(seed: number, wPx = 768, hPx = 512, mat = 0.08): THREE.Texture | null {
+  if (typeof document === 'undefined') return null;
+  const c = document.createElement('canvas');
+  c.width = wPx;
+  c.height = hPx;
+  const x = c.getContext('2d')!;
+  let s = seed * 7919 + 104729;
+  const r = () => ((s = (s * 9301 + 49297) % 233280) / 233280);
+  const m = Math.round(Math.min(wPx, hPx) * mat);
+  const W = wPx - 2 * m, H = hPx - 2 * m;
+  x.fillStyle = '#f4f1ea';
+  x.fillRect(0, 0, wPx, hPx);
+  x.save();
+  x.translate(m, m);
+  x.beginPath();
+  x.rect(0, 0, W, H);
+  x.clip();
+  // lucht met lichte gradiënt
+  const g = x.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, '#9fa3a6');
+  g.addColorStop(0.55, '#d9dbda');
+  g.addColorStop(1, '#eceae6');
+  x.fillStyle = g;
+  x.fillRect(0, 0, W, H);
+  // bergkammen: achteraan licht en besneeuwd, vooraan donker
+  const ridge = (base: number, amp: number, rough: number, tone: string, snow: boolean) => {
+    const pts: [number, number][] = [];
+    let y = base, v = 0;
+    for (let px = -10; px <= W + 10; px += 4) {
+      v += (r() - 0.5) * rough;
+      v *= 0.96;
+      y += v;
+      const peak = Math.sin((px / W) * Math.PI * (1.2 + (seed % 3) * 0.4) + seed) * amp;
+      pts.push([px, Math.max(H * 0.08, base - peak + (y - base) * 0.6)]);
+    }
+    x.beginPath();
+    x.moveTo(-10, H);
+    for (const [px, py] of pts) x.lineTo(px, py);
+    x.lineTo(W + 10, H);
+    x.closePath();
+    x.fillStyle = tone;
+    x.fill();
+    if (snow) {
+      x.save();
+      x.clip();
+      for (let i = 0; i < 260; i++) {
+        const [px, py] = pts[Math.floor(r() * pts.length)];
+        x.globalAlpha = 0.25 + r() * 0.5;
+        x.fillStyle = '#f7f7f5';
+        x.beginPath();
+        x.moveTo(px, py);
+        x.lineTo(px + (r() - 0.5) * 40, py + 20 + r() * 60);
+        x.lineTo(px + (r() - 0.5) * 12, py + 8 + r() * 30);
+        x.closePath();
+        x.fill();
+      }
+      x.restore();
+      x.globalAlpha = 1;
+    }
+  };
+  ridge(H * 0.42, H * 0.22, 6, '#8b8f92', true);
+  // mistbank
+  const fg = x.createLinearGradient(0, H * 0.45, 0, H * 0.7);
+  fg.addColorStop(0, 'rgba(235,235,232,0)');
+  fg.addColorStop(1, 'rgba(235,235,232,0.85)');
+  x.fillStyle = fg;
+  x.fillRect(0, H * 0.45, W, H * 0.3);
+  ridge(H * 0.66, H * 0.08, 4, '#5d6163', false);
+  // sparren op de voorgrond
+  for (let i = 0; i < 70; i++) {
+    const cx = r() * W, h = H * (0.08 + r() * 0.2), base = H * (0.78 + r() * 0.25);
+    x.globalAlpha = 0.55 + r() * 0.45;
+    x.fillStyle = r() > 0.5 ? '#2c2f30' : '#3b3f40';
+    x.beginPath();
+    x.moveTo(cx, base - h);
+    x.lineTo(cx - h * 0.2, base);
+    x.lineTo(cx + h * 0.2, base);
+    x.closePath();
+    x.fill();
+  }
+  x.globalAlpha = 1;
+  x.fillStyle = '#e9e8e4';
+  x.fillRect(0, H * 0.93, W, H * 0.07);
+  // fotokorrel
+  x.globalAlpha = 0.07;
+  for (let i = 0; i < 9000; i++) {
+    x.fillStyle = r() > 0.5 ? '#000' : '#fff';
+    x.fillRect(r() * W, r() * H, 1, 1);
+  }
+  x.restore();
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = 4;
+  return t;
+}
+
 /** jaarlijks tikken: tijd voor vlammen en water */
 export function updateFx(dt: number) {
   fxTime.value += dt;

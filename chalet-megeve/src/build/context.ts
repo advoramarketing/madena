@@ -1,6 +1,6 @@
 // Index op de spec: zones, wandstukken, openingen, daken, met snelle zoekfuncties.
 import type { ChaletSpec, Floor, Opening, Roof, V2, WallPiece, Zone } from '../core/spec';
-import { bboxOf, bboxHit, inBBox, mp, orientedRect, pointInPoly, type BBox, type MPoly } from '../core/poly';
+import { bboxOf, bboxHit, diff, inBBox, mp, mpArea, openRing, orientedRect, pointInPoly, ringArea, type BBox, type MPoly } from '../core/poly';
 
 export interface ZoneX extends Zone {
   floor: Floor['id'];
@@ -77,6 +77,30 @@ export class Ctx {
       }
     }
     for (const o of this.openings) o.outSign = this.computeOutSign(o);
+    this.clearStairWells();
+  }
+
+  /** stukjes muur die in een trapgat uitsteken (naden in de planlezing) wegsnijden: de treden lopen er vrij door */
+  private clearStairWells() {
+    const out: PieceX[] = [];
+    for (const p of this.pieces) {
+      let m: MPoly = mp(p.poly, p.holes);
+      let cut = false;
+      for (const st of this.spec.stairs) {
+        if (!st.well || !st.floors.includes(p.floor)) continue;
+        if (!bboxHit(p.bb, bboxOf(st.well), 0.01)) continue;
+        const before = mpArea(m);
+        const next = diff(m, mp(st.well));
+        if (before - mpArea(next) > 0.004) { m = next; cut = true; }
+      }
+      if (!cut) { out.push(p); continue; }
+      for (const poly of m) {
+        if (ringArea(poly[0]) < 0.003) continue;
+        const outer = openRing(poly[0]);
+        out.push({ ...p, poly: outer, holes: poly.slice(1).map(openRing), bb: bboxOf(outer) });
+      }
+    }
+    this.pieces = out;
   }
 
   /** binnenkant van het dak (plafond onder de dakopbouw) */

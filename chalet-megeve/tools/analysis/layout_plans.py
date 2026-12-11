@@ -62,6 +62,18 @@ for fl in S['floors']:
     for lay, segs in FX.items():
         for sg in segs:
             d.line([P((sg[0], sg[1])), P((sg[2], sg[3]))], fill=fcol.get(lay, (150, 90, 150)), width=2)
+    import os
+    FURN = json.load(open(os.environ['FURN'])) if os.environ.get('FURN') else None
+    if FURN:
+        for c in FURN['colliders']:
+            if not c['room'] or not c['room'].startswith(fl['id'] + '-'): continue
+            d.polygon([P(p) for p in c['poly']], outline=(220, 90, 0), fill=(255, 220, 170), width=2)
+            pc = P((sum(p[0] for p in c['poly']) / 4, sum(p[1] for p in c['poly']) / 4))
+            d.text((pc[0] - 10, pc[1] - 6), c['label'][:10], fill=(150, 60, 0), font=F)
+        for l in FURN['lights']:
+            if not l['room'] or not l['room'].startswith(fl['id'] + '-'): continue
+            q = P((l['p'][0], l['p'][2]))
+            d.ellipse([q[0] - 4, q[1] - 4, q[0] + 4, q[1] + 4], fill=(255, 190, 0))
     for st in S['stairs']:
         if fl['id'] in st['floors']:
             d.line([P(p) for p in st['path']], fill=(0, 140, 0), width=3)

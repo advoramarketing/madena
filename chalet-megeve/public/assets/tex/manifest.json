@@ -390,5 +390,68 @@
    0.8
   ],
   "size": 256
+ },
+ "onyx": {
+  "tile": [
+   1.1,
+   1.1
+  ],
+  "size": 512
+ },
+ "onyx-lit": {
+  "tile": [
+   1.4,
+   1.4
+  ],
+  "size": 512
+ },
+ "calacatta": {
+  "tile": [
+   1.8,
+   1.8
+  ],
+  "size": 1024
+ },
+ "stone-lit": {
+  "tile": [
+   1.6,
+   1.6
+  ],
+  "size": 512
+ },
+ "salt-lit": {
+  "tile": [
+   0.8,
+   0.8
+  ],
+  "size": 512
+ },
+ "fur-dark": {
+  "tile": [
+   0.14,
+   0.14
+  ],
+  "size": 256
+ },
+ "rattan": {
+  "tile": [
+   0.09,
+   0.09
+  ],
+  "size": 256
+ },
+ "oldwood-wall": {
+  "tile": [
+   3,
+   3
+  ],
+  "size": 1024
+ },
+ "wood-slat": {
+  "tile": [
+   2,
+   2
+  ],
+  "size": 256
  }
 }

@@ -119,6 +119,8 @@ function buildRoof(ctx: Ctx, mb: MeshBuilder, r: Roof) {
     const x0 = xr2[0] + 0.05, x1 = xr2[1] - 0.05;
     const y = yIn((x0 + x1) / 2, z) - 0.16 - h / 2;
     mb.box('oldwood-beam', [(x0 + x1) / 2, y, z], [x1 - x0, h, w]);
+    // indirecte LED-lijn aan beide flanken, strijklicht tegen het houten dakbeschot
+    for (const sz of [-1, 1]) mb.box('led-strip', [(x0 + x1) / 2, y + h / 2 - 0.015, z + sz * (w / 2 + 0.006)], [x1 - x0 - 0.2, 0.012, 0.01]);
   };
   beam(zr, 0.26, 0.36);
   for (const d of [2.1, 4.2]) {

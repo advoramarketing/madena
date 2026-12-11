@@ -93,7 +93,7 @@ function shelvesOnWall(k: Kit, w: number, y: number) {
 }
 
 /** kookeiland met kookplaat aan de -z kant en bar met overstek aan de +z kant */
-export function island(k: Kit, p: { w: number; d: number; h?: number; front?: string; top?: string; hob?: boolean; overhang?: number }) {
+export function island(k: Kit, p: { w: number; d: number; h?: number; front?: string; top?: string; hob?: boolean; overhang?: number; waterfall?: boolean }) {
   const h = p.h ?? 0.92, front = p.front ?? 'wood-old', top = p.top ?? 'marble', ov = p.overhang ?? 0.3;
   const bd = p.d - ov;
   k.boxB('black-matte', p.w - 0.1, 0.1, bd - 0.1, 0, 0, -ov / 2);
@@ -107,7 +107,12 @@ export function island(k: Kit, p: { w: number; d: number; h?: number; front?: st
       k.box('bronze', Math.min(0.22, cw * 0.45), 0.012, 0.02, cx, y0 + hh - 0.05, -p.d / 2 - 0.02, { r: 0.006 });
     }
   }
-  k.boxB(top, p.w + 0.04, 0.05, p.d, 0, h - 0.05, 0, { r: 0.004 });
+  if (p.waterfall) {
+    // dik blad dat aan beide kopse kanten tot op de vloer doorloopt
+    k.boxB(top, p.w + 0.14, 0.08, p.d + 0.02, 0, h - 0.08, 0, { r: 0.004 });
+    for (const sx of [-1, 1]) k.boxB(top, 0.07, h - 0.08, p.d + 0.02, sx * (p.w / 2 + 0.035), 0, 0, { grain: 'y', uvOff: [0.3 * sx, 0.6] });
+    k.box('led-strip', p.w - 0.1, 0.005, 0.012, 0, h - 0.09, p.d / 2 - 0.05);
+  } else k.boxB(top, p.w + 0.04, 0.05, p.d, 0, h - 0.05, 0, { r: 0.004 });
   if (p.hob !== false) {
     k.boxB('appliance', 0.86, 0.006, 0.5, 0, h, -p.d / 2 + 0.33, { r: 0.004 });
     for (const [dx, dz, rr] of [[-0.22, -0.11, 0.1], [0.22, -0.11, 0.08], [-0.22, 0.11, 0.08], [0.22, 0.11, 0.1]] as const) k.torus('black-matte', rr, 0.003, dx, h + 0.007, -p.d / 2 + 0.33 + dz, { rx: Math.PI / 2, seg: 4 });
@@ -295,7 +300,7 @@ export function pedestalBasin(k: Kit, p: { mat?: string } = {}) {
 
 // ------------------------------------------------------------------ wellness
 /** saunacabine (met infraroodpanelen): w x d, voorkant glas naar +z; hoogte h */
-export function sauna(k: Kit, p: { w: number; d: number; h?: number; ir?: boolean }) {
+export function sauna(k: Kit, p: { w: number; d: number; h?: number; ir?: boolean; salt?: boolean }) {
   const h = p.h ?? 2.1, t = 0.08;
   // wanden (achter en zijkanten), plafond
   k.boxB('sauna-wood', p.w, h, t, 0, 0, -p.d / 2 + t / 2, { grain: 'y' });
@@ -321,7 +326,13 @@ export function sauna(k: Kit, p: { w: number; d: number; h?: number; ir?: boolea
   k.boxB('black-steel', 0.4, 0.6, 0.34, sx, 0.02, p.d / 2 - 0.35, { r: 0.01 });
   for (let i = 0; i < 18; i++) k.sphere('stone-lava', 0.05 + (i % 3) * 0.01, sx - 0.14 + (i % 4) * 0.09, 0.66 + Math.floor(i / 8) * 0.05, p.d / 2 - 0.47 + Math.floor(i / 4) % 3 * 0.11, { seg: 6 });
   k.boxB('sauna-wood', 0.05, 0.75, 0.42, sx - 0.25, 0.02, p.d / 2 - 0.35);
-  if (p.ir) {
+  if (p.salt) {
+    // achterwand in zoutsteen, van achteren verlicht
+    for (let y = 0.98; y < h - t - 0.12; y += 0.1) for (let x = -bw / 2 + ((Math.round(y * 10) % 2) * 0.1); x < bw / 2 - 0.02; x += 0.2) {
+      const w2 = Math.min(0.195, bw / 2 - x);
+      k.boxB('salt-lit', w2, 0.095, 0.03, x + w2 / 2, y, -p.d / 2 + t + 0.015, { uvOff: [x * 3.1, y * 2.3] });
+    }
+  } else if (p.ir) {
     for (let i = 0; i < 2; i++) k.boxB('appliance', 0.5, 0.9, 0.02, -bw / 4 + i * (bw / 2), 1.05, -p.d / 2 + t + 0.01, { r: 0.01 });
   }
   // emmer en lepel
@@ -331,22 +342,26 @@ export function sauna(k: Kit, p: { w: number; d: number; h?: number; ir?: boolea
 }
 
 /** hammam: betegelde cabine met bank en sterrenhemel; glazen front naar +z */
-export function hammam(k: Kit, p: { w: number; d: number; h?: number }) {
-  const h = p.h ?? 2.2, t = 0.1;
-  k.boxB('hammam-mosaic', p.w, h, t, 0, 0, -p.d / 2 + t / 2);
-  k.boxB('hammam-mosaic', t, h, p.d, -p.w / 2 + t / 2, 0, 0);
-  k.boxB('hammam-mosaic', t, h, p.d, p.w / 2 - t / 2, 0, 0);
-  k.boxB('hammam-mosaic', p.w, t, p.d, 0, h - t, 0);
-  k.boxB('hammam-mosaic', p.w - 2 * t, 0.02, p.d - t, 0, 0, -t / 2);
+export function hammam(k: Kit, p: { w: number; d: number; h?: number; mat?: string }) {
+  const h = p.h ?? 2.2, t = 0.1, M = p.mat ?? 'hammam-mosaic';
+  k.boxB(M, p.w, h, t, 0, 0, -p.d / 2 + t / 2);
+  k.boxB(M, t, h, p.d, -p.w / 2 + t / 2, 0, 0);
+  k.boxB(M, t, h, p.d, p.w / 2 - t / 2, 0, 0);
+  k.boxB(M, p.w, t, p.d, 0, h - t, 0);
+  k.boxB(M, p.w - 2 * t, 0.02, p.d - t, 0, 0, -t / 2);
   const gw = p.w - 2 * t;
   k.boxB('glass-frost', gw, h - t - 0.02, 0.012, 0, 0.02, p.d / 2 - 0.01);
   k.boxB('bronze', 0.02, 0.4, 0.04, gw * 0.3, 0.85, p.d / 2 + 0.02);
   // L-bank
-  k.boxB('hammam-mosaic', gw, 0.46, 0.5, 0, 0, -p.d / 2 + t + 0.25, { r: 0.02 });
-  k.boxB('hammam-mosaic', 0.5, 0.46, p.d - t - 0.5 - 0.15, -gw / 2 + 0.25, 0, -p.d / 2 + t + 0.5 + (p.d - t - 0.5 - 0.15) / 2, { r: 0.02 });
+  k.boxB(M, gw, 0.46, 0.5, 0, 0, -p.d / 2 + t + 0.25, { r: 0.02 });
+  k.boxB(M, 0.5, 0.46, p.d - t - 0.5 - 0.15, -gw / 2 + 0.25, 0, -p.d / 2 + t + 0.5 + (p.d - t - 0.5 - 0.15) / 2, { r: 0.02 });
   // sterrenhemel
   for (let i = 0; i < 40; i++) k.sphere('bulb', 0.006, -gw / 2 + ((i * 37) % 100) / 100 * gw, h - t - 0.004, -p.d / 2 + t + ((i * 61) % 100) / 100 * (p.d - t - 0.1), { seg: 4 });
   k.cylB('bronze', 0.04, 0.04, 0.03, gw / 2 - 0.2, 0.05, -p.d / 2 + t + 0.1, { seg: 12 });
+  // LED-koof langs het plafond en onder de bank
+  k.box('led-strip', gw - 0.02, 0.006, 0.012, 0, h - t - 0.03, -p.d / 2 + t + 0.01);
+  for (const sx of [-1, 1]) k.box('led-strip', 0.012, 0.006, p.d - t - 0.1, sx * (gw / 2 - 0.01), h - t - 0.03, 0);
+  k.box('led-strip', gw - 0.05, 0.006, 0.012, 0, 0.03, -p.d / 2 + t + 0.505);
   k.light(0, h - 0.4, 0, '#ffd6a0', 8, 3, 'lamp', { always: true });
   k.collide(p.w, p.d, 0, 0, 0, h, 'hammam');
 }

@@ -18,6 +18,8 @@ type Def = {
   physical?: Partial<THREE.MeshPhysicalMaterialParameters>;
   tint?: string;
   rot?: number;
+  /** de kleurtextuur ook als emissieve map gebruiken (achterverlichte steen) */
+  emissiveMap?: boolean;
 };
 
 const OAK = ['#9b7752', '#8c6a47', '#a7845d', '#7f5f40', '#94704b'];
@@ -130,6 +132,16 @@ const DEFS: Record<string, Def> = {
   'stone-lava': { color: '#3b3836', rough: 0.95 },
   'glass-tint': { color: '#9aa39f', rough: 0.05, transparent: true, opacity: 0.32, envMapIntensity: 1.3, side: THREE.DoubleSide },
   'glass-frost': { color: '#e4e6e2', rough: 0.4, transparent: true, opacity: 0.65, side: THREE.DoubleSide },
+  // luxe-afwerking (referenties: NOTES/referenties.md)
+  onyx: { tex: () => T.marble('#e7c58f', '#a8682e', 121, 512, 1.1), rough: 0.18, normalScale: 0.2, physical: { clearcoat: 0.5, clearcoatRoughness: 0.15 } },
+  'onyx-lit': { tex: () => T.marble('#f0cf98', '#b0702f', 123, 512, 1.4), rough: 0.25, normalScale: 0.2, emissive: '#ffffff', emissiveIntensity: 0.0, emissiveMap: true },
+  calacatta: { tex: () => T.marble('#f2eee8', '#b5965f', 125, 1024, 1.8), rough: 0.16, normalScale: 0.25, physical: { clearcoat: 0.45, clearcoatRoughness: 0.12 } },
+  'stone-lit': { tex: () => T.marble('#d2b58c', '#8f6d48', 127, 512, 1.6), rough: 0.75, normalScale: 1.6, emissive: '#ffffff', emissiveIntensity: 0.0, emissiveMap: true },
+  'salt-lit': { tex: () => T.stoneTiles({ seed: 129, tone: '#e9b48e', tileW: 0.2, tileH: 0.1, tileM: 0.8, rough: 0.7, veins: 0.3, pores: 0.3, size: 512 }), normalScale: 0.9, emissive: '#ffffff', emissiveIntensity: 0.0, emissiveMap: true },
+  'fur-dark': { tex: () => T.boucle('#6e5846', 131, 256, 0.14), rough: 1, normalScale: 2.6, physical: { sheen: 0.9, sheenRoughness: 0.9, sheenColor: new THREE.Color('#c9b39a') } },
+  rattan: { tex: () => T.weave('#a7834f', 133, 2, 256, 0.09), rough: 0.85, normalScale: 1.8 },
+  'oldwood-wall': { tex: () => T.planks({ seed: 135, tones: ['#6a5140', '#5a4434', '#77604c', '#4e3b2e', '#6f5745'], plankW: 0.17, tileM: 3.0, rough: 0.8, gap: 0.005, size: 1024 }), rough: 0.82, normalScale: 1.3 },
+  'wood-slat': { tex: () => T.planks({ seed: 137, tones: ['#8a6a4a', '#7e6044', '#94724f'], plankW: 0.5, tileM: 2.0, rough: 0.5, gap: 0, size: 256 }), normalScale: 0.4 },
 };
 
 const cache = new Map<string, THREE.Material>();
@@ -234,6 +246,7 @@ export function mat(key: string): THREE.Material {
   if (d.emissive) {
     p.emissive = new THREE.Color(d.emissive);
     p.emissiveIntensity = d.emissiveIntensity ?? 1;
+    if (d.emissiveMap && p.map) p.emissiveMap = p.map;
   }
   m = d.physical ? new THREE.MeshPhysicalMaterial({ ...p, ...d.physical }) : new THREE.MeshStandardMaterial(p);
   if (d.transparent) (m as THREE.MeshStandardMaterial).depthWrite = false;

@@ -14,6 +14,7 @@ import type { ZoneX } from './build/context';
 import { buildFurnishing, updateFx } from './furnish';
 import { LightManager } from './scene/lights';
 import { Walker } from './nav/walk';
+import { testStairs, testDoors } from './nav/selftest';
 import { Section, CUTS } from './nav/section';
 import { createUI, buildUIData } from './ui';
 import type { FloorId, FloorView, NavMode, RoomInfo, UIHooks, UIState } from './ui/contract';
@@ -92,6 +93,7 @@ let mode: Mode = 'dag';
 
 // ---------------------------------------------------------------- standpunten per kamer
 const OVERRIDE: Record<string, { pos: number[]; target: number[] }> = {
+  'RDC-Entrée': { pos: [1.82, 2.67, -1.46], target: [0.52, 2.25, 1.05] },
   'R2-Salon_réception': { pos: [-10.3, 6.48, 2.6], target: [-5.3, 6.15, 0.1] },
   'R2-Salle_à_manger': { pos: [-9.5, 6.48, -5.2], target: [-5.5, 6.1, -3.2] },
   'R2-Coin_biblio': { pos: [9.9, 7.93, 3.3], target: [5.9, 7.6, -0.2] },
@@ -126,39 +128,67 @@ function edgeDist(x: number, z: number, r: V2[]) {
   }
   return d;
 }
-/** goed standpunt: zo ver mogelijk van het zwaartepunt, vrij van meubels, met zicht op het midden */
+/** standpunten in een kamer: vrij van meubels en muren, niet onder een laaghangende lamp, met zicht op het midden */
+function viewCandidates(id: string, strict: boolean) {
+  const z = built.ctx.zoneById.get(id);
+  if (!z || z.level === null) return null;
+  const ring = z.poly as V2[];
+  let c = centroid(ring);
+  if (!pip(c[0], c[1], ring)) {
+    // zwaartepunt buiten de kamer (L-vorm): dichtstbijzijnde vrije punt
+    let bd = Infinity;
+    for (let x = z.bb.x0; x < z.bb.x1; x += 0.2) for (let zz = z.bb.z0; zz < z.bb.z1; zz += 0.2) {
+      if (!pip(x, zz, ring)) continue;
+      const d = Math.hypot(x - c[0], zz - c[1]);
+      if (d < bd) { bd = d; c = [x, zz]; }
+    }
+  }
+  const y = z.lo, ey = y + 1.62;
+  const low = furn.lights.filter((l) => l.room === id && l.pos.y < ey + 0.55 && l.pos.y > y + 1.2);
+  const out: V2[] = [];
+  const step = 0.2;
+  for (let x = z.bb.x0 + 0.25; x < z.bb.x1 - 0.25; x += step)
+    for (let zz = z.bb.z0 + 0.25; zz < z.bb.z1 - 0.25; zz += step) {
+      if (!pip(x, zz, ring) || edgeDist(x, zz, ring) < (strict ? 0.55 : 0.4)) continue;
+      if (walker.blockedAt(x, zz, y, strict ? 0.5 : 0.35)) continue;
+      const g = walker.groundAt(x, zz, y + 0.05, 0.2, 0.2);
+      if (g === null || Math.abs(g - y) > 0.15) continue;
+      if (strict && low.some((l) => Math.hypot(l.pos.x - x, l.pos.z - zz) < 0.85)) continue;
+      if (!walker.los(x, zz, c[0], c[1], y + 1.3)) continue;
+      out.push([x, zz]);
+    }
+  return { c, y, ey, pts: out };
+}
+function lookFrom(p: V2, c: V2, ey: number) {
+  const dx = c[0] - p[0], dz = c[1] - p[1];
+  return {
+    pos: [+p[0].toFixed(2), +ey.toFixed(2), +p[1].toFixed(2)] as [number, number, number],
+    target: [+(c[0] + dx * 0.4).toFixed(2), +(ey - 0.28).toFixed(2), +(c[1] + dz * 0.4).toFixed(2)] as [number, number, number],
+  };
+}
+function pickView(id: string, from?: V2) {
+  for (const strict of [true, false]) {
+    const v = viewCandidates(id, strict);
+    if (!v) return null;
+    if (!v.pts.length) continue;
+    const ref = from ?? v.c;
+    let best = v.pts[0], bs = -1;
+    for (const p of v.pts) {
+      const d = Math.hypot(p[0] - ref[0], p[1] - ref[1]);
+      if (d > bs) { bs = d; best = p; }
+    }
+    return lookFrom(best, v.c, v.ey);
+  }
+  return null;
+}
 function computeHotspot(room: RoomInfo) {
   const o = OVERRIDE[room.id];
   if (o) {
     room.hotspot = { pos: o.pos as [number, number, number], target: o.target as [number, number, number] };
     return;
   }
-  const z = built.ctx.zoneById.get(room.id);
-  if (!z || z.level === null) return;
-  const ring = z.poly as V2[];
-  let c = centroid(ring);
-  if (!pip(c[0], c[1], ring)) c = [room.hotspot.pos[0], room.hotspot.pos[2]];
-  const y = z.lo;
-  const bb = z.bb;
-  let best: V2 | null = null, bs = -1;
-  const step = 0.25;
-  for (let x = bb.x0 + 0.3; x < bb.x1 - 0.3; x += step)
-    for (let zz = bb.z0 + 0.3; zz < bb.z1 - 0.3; zz += step) {
-      if (!pip(x, zz, ring) || edgeDist(x, zz, ring) < 0.4) continue;
-      if (walker.blockedAt(x, zz, y, 0.35)) continue;
-      const g = walker.groundAt(x, zz, y + 0.05, 0.2, 0.2);
-      if (g === null || Math.abs(g - y) > 0.15) continue;
-      if (!walker.los(x, zz, c[0], c[1], y + 1.3)) continue;
-      const d = Math.hypot(x - c[0], zz - c[1]);
-      if (d > bs) { bs = d; best = [x, zz]; }
-    }
-  if (!best) return;
-  const ey = y + 1.62;
-  const dx = c[0] - best[0], dz = c[1] - best[1];
-  room.hotspot = {
-    pos: [+best[0].toFixed(2), +ey.toFixed(2), +best[1].toFixed(2)],
-    target: [+(c[0] + dx * 0.4).toFixed(2), +(ey - 0.28).toFixed(2), +(c[1] + dz * 0.4).toFixed(2)],
-  };
+  const v = pickView(room.id);
+  if (v) room.hotspot = v;
 }
 for (const r of uiData.rooms) computeHotspot(r);
 
@@ -499,6 +529,18 @@ const api = {
   zone: () => zoneAt(camera.position)?.id ?? null,
   rooms: () => uiData.rooms.map((r) => ({ id: r.id, floor: r.floor, listed: r.listed, hotspot: r.hotspot })),
   goToRoom: (id: string) => goToRoom(id),
+  /** tweede standpunt in een kamer: zo ver mogelijk van het eerste */
+  altView(id: string) {
+    const r = roomById.get(id);
+    if (!r) return null;
+    const v = pickView(id, [r.hotspot.pos[0], r.hotspot.pos[2]]);
+    if (!v) return null;
+    walker.placeEye(new THREE.Vector3(...v.pos), new THREE.Vector3(...v.target));
+    walker.enabled = true;
+    nav = 'wandel';
+    lights.settle(camera.position, zoneAt(camera.position));
+    return v;
+  },
   setNav: (m: NavMode) => setNav(m),
   setFloor: (f: FloorView) => setFloor(f),
   lift: (to: 'RDC' | 'R2' | 'R1') => useLift(to),
@@ -506,70 +548,8 @@ const api = {
   camera,
   lights: () => lights.activeCount,
   /** loopt elke trap op en af met de echte wandelbesturing en meldt of het eindpeil gehaald wordt */
-  testStairs() {
-    const out: { id: string; dir: string; end: number; want: number; ok: boolean }[] = [];
-    const prev = walker.enabled;
-    for (const st of spec.stairs) for (const dir of [1, -1]) {
-      const pts = (dir > 0 ? st.path : [...st.path].reverse()).map((p) => new THREE.Vector2(p[0], p[1]));
-      const n = pts.length;
-      const s0 = pts[0].clone().add(pts[0].clone().sub(pts[1]).normalize().multiplyScalar(0.35));
-      const e1 = pts[n - 1].clone().add(pts[n - 1].clone().sub(pts[n - 2]).normalize().multiplyScalar(0.55));
-      const y0 = dir > 0 ? st.frm : st.to, y1 = dir > 0 ? st.to : st.frm;
-      // tussenpunten die tegen een muur liggen zijdelings verschuiven, zoals een bezoeker zou doen
-      const route = [s0, ...pts, e1].map((p, i, arr) => {
-        const yy = walker.groundAt(p.x, p.y, i === 0 ? y0 : y1 + 0.1, 3, 4) ?? y0;
-        if (!walker.blockedAt(p.x, p.y, yy, 0.26)) return p;
-        const q = arr[Math.min(arr.length - 1, i + 1)], r = arr[Math.max(0, i - 1)];
-        const d = q.clone().sub(r).normalize();
-        const nrm = new THREE.Vector2(-d.y, d.x);
-        for (const o of [0.12, -0.12, 0.24, -0.24, 0.36, -0.36]) {
-          const c = p.clone().addScaledVector(nrm, o);
-          if (!walker.blockedAt(c.x, c.y, yy, 0.26)) return c;
-        }
-        return p;
-      });
-      walker.pos.set(route[0].x, y0, route[0].y);
-      walker.enabled = true;
-      let wi = 1, k = 0;
-      while (wi < route.length && k < 1500) {
-        const t = route[wi];
-        const dx = t.x - walker.pos.x, dz = t.y - walker.pos.z;
-        if (Math.hypot(dx, dz) < 0.12) { wi++; continue; }
-        walker.yaw = Math.atan2(dx, -dz);
-        walker.setJoystick(0, 1);
-        walker.update(1 / 30);
-        k++;
-      }
-      walker.setJoystick(0, 0);
-      out.push({ id: st.id, dir: dir > 0 ? 'op' : 'af', end: +walker.pos.y.toFixed(2), want: y1, ok: Math.abs(walker.pos.y - y1) < 0.2 });
-    }
-    walker.enabled = prev;
-    return out;
-  },
-  /** stapt door elke binnendeur en buitendeur met een drempel op loophoogte */
-  testDoors() {
-    const out: { id: string; code: string | null; ok: boolean; zones?: string[] }[] = [];
-    const prev = walker.enabled;
-    walker.enabled = true;
-    for (const o of built.ctx.openings) {
-      if (!['porte', 'porte-poche', 'porte-fenetre', 'porte-exterieure', 'porte-entree', 'baie-coulissante'].includes(o.type)) continue;
-      let ok = false;
-      for (const sgn of [1, -1]) {
-        const sx = o.c[0] - o.n[0] * 0.55 * sgn, sz = o.c[1] - o.n[1] * 0.55 * sgn;
-        const g = walker.groundAt(sx, sz, o.level + 0.05, 0.6, 0.6);
-        if (g === null) continue;
-        walker.pos.set(sx, g, sz);
-        walker.yaw = Math.atan2(o.n[0] * sgn, -o.n[1] * sgn);
-        for (let k = 0; k < 40; k++) { walker.setJoystick(0, 1); walker.update(1 / 30); }
-        walker.setJoystick(0, 0);
-        const d = (walker.pos.x - o.c[0]) * o.n[0] * sgn + (walker.pos.z - o.c[1]) * o.n[1] * sgn;
-        if (d > 0.3) { ok = true; break; }
-      }
-      out.push({ id: o.id, code: o.code, ok, zones: o.zones });
-    }
-    walker.enabled = prev;
-    return out;
-  },
+  testStairs: () => testStairs(walker, spec),
+  testDoors: () => testDoors(walker, built.ctx),
   state: () => ({ nav, floorView, lastRoom, tourIndex, fps, photo, started }),
 };
 (window as any).__api = api;

@@ -2,7 +2,7 @@
 // voorkant naar +z, achterkant (muurzijde) naar -z, breedte langs x. Maten in meter.
 import * as THREE from 'three';
 import type { Kit } from './kit';
-import { flames, paintingTexture } from './fx';
+import { flames, paintingTexture, mountainPhoto } from './fx';
 
 const WARM = '#ffc78a';
 const r = (seed: number) => {
@@ -352,12 +352,18 @@ export function shelves(k: Kit, p: { w: number; n?: number; y0?: number; gap?: n
 }
 
 // ------------------------------------------------------------------ bedden
-export function bed(k: Kit, p: { w: number; l?: number; head?: string; headTint?: string; throwTint?: string; frame?: string; seed?: number }) {
+export function bed(k: Kit, p: { w: number; l?: number; head?: string; headTint?: string; throwTint?: string; frame?: string; seed?: number; glow?: boolean; fur?: boolean }) {
   const w = p.w, l = p.l ?? 2.1, head = p.head ?? 'fab-linen';
   const frame = p.frame ?? head;
   // onderstel (gestoffeerd of hout)
   k.boxB(frame, w + 0.08, 0.3, l, 0, 0.06, 0, { r: 0.03, tint: p.headTint });
   k.boxB('black-matte', w - 0.1, 0.06, l - 0.2, 0, 0, 0);
+  if (p.glow) {
+    // zwevend onderstel met LED-gloed rondom
+    k.box('led-strip', w - 0.14, 0.006, 0.012, 0, 0.03, l / 2 - 0.105);
+    for (const sx of [-1, 1]) k.box('led-strip', 0.012, 0.006, l - 0.24, sx * (w / 2 - 0.055), 0.03, 0);
+    k.light(0, 0.08, l / 2 + 0.2, '#ffcf8f', 3, 1.6, 'strip');
+  }
   // matras en dekbed
   k.boxB('fab-linen-white', w, 0.22, l - 0.12, 0, 0.36, 0.02, { r: 0.06, seg: 3 });
   k.push(0, 0.58, 0.2);
@@ -381,9 +387,10 @@ export function bed(k: Kit, p: { w: number; l?: number; head?: string; headTint?
   k.push(0, 0.74, -l / 2 + 0.62, 0, -0.25);
   k.cushion('fab-velvet', 0.5, 0.12, 0.32, 0, 0, 0, { puff: 0.5, r: 0.05, tint: p.throwTint ?? '#7a5a3a' });
   k.pop();
-  // plaid over het voeteneind
-  k.box('fab-wool', w + 0.1, 0.03, 0.55, 0, 0.635, l / 2 - 0.4, { r: 0.012, tint: p.throwTint });
-  k.box('fab-wool', w + 0.1, 0.3, 0.03, 0, 0.5, l / 2 - 0.12, { r: 0.012, tint: p.throwTint });
+  // plaid of bontdeken over het voeteneind
+  const th = p.fur ? 'fur-dark' : 'fab-wool', tt = p.fur ? undefined : p.throwTint;
+  k.box(th, w + 0.1, p.fur ? 0.05 : 0.03, p.fur ? 0.75 : 0.55, 0, 0.635, l / 2 - (p.fur ? 0.5 : 0.4), { r: 0.015, tint: tt });
+  k.box(th, w + 0.1, 0.3, p.fur ? 0.05 : 0.03, 0, 0.5, l / 2 - 0.12, { r: 0.015, tint: tt });
   // hoofdbord
   k.boxB(head, w + 0.5, 1.2, 0.12, 0, 0, -l / 2 - 0.04, { r: 0.04, tint: p.headTint, seg: 3 });
   if (head.startsWith('fab')) for (let i = 0; i < 5; i++) k.box('black-matte', 0.006, 1.0, 0.004, -w / 2 - 0.25 + ((w + 0.5) / 6) * (i + 1), 0.62, -l / 2 + 0.023);
@@ -472,10 +479,10 @@ export function rug(k: Kit, p: { w: number; d: number; mat?: string; tint?: stri
   k.boxB(p.mat ?? 'rug-wool', p.w, 0.014, p.d, 0, 0.002, 0, { r: 0.006, tint: p.tint });
 }
 
-export function art(k: Kit, p: { w: number; h: number; seed: number; y?: number; frame?: string }) {
-  const y = p.y ?? 1.55, f = p.frame ?? 'wood-smoked';
+export function art(k: Kit, p: { w: number; h: number; seed: number; y?: number; frame?: string; photo?: boolean }) {
+  const y = p.y ?? 1.55, f = p.frame ?? (p.photo ? 'wood-oak' : 'wood-smoked');
   k.box(f, p.w + 0.06, p.h + 0.06, 0.035, 0, y, 0.0175, { r: 0.004 });
-  const tex = paintingTexture(p.seed, 512, Math.round((512 * p.h) / p.w));
+  const tex = p.photo ? mountainPhoto(p.seed, 768, Math.round((768 * p.h) / p.w)) : paintingTexture(p.seed, 512, Math.round((512 * p.h) / p.w));
   const m = new THREE.MeshStandardMaterial({ color: tex ? '#ffffff' : '#cfc3ae', map: tex ?? undefined, roughness: 0.85 });
   const mesh = new THREE.Mesh(new THREE.PlaneGeometry(p.w, p.h), m);
   mesh.position.set(0, y, 0.0365);

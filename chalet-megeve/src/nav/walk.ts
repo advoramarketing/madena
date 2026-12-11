@@ -14,7 +14,7 @@ const STEP_DOWN = 0.6;
 const WALK = 1.45;
 const RUN = 3.0;
 
-type Seg = { x0: number; z0: number; x1: number; z1: number; y0: number; y1: number; wall: boolean };
+type Seg = { x0: number; z0: number; x1: number; z1: number; y0: number; y1: number; wall: boolean; label?: string };
 /** doorgang door een muur (deur, raamdeur): binnen dit vak tellen de muurstukken niet */
 type Passage = { cx: number; cz: number; ux: number; uz: number; nx: number; nz: number; hw: number; hd: number; y0: number; y1: number; lv: number; td: number };
 const DOOR_TYPES = ['porte', 'porte-poche', 'porte-fenetre', 'porte-exterieure', 'porte-entree', 'baie-coulissante'];
@@ -70,14 +70,14 @@ export class Walker {
         cx: o.c[0] + o.n[0] * mid, cz: o.c[1] + o.n[1] * mid,
         ux: o.u[0], uz: o.u[1], nx: o.n[0], nz: o.n[1],
         hw: o.width / 2, hd: (wt[1] - wt[0]) / 2 + 0.45,
-        y0: o.y0 - 0.25, y1: o.y1, lv: o.y0, td: (wt[1] - wt[0]) / 2 + 0.06,
+        y0: o.y0 - 0.25, y1: o.y1, lv: o.y0, td: (wt[1] - wt[0]) / 2 + 0.2,
       });
     }
     for (const c of colliders) {
       const r = c.poly;
       for (let i = 0; i < r.length; i++) {
         const a = r[i], b = r[(i + 1) % r.length];
-        this.segs.push({ x0: a[0], z0: a[1], x1: b[0], z1: b[1], y0: c.y0, y1: c.y1, wall: false });
+        this.segs.push({ x0: a[0], z0: a[1], x1: b[0], z1: b[1], y0: c.y0, y1: c.y1, wall: false, label: `${c.room ?? 'buiten'}:${c.label}` });
       }
     }
     // liftschacht: de kooi is enkel via de knoppen bereikbaar
@@ -104,6 +104,23 @@ export class Walker {
       this.areas.push({ ring, y: z.lo, bb: bbOf(ring) });
     }
     for (const s of steps) this.areas.push({ ring: s.poly, y: s.top, bb: bbOf(s.poly) });
+    // aanloopvlakjes aan het begin en einde van elke trap (naden tussen vloer en eerste of laatste trede)
+    for (const st of ctx.spec.stairs) {
+      const P = st.path as V2[];
+      if (P.length < 2) continue;
+      const pad = (p: V2, q: V2, y: number) => {
+        const dx = p[0] - q[0], dz = p[1] - q[1], l = Math.hypot(dx, dz) || 1;
+        const ux = dx / l, uz = dz / l, hw = st.width / 2 - 0.02;
+        const a: V2 = [p[0] - ux * 0.05, p[1] - uz * 0.05], b: V2 = [p[0] + ux * 0.6, p[1] + uz * 0.6];
+        const ring: V2[] = [
+          [a[0] - uz * hw, a[1] + ux * hw], [b[0] - uz * hw, b[1] + ux * hw],
+          [b[0] + uz * hw, b[1] - ux * hw], [a[0] + uz * hw, a[1] - ux * hw],
+        ];
+        this.areas.push({ ring, y, bb: bbOf(ring) });
+      };
+      pad(P[0], P[1], st.frm);
+      pad(P[P.length - 1], P[P.length - 2], st.to);
+    }
     for (const l of ctx.spec.stair_landings) this.areas.push({ ring: l.poly as V2[], y: l.level, bb: bbOf(l.poly as V2[]) });
     for (const b of ctx.spec.balconies) this.areas.push({ ring: b.poly as V2[], y: b.level, bb: bbOf(b.poly as V2[]) });
     this.areas.push({ ring: TERRACE, y: TERRACE_Y, bb: bbOf(TERRACE) });
@@ -112,8 +129,7 @@ export class Walker {
   }
 
   /** hoogste beloopbare vlak onder (x, z) dat binnen bereik ligt van hoogte y */
-  groundAt(x: number, z: number, y: number, up = STEP_UP, down = STEP_DOWN): number | null {
-    for (const r of this.noGo) if (pip(x, z, r)) return null;
+  private areaGround(x: number, z: number, y: number, up: number, down: number): number | null {
     let best: number | null = null;
     for (const a of this.areas) {
       if (x < a.bb[0] || x > a.bb[1] || z < a.bb[2] || z > a.bb[3]) continue;
@@ -121,14 +137,28 @@ export class Walker {
       if (!pip(x, z, a.ring)) continue;
       if (best === null || a.y > best) best = a.y;
     }
-    if (best === null) {
-      // drempel in de muurdikte van een deur
-      for (const p of this.passages) {
-        if (p.lv > y + up || p.lv < y - down) continue;
-        const dx = x - p.cx, dz = z - p.cz;
-        if (Math.abs(dx * p.ux + dz * p.uz) <= p.hw && Math.abs(dx * p.nx + dz * p.nz) <= p.td) return p.lv;
+    return best;
+  }
+
+  groundAt(x: number, z: number, y: number, up = STEP_UP, down = STEP_DOWN): number | null {
+    // het zwembad is alleen een verboden zone op zijn eigen niveau (de loggia's erboven blijven beloopbaar)
+    if (y < 2.2) for (const r of this.noGo) if (pip(x, z, r)) return null;
+    let best = this.areaGround(x, z, y, up, down);
+    const close = (g: number | null) => g !== null && g >= y - STEP_DOWN;
+    // drempel in de muurdikte van een deur: telt altijd mee, anders val je door naar de verdieping eronder
+    for (const p of this.passages) {
+      if (p.lv > y + up || p.lv < y - down) continue;
+      const dx = x - p.cx, dz = z - p.cz;
+      if (Math.abs(dx * p.ux + dz * p.uz) <= p.hw && Math.abs(dx * p.nx + dz * p.nz) <= p.td) {
+        if (best === null || p.lv > best) best = p.lv;
       }
     }
+    // kleine naden tussen vloervlakken en treden (enkele centimeters) overbruggen
+    if (!close(best))
+      for (const [ox, oz] of [[0.07, 0], [-0.07, 0], [0, 0.07], [0, -0.07], [0.05, 0.05], [-0.05, 0.05], [0.05, -0.05], [-0.05, -0.05]]) {
+        const g = this.areaGround(x + ox, z + oz, y, up, Math.min(down, STEP_DOWN));
+        if (g !== null && (best === null || g > best)) best = g;
+      }
     if (best === null) {
       // terrein buiten het huis
       const inside = this.areas.some((a) => a.y > -5 && x >= a.bb[0] && x <= a.bb[1] && z >= a.bb[2] && z <= a.bb[3] && pip(x, z, a.ring));
@@ -295,6 +325,21 @@ export class Walker {
       return true;
     }
     return false;
+  }
+
+  /** diagnose: wat blokkeert er rond (x, z) op voethoogte y */
+  near(x: number, z: number, y: number, r = RADIUS) {
+    const out = new Set<string>();
+    const door = this.inPassage(x, z, y, y + 1.75, RADIUS * 0.4);
+    for (const s of this.segs) {
+      if (s.y1 < y + 0.3 || s.y0 > y + 1.75) continue;
+      const ex = s.x1 - s.x0, ez = s.z1 - s.z0;
+      const l2 = ex * ex + ez * ez || 1e-9;
+      const t = THREE.MathUtils.clamp(((x - s.x0) * ex + (z - s.z0) * ez) / l2, 0, 1);
+      const d = Math.hypot(x - (s.x0 + ex * t), z - (s.z0 + ez * t));
+      if (d < r && !(door && s.wall)) out.add(s.label ?? (s.wall ? `muur ${s.y0.toFixed(2)}..${s.y1.toFixed(2)}` : 'lift'));
+    }
+    return [...out];
   }
 
   /** vrije zichtlijn op hoogte y tussen twee punten (muren en hoge meubels) */

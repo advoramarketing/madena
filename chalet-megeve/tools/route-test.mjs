@@ -13,5 +13,5 @@ const doors = await page.evaluate(() => window.__api.testDoors());
 for (const s of stairs) console.log(`trap ${s.id.padEnd(18)} ${s.dir.padEnd(3)} eind ${s.end.toFixed(2)} doel ${s.want.toFixed(2)} ${s.ok ? 'OK' : 'FOUT'}`);
 const bad = doors.filter((d) => !d.ok);
 console.log(`deuren: ${doors.length - bad.length}/${doors.length} doorgankelijk`);
-for (const d of bad) console.log('  niet door', d.id, d.code ?? '', (d.zones ?? []).join(' / '));
+for (const d of bad) console.log('  niet door', d.id, d.code ?? '', (d.zones ?? []).join(' / '), '|', d.why ?? '');
 await browser.close();

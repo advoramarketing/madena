@@ -15,7 +15,11 @@ interface Slot {
   target: number;
 }
 
-const EMISSIVE: Record<string, number> = { lampshade: 0.9, candle: 1.6, 'lamp-glass': 1.4, 'led-strip': 2.2 };
+/** emissieve sterkte per materiaal: [lampen aan, overdag] */
+const EMISSIVE: Record<string, [number, number]> = {
+  lampshade: [0.9, 0], candle: [1.6, 0], 'lamp-glass': [0.6, 0], 'led-strip': [2.2, 0.8],
+  'onyx-lit': [0.75, 0.45], 'stone-lit': [0.32, 0.18], 'salt-lit': [0.7, 0.4],
+};
 
 export class LightManager {
   slots: Slot[] = [];
@@ -70,9 +74,9 @@ export class LightManager {
     this.acc = 1;
     for (const m of allVCMats()) {
       const k = m.name.replace('+vc', '');
-      if (k in EMISSIVE) (m as THREE.MeshStandardMaterial).emissiveIntensity = on ? EMISSIVE[k] : 0;
+      if (k in EMISSIVE) (m as THREE.MeshStandardMaterial).emissiveIntensity = EMISSIVE[k][on ? 0 : 1];
     }
-    for (const k of Object.keys(EMISSIVE)) (mat(k) as THREE.MeshStandardMaterial).emissiveIntensity = on ? EMISSIVE[k] : 0;
+    for (const k of Object.keys(EMISSIVE)) (mat(k) as THREE.MeshStandardMaterial).emissiveIntensity = EMISSIVE[k][on ? 0 : 1];
   }
 
   /** gloed van de ramen bij nacht, alleen als de camera buiten staat */

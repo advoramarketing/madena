@@ -6,6 +6,8 @@ import { Kit } from './kit';
 import { Placer, L2W, W2L, TH } from './layout';
 import * as I from './items';
 import * as J from './items2';
+import * as L from './items3';
+import { waterMaterial } from './fx';
 import { TERRACE_Y } from '../build/exterior';
 
 export interface Furnished {
@@ -28,15 +30,17 @@ export function furnish(ctx: Ctx): Furnished {
   // ================================================================ RDC
   // ---------------------------------------------------------------- inkomhal
   P.room('RDC-Entrée');
-  P.put(0.02, 0.05, 90, (k) => I.bench(k, { w: 1.5, d: 0.42, h: 0.46, fab: 'leather-cognac', legs: 'wood-old' }), { wall: 0.42 });
-  P.put(0.02, 0.05, 90, (k) => J.coatHooks(k, { w: 1.6, n: 5, seed: 2 }), { wall: 0.0 });
+  P.put(0.02, 0.05, 90, (k) => L.woodWall(k, { w: 2.0, h: Math.min(2.5, P.ceil(0.02, 0.05) - 0.05), seed: 4, cove: 'top' }), { wall: 0 });
+  P.put(0.02, 0.05, 90, (k) => I.bench(k, { w: 1.5, d: 0.42, h: 0.46, fab: 'leather-cognac', legs: 'wood-old' }), { wall: 0.42, gap: 0.05 });
+  P.put(0.02, 0.05, 90, (k) => { I.throwBlanket(k, { w: 0.5, tint: '#d9cdb9' }); }, { wall: 0.42, gap: 0.05, y: 0.46 });
+  P.put(0.02, 0.05, 90, (k) => J.coatHooks(k, { w: 1.6, n: 5, seed: 2 }), { wall: 0.0, gap: 0.05 });
   P.put(1.1, 1.1, 180, (k) => I.consoleTable(k, { w: 1.3, d: 0.36, top: 'wood-old' }), { wall: 0.36 });
   P.put(1.1, 1.1, 180, (k) => I.mirror(k, { w: 0.9, h: 0.9, y: 1.55, round: true }), { wall: 0 });
   P.put(0.65, 1.1, 180, (k) => I.tableLamp(k, { h: 0.55 }), { wall: 0.3, y: 0.8 });
   P.put(1.45, 1.1, 180, (k) => { I.bowl(k, { r: 0.16 }); k.push(0.25, 0, 0.02); I.bookStack(k, { n: 2 }); k.pop(); }, { wall: 0.3, y: 0.8 });
   P.put(1.1, -0.5, 0, (k) => I.rug(k, { w: 1.1, d: 2.6, mat: 'rug-dark' }));
-  P.put(2.0, -2.9, 0, (k) => I.plant(k, { kind: 'olive', h: 1.4, seed: 3 }));
-  P.put(1.1, -0.6, 0, (k) => I.pendant(k, { ceilY: P.ceil(1.1, -0.6), y: P.ceil(1.1, -0.6) - 0.5, style: 'glass', r: 0.2 }));
+  P.put(0.3, -1.95, 0, (k) => I.plant(k, { kind: 'olive', h: 1.4, seed: 3 }));
+  P.put(1.1, -0.6, 0, (k) => I.pendant(k, { ceilY: P.ceil(1.1, -0.6), y: P.ceil(1.1, -0.6) - 0.45, style: 'dome', r: 0.24 }));
   P.downlight(1.1, 0.6);
 
   // ---------------------------------------------------------------- fitness
@@ -44,12 +48,13 @@ export function furnish(ctx: Ctx): Furnished {
   P.put(4.95, -4.0, 180, (k) => J.treadmill(k));
   P.put(3.55, -4.3, 180, (k) => J.bike(k));
   P.put(2.95, -3.25, 0, (k) => J.rower(k));
-  P.put(5.94, -2.0, 270, (k) => I.mirror(k, { w: 2.6, h: 1.9, y: 1.15, frame: 'black-steel' }), { wall: 0 });
-  P.put(5.7, -1.05, 270, (k) => J.dumbbellRack(k, { w: 1.1 }), { wall: 0.45 });
+  P.put(5.94, -2.85, 270, (k) => I.mirror(k, { w: 1.9, h: 1.9, y: 1.15, frame: 'black-steel' }), { wall: 0 });
+  P.put(5.7, -1.05, 270, (k) => L.dumbbellWall(k, { w: 1.05, h: 1.9, d: 0.32 }), { wall: 0.32 });
+  P.put(2.6, -3.7, 90, (k) => L.slatWall(k, { w: 3.4, h: Math.min(2.6, P.ceil(2.6, -3.7) - 0.05) }), { wall: 0 });
   P.put(4.55, -2.2, 90, (k) => J.weightBench(k));
   P.put(4.2, -0.95, 90, (k) => J.yogaMats(k));
   P.put(3.0, -0.6, 0, (k) => I.plant(k, { kind: 'bush', h: 1.0, seed: 5, pot: 'ceramic-glaze' }));
-  P.put(2.6, -3.6, 90, (k) => J.tvScreen(k, { w: 1.3, y: 1.6 }), { wall: 0 });
+  P.put(2.6, -3.6, 90, (k) => J.tvScreen(k, { w: 1.3, y: 1.6 }), { wall: 0, gap: 0.05 });
   P.put(5.45, -5.2, 0, (k) => J.towelStack(k, { n: 5 }));
   for (const [a, b] of [[3.4, -4.6], [4.9, -4.6], [3.4, -2.4], [4.9, -2.4], [4.2, -1.0]]) P.downlight(a, b);
 
@@ -68,20 +73,37 @@ export function furnish(ctx: Ctx): Furnished {
 
   // ---------------------------------------------------------------- wellness
   P.room('RDC-Espace_wellness');
-  P.put(8.15, -1.08, 0, (k) => J.sauna(k, { w: 1.72, d: 1.74, h: 2.15, ir: true }), { wall: 1.74 });
-  P.put(9.9, -1.08, 0, (k) => J.hammam(k, { w: 1.78, d: 1.74, h: 2.2 }), { wall: 1.74 });
+  P.put(8.15, -1.08, 0, (k) => J.sauna(k, { w: 1.72, d: 1.74, h: 2.15, salt: true }), { wall: 1.74 });
+  P.put(9.9, -1.08, 0, (k) => J.hammam(k, { w: 1.78, d: 1.74, h: 2.2, mat: 'calacatta' }), { wall: 1.74 });
   P.put(7.95, -2.52, 270, (k) => J.shower(k, { w: 0.92, d: 1.3, ceilY: 2.25, glass: 0.45 }), { wall: 1.3 });
   P.put(9.6, 1.45, 0, (k) => J.lounger(k));
   P.put(10.38, 1.45, 0, (k) => J.lounger(k));
   P.put(8.55, 0.25, 0, (k) => { I.sideTable(k, { r: 0.22, h: 0.45, top: 'wood-oak' }); k.push(0, 0.45, 0); J.towelStack(k, { n: 3 }); k.pop(); });
   P.put(10.35, 3.0, 0, (k) => I.plant(k, { kind: 'olive', h: 1.8, seed: 8, pot: 'stone-dark' }));
-  P.put(4.0, -0.05, 0, (k) => I.bench(k, { w: 1.8, d: 0.45, h: 0.45, top: 'wood-oak' }), { wall: 0.45 });
-  P.put(4.0, -0.05, 0, (k) => { k.push(-0.45, 0.45, 0); J.towelStack(k, { n: 3 }); k.pop(); k.push(0.5, 0.45, 0); I.candles(k); k.pop(); }, { wall: 0.45 });
+  P.put(4.05, -0.05, 0, (k) => L.litStoneWall(k, { w: 3.5, h: Math.min(2.5, P.ceil(4.05, -0.05) - 0.05), seed: 21 }), { wall: 0 });
+  P.put(4.0, -0.05, 0, (k) => I.bench(k, { w: 1.8, d: 0.45, h: 0.45, top: 'wood-oak' }), { wall: 0.45, gap: 0.14 });
+  P.put(4.0, -0.05, 0, (k) => { k.push(-0.45, 0.45, 0); J.towelStack(k, { n: 3 }); k.pop(); k.push(0.5, 0.45, 0); I.candles(k); k.pop(); }, { wall: 0.45, gap: 0.14 });
+  P.put(8.95, 0.95, 0, (k) => J.lantern(k, { h: 0.5 }));
+  P.put(10.75, 0.6, 0, (k) => J.lantern(k, { h: 0.65 }));
   P.put(6.0, -0.05, 0, (k) => I.plant(k, { kind: 'grass', h: 0.9, seed: 4, pot: 'stone-dark' }), { wall: 0.4 });
-  P.put(2.55, -0.05, 0, (k) => I.plant(k, { kind: 'grass', h: 0.9, seed: 6, pot: 'stone-dark' }), { wall: 0.4 });
   P.put(6.9, -1.5, 90, (k) => J.towelRail(k, { h: 1.3, w: 0.6 }), { wall: 0 });
   for (const [a, b] of [[1.5, 0.4], [4.0, 0.5], [6.6, 0.5], [9.2, 2.6], [9.8, 0.4], [7.0, -2.2]]) P.downlight(a, b, undefined, 9);
   for (const a of [0.8, 3.2, 5.6]) P.put(a, 3.62, 180, (k) => I.sconce(k, { y: 1.9, style: 'up' }), { wall: 0 });
+
+  // zwembadwater met onderwaterverlichting
+  {
+    const pr = ctx.spec.pool.poly as [number, number][];
+    const g = new THREE.ShapeGeometry(new THREE.Shape(pr.map(([x, z]) => new THREE.Vector2(x, -z))));
+    g.rotateX(-Math.PI / 2);
+    const wm = new THREE.Mesh(g, waterMaterial('#3f8e93', 2.4));
+    wm.position.y = ctx.spec.pool.water_level;
+    wm.name = 'zwembadwater';
+    wm.renderOrder = 2;
+    k.special(wm);
+    let cx = 0, cz = 0;
+    for (const [x, z] of pr) { cx += x / pr.length; cz += z / pr.length; }
+    for (const dx of [-2.2, 2.2]) k.light(cx + dx, ctx.spec.pool.water_level - 0.55, cz, '#a8e6ff', 9, 4.5, 'pool', { always: true });
+  }
 
   // ---------------------------------------------------------------- wasruimte
   P.room('RDC-Buanderie');
@@ -107,6 +129,8 @@ export function furnish(ctx: Ctx): Furnished {
 
   // ---------------------------------------------------------------- massageruimte
   P.room('RDC-Massage');
+  P.put(-8.6, 1.3, 0, (k) => L.starCeiling(k, { w: 3.0, d: 3.6, y: P.ceil(-8.6, 1.3) - 0.01, n: 180 }));
+  P.put(-7.25, 1.5, 270, (k) => L.slatWall(k, { w: 2.2, h: Math.min(2.5, P.ceil(-7.25, 1.5) - 0.05) }), { wall: 0 });
   P.put(-9.1, 1.55, 0, (k) => J.massageTable(k));
   P.put(-7.95, 1.55, 0, (k) => J.massageTable(k));
   P.put(-10.18, 0.35, 90, (k) => I.wardrobe(k, { w: 1.05, d: 0.42, h: 2.0, front: 'wood-oak' }), { wall: 0.42 });
@@ -114,13 +138,13 @@ export function furnish(ctx: Ctx): Furnished {
   P.put(-10.18, 2.75, 90, (k) => I.wardrobe(k, { w: 1.05, d: 0.42, h: 2.0, front: 'wood-oak' }), { wall: 0.42 });
   P.put(-9.15, -0.62, 0, (k) => I.consoleTable(k, { w: 1.2, d: 0.36, h: 0.78, top: 'wood-oak', base: 'bronze-satin' }), { wall: 0.36 });
   P.put(-9.15, -0.62, 0, (k) => { k.push(-0.3, 0.78, 0); I.candles(k); k.pop(); k.push(0.3, 0.78, 0); I.bowl(k, { r: 0.14, mat: 'stone-dark' }); k.pop(); I.art(k, { w: 0.9, h: 0.6, seed: 4, y: 1.55 }); }, { wall: 0.36 });
-  P.put(-7.65, -0.3, 225, (k) => I.armchair(k, { style: 'lounge', fab: 'fab-linen', tint: '#d9cdb8' }));
   P.put(-8.55, 2.95, 0, (k) => I.pouf(k, { r: 0.2, h: 0.48, fab: 'leather-cognac' }));
   P.put(-7.4, 3.1, 0, (k) => I.plant(k, { kind: 'bush', h: 0.9, seed: 9, pot: 'ceramic-glaze' }));
   P.put(-8.5, 1.55, 0, (k) => I.rug(k, { w: 2.4, d: 2.6, mat: 'rug-berber' }));
   P.downlight(-9.1, 1.0, undefined, 6);
   P.downlight(-7.95, 2.1, undefined, 6);
   P.put(-7.25, 0.3, 270, (k) => I.sconce(k, { y: 1.6 }), { wall: 0 });
+  P.put(-7.6, 2.9, 0, (k) => J.lantern(k, { h: 0.5 }));
 
   // ---------------------------------------------------------------- skiroom
   P.room('RDC-Ski_room');
@@ -145,10 +169,11 @@ export function furnish(ctx: Ctx): Furnished {
   // ================================================================ R+1
   // ---------------------------------------------------------------- slaapkamer 1
   P.room('R1-Chambre_1');
-  P.put(-8.75, -2.0, 180, (k) => I.bed(k, { w: 1.8, l: 2.1, head: 'fab-linen', headTint: '#cbbca4', throwTint: BOS }), { wall: 2.24 });
+  P.put(-8.75, -2.0, 180, (k) => I.bed(k, { w: 1.8, l: 2.1, head: 'fab-linen', headTint: '#cbbca4', throwTint: BOS, glow: true }), { wall: 2.24 });
   P.put(-8.75, -3.55, 180, (k) => I.bench(k, { w: 1.4, d: 0.42, h: 0.45, fab: 'fab-velvet', tint: BOS, legs: 'wood-walnut' }));
-  P.put(-10.0, -1.2, 180, (k) => { I.nightstand(k); k.push(0, 0.52, 0); I.tableLamp(k, { h: 0.5 }); k.pop(); }, { wall: 0.4 });
-  P.put(-7.5, -1.2, 180, (k) => { I.nightstand(k); k.push(0, 0.52, 0); I.tableLamp(k, { h: 0.5 }); k.pop(); }, { wall: 0.4 });
+  // de schuifdeuren naar badkamer 1 liggen vlak naast het bed: geen nachtkastjes, wel leeslampjes aan de wand
+  P.put(-9.85, -1.0, 180, (k) => I.sconce(k, { y: 1.05 }), { wall: 0 });
+  P.put(-7.65, -1.0, 180, (k) => I.sconce(k, { y: 1.05 }), { wall: 0 });
   P.put(-8.75, -2.2, 0, (k) => I.rug(k, { w: 2.6, d: 3.0, mat: 'rug-wool' }));
   P.put(-8.65, -4.35, 0, (k) => I.desk(k, { w: 1.2, d: 0.5 }), { wall: 0.5 });
   P.put(-8.65, -3.8, 180, (k) => I.diningChair(k, { fab: 'fab-wool', tint: '#8c7c6b' }));
@@ -170,8 +195,8 @@ export function furnish(ctx: Ctx): Furnished {
 
   // ---------------------------------------------------------------- badkamer 1
   P.room('R1-Sdb_1');
-  P.put(-9.95, 0.72, 180, (k) => J.vanity(k, { w: 0.95, d: 0.48, basins: 1 }), { wall: 0.48 });
-  P.put(-7.62, 0.72, 180, (k) => J.vanity(k, { w: 0.95, d: 0.48, basins: 1 }), { wall: 0.48 });
+  P.put(-9.95, 0.72, 180, (k) => L.vanityLux(k, { w: 0.95, d: 0.48, basins: 1, top: 'onyx', mirrorH: 0.8 }), { wall: 0.48 });
+  P.put(-7.62, 0.72, 180, (k) => L.vanityLux(k, { w: 0.95, d: 0.48, basins: 1, top: 'onyx', mirrorH: 0.8 }), { wall: 0.48 });
   P.put(-8.8, 0.3, 180, (k) => J.shower(k, { w: 1.12, d: 1.36, ceilY: 2.2, glass: 0 }), { wall: 1.36 });
   P.put(-10.45, -0.15, 90, (k) => J.towelRail(k, { h: 1.1, w: 0.45 }), { wall: 0 });
   P.put(-7.12, -0.15, 270, (k) => J.towelRail(k, { h: 1.1, w: 0.45 }), { wall: 0 });
@@ -181,11 +206,10 @@ export function furnish(ctx: Ctx): Furnished {
 
   // ---------------------------------------------------------------- badkamer 2
   P.room('R1-Sdb_2');
-  P.put(-9.32, 2.33, 0, (k) => J.vanity(k, { w: 1.4, d: 0.5, basins: 2, top: 'marble' }), { wall: 0.5 });
+  P.put(-9.32, 2.33, 0, (k) => L.vanityLux(k, { w: 1.4, d: 0.5, basins: 2, top: 'calacatta', wood: 'wood-walnut', mirror: 'round', frame: 'brass', tap: 'brass' }), { wall: 0.5 });
   P.put(-9.6, 1.5, 0, (k) => J.shower(k, { w: 1.9, d: 0.9, ceilY: 2.2, glass: 0 }), { wall: 0.9 });
   P.put(-10.3, 3.35, 180, (k) => J.towelRail(k, { h: 1.0, w: 0.45 }), { wall: 0 });
-  P.put(-9.1, 3.1, 0, (k) => I.pouf(k, { r: 0.2, h: 0.45, fab: 'travertine' }));
-  P.put(-8.45, 3.15, 0, (k) => I.plant(k, { kind: 'bush', h: 0.8, seed: 14, pot: 'ceramic-glaze' }));
+  P.put(-9.65, 3.1, 0, (k) => I.pouf(k, { r: 0.18, h: 0.45, fab: 'travertine' }));
   P.downlight(-9.3, 2.9, undefined, 8);
   P.downlight(-9.6, 1.5, undefined, 6);
 
@@ -195,9 +219,10 @@ export function furnish(ctx: Ctx): Furnished {
 
   // ---------------------------------------------------------------- slaapkamer 2
   P.room('R1-Chambre_2');
-  P.put(-3.75, 1.63, 270, (k) => I.bed(k, { w: 1.8, l: 2.1, head: 'wood-old', frame: 'fab-linen', headTint: '#e2d8c3', throwTint: BORDEAUX }), { wall: 2.24 });
-  P.put(-2.85, 0.35, 270, (k) => { I.nightstand(k, { w: 0.45 }); k.push(0, 0.52, 0); I.tableLamp(k, { h: 0.5, tint: '#d8c9b0' }); k.pop(); }, { wall: 0.4 });
-  P.put(-2.85, 2.95, 270, (k) => { I.nightstand(k, { w: 0.45 }); k.push(0, 0.52, 0); I.tableLamp(k, { h: 0.5, tint: '#d8c9b0' }); k.pop(); }, { wall: 0.4 });
+  P.put(-2.6, 1.63, 270, (k) => L.woodWall(k, { w: 2.7, h: Math.min(2.6, P.ceil(-2.6, 1.63) - 0.04), seed: 12 }), { wall: 0 });
+  P.put(-3.75, 1.63, 270, (k) => I.bed(k, { w: 1.8, l: 2.1, head: 'fab-boucle', frame: 'fab-linen', headTint: '#e2d8c3', throwTint: BORDEAUX, glow: true }), { wall: 2.24, gap: 0.05 });
+  P.put(-2.85, 0.35, 270, (k) => { I.nightstand(k, { w: 0.45 }); k.push(0, 0.52, 0); I.tableLamp(k, { h: 0.5, tint: '#d8c9b0' }); k.pop(); }, { wall: 0.4, gap: 0.05 });
+  P.put(-2.6, 2.75, 270, (k) => I.sconce(k, { y: 1.05 }), { wall: 0, gap: 0.045 });
   P.put(-3.9, 1.63, 0, (k) => I.rug(k, { w: 3.0, d: 2.6, mat: 'rug-berber' }));
   P.put(-5.95, 1.6, 90, (k) => I.dresser(k, { w: 1.3, d: 0.48 }), { wall: 0.48 });
   P.put(-5.95, 1.6, 90, (k) => { I.art(k, { w: 1.0, h: 0.75, seed: 30, y: 1.5 }); k.push(-0.4, 0.82, 0.05); I.vase(k, { h: 0.3, tint: '#a65f3f' }); k.pop(); }, { wall: 0.0 });
@@ -211,9 +236,10 @@ export function furnish(ctx: Ctx): Furnished {
 
   // ---------------------------------------------------------------- slaapkamer 3
   P.room('R1-Chambre_3');
-  P.put(0.7, 2.25, 90, (k) => I.bed(k, { w: 1.6, l: 2.05, head: 'fab-linen', headTint: '#d9cbb3', throwTint: SALIE }), { wall: 2.2 });
-  P.put(-0.12, 0.95, 90, (k) => { I.nightstand(k, { w: 0.42 }); k.push(0, 0.52, 0); I.tableLamp(k, { h: 0.48 }); k.pop(); }, { wall: 0.4 });
-  P.put(-0.12, 3.5, 90, (k) => { I.nightstand(k, { w: 0.42 }); k.push(0, 0.52, 0); I.tableLamp(k, { h: 0.48 }); k.pop(); }, { wall: 0.4 });
+  P.put(-0.05, 2.25, 90, (k) => L.woodWall(k, { w: 3.0, h: Math.min(2.6, P.ceil(-0.05, 2.25) - 0.04), seed: 13 }), { wall: 0 });
+  P.put(0.7, 2.25, 90, (k) => I.bed(k, { w: 1.6, l: 2.05, head: 'fab-linen', headTint: '#d9cbb3', throwTint: SALIE, glow: true }), { wall: 2.2, gap: 0.05 });
+  P.put(-0.12, 0.95, 90, (k) => { I.nightstand(k, { w: 0.42 }); k.push(0, 0.52, 0); I.tableLamp(k, { h: 0.48 }); k.pop(); }, { wall: 0.4, gap: 0.05 });
+  P.put(-0.12, 3.5, 90, (k) => { I.nightstand(k, { w: 0.42 }); k.push(0, 0.52, 0); I.tableLamp(k, { h: 0.48 }); k.pop(); }, { wall: 0.4, gap: 0.05 });
   P.put(1.0, 2.25, 0, (k) => I.rug(k, { w: 2.4, d: 2.6, mat: 'rug-wool' }));
   P.put(-0.05, -0.27, 90, (k) => I.wardrobe(k, { w: 1.75, d: 0.58, h: 2.2 }), { wall: 0.58 });
   P.put(1.75, 0.35, 0, (k) => I.wardrobe(k, { w: 0.85, d: 0.58, h: 2.2 }), { wall: 0.58 });
@@ -224,7 +250,8 @@ export function furnish(ctx: Ctx): Furnished {
   P.downlight(1.0, 1.5, undefined, 10);
 
   P.room('R1-Sdb_3');
-  P.put(4.0, 1.36, 270, (k) => J.vanity(k, { w: 1.2, d: 0.48, basins: 2 }), { wall: 0.48 });
+  P.put(4.05, 1.36, 270, (k) => L.woodWall(k, { w: 1.5, h: Math.min(2.5, P.ceil(4.05, 1.36) - 0.04), seed: 31, cove: 'none' }), { wall: 0 });
+  P.put(4.0, 1.36, 270, (k) => L.vanityLux(k, { w: 1.2, d: 0.48, basins: 2, top: 'travertine', mirrorH: 0.85 }), { wall: 0.48, gap: 0.05 });
   P.put(3.45, 2.8, 0, (k) => J.shower(k, { w: 1.6, d: 1.3, ceilY: 2.25, glass: 0 }), { wall: 1.3 });
   P.put(2.68, 1.0, 90, (k) => J.towelRail(k, { h: 1.1, w: 0.45 }), { wall: 0 });
   P.downlight(3.5, 1.2, undefined, 8);
@@ -236,7 +263,7 @@ export function furnish(ctx: Ctx): Furnished {
 
   // ---------------------------------------------------------------- badkamer 4
   P.room('R1-Sdb_4');
-  P.put(2.84, -4.86, 90, (k) => J.vanity(k, { w: 1.45, d: 0.48, basins: 2 }), { wall: 0.48 });
+  P.put(2.84, -4.86, 90, (k) => L.vanityLux(k, { w: 1.45, d: 0.48, basins: 2, top: 'calacatta', wood: 'wood-smoked', mirror: 'round', frame: 'black-matte', tap: 'black-matte' }), { wall: 0.48 });
   P.put(3.36, -3.3, 180, (k) => J.shower(k, { w: 1.5, d: 1.0, ceilY: 2.25, glass: 0.6 }), { wall: 1.0 });
   P.put(4.08, -5.35, 270, (k) => J.towelRail(k, { h: 1.1, w: 0.45 }), { wall: 0 });
   P.downlight(3.4, -4.7, undefined, 8);
@@ -244,9 +271,10 @@ export function furnish(ctx: Ctx): Furnished {
 
   // ---------------------------------------------------------------- slaapkamer 4
   P.room('R1-Chambre_4');
-  P.put(6.2, -4.45, 270, (k) => I.bed(k, { w: 1.6, l: 2.05, head: 'fab-velvet', headTint: '#6d5a48', throwTint: OKER }), { wall: 2.2 });
-  P.put(6.98, -5.62, 270, (k) => { I.nightstand(k, { w: 0.45 }); k.push(0, 0.52, 0); I.tableLamp(k, { h: 0.5 }); k.pop(); }, { wall: 0.4 });
-  P.put(6.98, -3.28, 270, (k) => { I.nightstand(k, { w: 0.45 }); k.push(0, 0.52, 0); I.tableLamp(k, { h: 0.5 }); k.pop(); }, { wall: 0.4 });
+  P.put(7.05, -4.45, 270, (k) => L.woodWall(k, { w: 2.9, h: Math.min(2.6, P.ceil(7.05, -4.45) - 0.04), seed: 14 }), { wall: 0 });
+  P.put(6.2, -4.45, 270, (k) => I.bed(k, { w: 1.6, l: 2.05, head: 'fab-velvet', headTint: '#6d5a48', throwTint: OKER, glow: true, fur: true }), { wall: 2.2, gap: 0.05 });
+  P.put(6.98, -5.62, 270, (k) => { I.nightstand(k, { w: 0.45 }); k.push(0, 0.52, 0); I.tableLamp(k, { h: 0.5 }); k.pop(); }, { wall: 0.4, gap: 0.05 });
+  P.put(6.98, -3.28, 270, (k) => { I.nightstand(k, { w: 0.45 }); k.push(0, 0.52, 0); I.tableLamp(k, { h: 0.5 }); k.pop(); }, { wall: 0.4, gap: 0.05 });
   P.put(5.75, -4.47, 0, (k) => I.rug(k, { w: 2.5, d: 2.9, mat: 'rug-wool' }));
   P.put(4.75, -2.85, 135, (k) => I.armchair(k, { style: 'lounge', fab: 'fab-wool', tint: OKER }));
   P.put(4.45, -2.25, 0, (k) => I.floorLamp(k, { h: 1.45 }));
@@ -260,40 +288,42 @@ export function furnish(ctx: Ctx): Furnished {
 
   // ---------------------------------------------------------------- masterbadkamer
   P.room('R1-Sdb_5');
-  P.put(8.25, -5.03, 90, (k) => J.bathtub(k, { l: 1.72, w: 0.8, mat: 'travertine' }), { wall: 0.8, gap: 0.12 });
+  P.put(7.98, -5.03, 90, (k) => k.boxB('calacatta', 2.0, Math.min(2.5, P.ceil(7.98, -5.03) - 0.04), 0.03, 0, 0, 0.015, { grain: 'y' }), { wall: 0 });
+  P.put(8.25, -5.03, 90, (k) => J.bathtub(k, { l: 1.72, w: 0.8, mat: 'travertine' }), { wall: 0.8, gap: 0.15 });
   P.put(8.95, -4.45, 90, (k) => J.tubFiller(k));
-  P.put(10.5, -5.03, 270, (k) => J.vanity(k, { w: 2.1, d: 0.5, basins: 2, top: 'marble', wood: 'wood-walnut' }), { wall: 0.5 });
+  P.put(10.72, -5.03, 270, (k) => L.woodWall(k, { w: 2.2, h: Math.min(2.6, P.ceil(10.72, -5.03) - 0.04), seed: 33, light: 5 }), { wall: 0 });
+  P.put(10.5, -5.03, 270, (k) => L.vanityLux(k, { w: 2.0, d: 0.52, basins: 2, top: 'onyx', mirrorH: 1.0 }), { wall: 0.52, gap: 0.05 });
   P.put(8.37, -3.1, 90, (k) => J.shower(k, { w: 1.55, d: 1.2, ceilY: 2.25, glass: 0.7, bench: true }), { wall: 1.2 });
   P.put(9.55, -2.45, 180, (k) => J.towelRail(k, { h: 1.2, w: 0.5 }), { wall: 0 });
   P.put(9.55, -5.9, 0, (k) => I.plant(k, { kind: 'bush', h: 1.1, seed: 19, pot: 'ceramic-glaze' }));
-  P.put(9.4, -4.4, 0, (k) => I.pouf(k, { r: 0.22, h: 0.44, fab: 'towel' }));
   P.put(9.4, -5.0, 0, (k) => I.rug(k, { w: 1.0, d: 1.6, mat: 'rug-berber' }));
-  P.put(8.6, -5.0, 0, (k) => I.pendant(k, { ceilY: P.ceil(8.6, -5.0), y: P.ceil(8.6, -5.0) - 0.55, style: 'glass', r: 0.18 }));
+  P.put(8.6, -5.0, 0, (k) => I.pendant(k, { ceilY: P.ceil(8.6, -5.0), y: P.ceil(8.6, -5.0) - 0.55, style: 'dome', r: 0.2 }));
   P.downlight(10.0, -4.4, undefined, 8);
   P.downlight(8.4, -3.1, undefined, 6);
 
   P.room('R1-WC_5');
-  P.put(10.4, -2.8, 180, (k) => J.toilet(k), { wall: 0.62 });
+  P.put(10.6, -2.92, 270, (k) => J.toilet(k), { wall: 0.62 });
   P.downlight(10.4, -3.3, undefined, 6);
 
   // ---------------------------------------------------------------- masterslaapkamer
   P.room('R1-Chambre_5_master');
-  P.put(9.75, 1.3, 270, (k) => I.bed(k, { w: 2.0, l: 2.1, head: 'fab-boucle', headTint: '#e6ddd0', throwTint: INKT }), { wall: 2.24 });
-  P.put(10.6, -0.15, 270, (k) => { I.nightstand(k, { w: 0.48 }); k.push(0, 0.52, 0); I.tableLamp(k, { h: 0.55, base: 'brass' }); k.pop(); }, { wall: 0.4 });
-  P.put(10.6, 2.72, 270, (k) => { I.nightstand(k, { w: 0.48 }); k.push(0, 0.52, 0); I.tableLamp(k, { h: 0.55, base: 'brass' }); k.pop(); }, { wall: 0.4 });
+  P.put(10.95, 1.3, 270, (k) => L.woodWall(k, { w: 3.4, h: Math.min(2.7, P.ceil(10.95, 1.3) - 0.04), seed: 15, light: 9 }), { wall: 0 });
+  P.put(9.75, 1.3, 270, (k) => I.bed(k, { w: 2.0, l: 2.1, head: 'fab-boucle', headTint: '#e6ddd0', throwTint: INKT, glow: true, fur: true }), { wall: 2.24, gap: 0.05 });
+  P.put(10.6, -0.15, 270, (k) => { I.nightstand(k, { w: 0.48 }); k.push(0, 0.52, 0); I.tableLamp(k, { h: 0.55, base: 'brass' }); k.pop(); }, { wall: 0.4, gap: 0.05 });
+  P.put(10.6, 2.72, 270, (k) => { I.nightstand(k, { w: 0.48 }); k.push(0, 0.52, 0); I.tableLamp(k, { h: 0.55, base: 'brass' }); k.pop(); }, { wall: 0.4, gap: 0.05 });
   P.put(9.0, 1.35, 0, (k) => I.rug(k, { w: 2.6, d: 2.9, mat: 'rug-wool' }));
   P.put(8.45, 1.3, 270, (k) => I.bench(k, { w: 1.5, d: 0.45, h: 0.45, fab: 'leather-cognac' }));
   P.put(7.14, 1.53, 90, (k) => I.art(k, { w: 1.4, h: 1.0, seed: 51, y: 1.45 }), { wall: 0 });
-  P.put(6.75, 1.53, 270, (k) => I.wardrobe(k, { w: 1.95, d: 0.58, h: 2.2, front: 'wood-walnut' }), { wall: 0.58 });
-  P.put(4.68, 1.53, 90, (k) => I.wardrobe(k, { w: 1.95, d: 0.58, h: 2.2, front: 'wood-walnut' }), { wall: 0.58 });
+  P.put(6.75, 1.53, 270, (k) => L.dressing(k, { w: 1.95, d: 0.58, h: Math.min(2.4, P.ceil(6.75, 1.53) - 0.05), wood: 'wood-smoked', seed: 3 }), { wall: 0.58 });
+  P.put(4.68, 1.53, 90, (k) => L.dressing(k, { w: 1.95, d: 0.58, h: Math.min(2.4, P.ceil(4.68, 1.53) - 0.05), wood: 'wood-smoked', seed: 8 }), { wall: 0.58 });
   P.put(5.75, 1.53, 0, (k) => I.rug(k, { w: 1.0, d: 2.0, mat: 'rug-berber' }));
+  P.put(5.72, 1.4, 0, (k) => I.pouf(k, { r: 0.3, h: 0.4, fab: 'fur-dark' }));
   P.put(4.85, 2.95, 0, (k) => { I.sideTable(k, { r: 0.38, h: 0.72, top: 'wood-walnut', base: 'black-steel' }); k.push(0, 0.72, 0); I.vase(k, { h: 0.32, branches: true }); k.pop(); });
-  P.put(5.75, 3.0, 300, (k) => I.armchair(k, { style: 'club', fab: 'leather-cognac' }));
+  P.put(5.75, 3.0, 300, (k) => L.cocoonChair(k, { fab: 'fab-boucle', throw: true }));
   P.put(10.6, -1.4, 270, (k) => I.desk(k, { w: 1.1, d: 0.48, wood: 'wood-walnut' }), { wall: 0.48 });
   P.put(10.6, -1.4, 270, (k) => I.mirror(k, { w: 0.8, h: 1.0, y: 1.45 }), { wall: 0 });
   P.put(10.1, -1.4, 90, (k) => I.pouf(k, { r: 0.22, h: 0.46, fab: 'fab-velvet', tint: INKT }));
   P.put(8.82, -1.27, 90, (k) => I.wardrobe(k, { w: 1.85, d: 0.44, h: 2.2, front: 'wood-walnut' }), { wall: 0.44 });
-  P.put(7.6, -1.6, 0, (k) => I.plant(k, { kind: 'olive', h: 1.5, seed: 22 }));
   P.downlight(9.0, 1.3, undefined, 10);
   P.downlight(5.8, 1.5, undefined, 8);
   P.downlight(9.8, -1.2, undefined, 8);
@@ -318,16 +348,18 @@ export function furnish(ctx: Ctx): Furnished {
     k.push(0.4, 0.76, 0); I.bowl(k, { r: 0.22 }); k.pop();
     k.push(-0.5, 0.76, 0); I.vase(k, { h: 0.45, branches: true }); k.pop();
   }, { wall: 0.46 });
-  P.put(-7.55, -2.95, 0, (k) => I.diningTable(k, { w: 3.0, d: 1.15, top: 'wood-old', leg: 'black-steel', inlay: 'stone-dark' }));
+  P.put(-7.55, -2.95, 0, (k) => I.diningTable(k, { w: 3.0, d: 1.15, top: 'wood-smoked', leg: 'travertine' }));
   for (const a of [-8.65, -7.9, -7.15, -6.4]) {
-    P.put(a, -2.05, 180, (k) => I.diningChair(k, { fab: 'leather-cognac' }));
-    P.put(a, -3.85, 0, (k) => I.diningChair(k, { fab: 'leather-cognac' }));
+    P.put(a, -2.05, 180, (k) => I.diningChair(k, { fab: 'fab-velvet', tint: '#9a938a' }));
+    P.put(a, -3.85, 0, (k) => I.diningChair(k, { fab: 'fab-velvet', tint: '#9a938a' }));
   }
-  P.put(-9.35, -2.95, 90, (k) => I.diningChair(k, { fab: 'leather-cognac' }));
-  P.put(-5.75, -2.95, 270, (k) => I.diningChair(k, { fab: 'leather-cognac' }));
+  P.put(-9.35, -2.95, 90, (k) => I.diningChair(k, { fab: 'fab-boucle' }));
+  P.put(-5.75, -2.95, 270, (k) => I.diningChair(k, { fab: 'fab-boucle' }));
   P.put(-7.55, -2.95, 0, (k) => { k.push(-0.8, 0.75, 0); I.candles(k); k.pop(); k.push(0.6, 0.75, 0); I.bowl(k, { r: 0.2, mat: 'ceramic-glaze' }); k.pop(); });
-  P.put(-7.55, -2.95, 0, (k) => I.rug(k, { w: 4.2, d: 3.0, mat: 'rug-dark' }));
-  P.put(-7.55, -2.95, 0, (k) => I.chandelier(k, { ceilY: P.ceil(-7.55, -2.95), y: 2.25, r: 0.7, n: 10 }));
+  P.put(-7.55, -2.95, 0, (k) => I.rug(k, { w: 4.8, d: 3.5, mat: 'rug-berber' }));
+  P.put(-7.55, -2.95, 0, (k) => I.rug(k, { w: 4.1, d: 2.8, mat: 'rug-dark' }), { y: 0.004 });
+  P.put(-7.55, -2.95, 0, (k) => L.bubbleChandelier(k, { ceilY: P.ceil(-7.55, -2.95), y: 1.75, w: 2.4, d: 0.75, n: 46, seed: 7 }));
+  P.put(-7.15, -4.72, 0, (k) => I.art(k, { w: 1.2, h: 0.8, seed: 3, y: 1.75, photo: true }), { wall: 0 });
   P.put(-10.75, -3.0, 90, (k) => I.art(k, { w: 1.3, h: 1.0, seed: 70, y: 1.6 }), { wall: 0 });
   P.put(-4.85, -4.55, 0, (k) => I.plant(k, { kind: 'olive', h: 1.9, seed: 30, pot: 'stone-dark' }));
 
@@ -336,31 +368,42 @@ export function furnish(ctx: Ctx): Furnished {
   P.put(-8.225, -0.32, 0, (k) => I.sectional(k, { w: 4.8, l2: 4.2, d: 1.0, side: 'left', fab: 'fab-boucle', pillows: [OKER, 'leather-cognac', '#d8cdb8', OKER] }));
   P.put(-7.2, 1.62, 0, (k) => I.rug(k, { w: 4.6, d: 2.6, mat: 'rug-wool' }));
   P.put(-7.45, 1.18, 0, (k) => I.coffeeTable(k, { w: 2.5, d: 0.8, h: 0.36, top: 'wood-old' }));
-  P.put(-7.45, 1.98, 0, (k) => I.coffeeTable(k, { w: 2.5, d: 0.5, h: 0.3, top: 'travertine' }));
+  P.put(-8.0, 2.05, 0, (k) => L.logTable(k, { r: 0.34, h: 0.34, seed: 3 }));
+  P.put(-6.9, 2.1, 0, (k) => L.logTable(k, { r: 0.28, h: 0.4, seed: 5 }));
   P.put(-7.45, 1.18, 0, (k) => { k.push(-0.7, 0.36, 0); I.bookStack(k, { n: 3, seed: 4 }); k.pop(); k.push(0.5, 0.36, 0.05); I.bowl(k, { r: 0.2 }); k.pop(); k.push(0.0, 0.36, -0.1); I.candles(k); k.pop(); });
-  P.put(-4.15, 0.87, 270, (k) => I.armchair(k, { style: 'club', fab: 'leather-cognac' }));
-  P.put(-4.15, 2.39, 270, (k) => I.armchair(k, { style: 'club', fab: 'leather-cognac' }));
-  P.put(-4.15, 1.63, 0, (k) => I.sideTable(k, { r: 0.2, h: 0.5 }));
-  P.put(-2.8, 1.68, 270, (k) => I.fireplace(k, { w: 2.3, d: 0.7, h: 2.4, ceil: P.ceil(-2.8, 1.68), stone: 'travertine' }), { wall: 0.7 });
+  P.put(-4.15, 0.87, 270, (k) => L.cocoonChair(k, { fab: 'fab-boucle', throw: true }));
+  P.put(-4.15, 2.39, 270, (k) => L.cocoonChair(k, { fab: 'fab-boucle' }));
+  P.put(-4.15, 1.63, 0, (k) => L.logTable(k, { r: 0.2, h: 0.46, seed: 8 }));
+  P.put(-2.15, 1.68, 270, (k) => L.woodWall(k, { w: 4.0, h: Math.min(3.4, P.ceil(-2.15, 1.68) - 0.1), seed: 41, vertical: true, light: 9 }), { wall: 0 });
+  P.put(-2.8, 1.68, 270, (k) => I.fireplace(k, { w: 2.3, d: 0.7, h: 2.4, ceil: P.ceil(-2.8, 1.68), stone: 'travertine' }), { wall: 0.7, gap: 0.05 });
   P.put(-3.6, 0.0, 300, (k) => I.logBasket(k));
   for (const a of [-7.85, -7.1, -6.35, -5.6]) P.put(a, 3.25, 0, (k) => I.pouf(k, { r: 0.28, h: 0.42, fab: 'fab-wool', tint: a < -7 ? '#c2a782' : '#8c7b6b' }));
   P.put(-5.6, -0.55, 0, (k) => { I.sideTable(k, { r: 0.2, h: 0.52 }); k.push(0, 0.52, 0); I.tableLamp(k, { h: 0.55 }); k.pop(); });
   P.put(-10.2, 3.55, 0, (k) => { I.sideTable(k, { r: 0.2, h: 0.52 }); k.push(0, 0.52, 0); I.tableLamp(k, { h: 0.55 }); k.pop(); });
-  P.put(-10.97, 1.75, 90, (k) => I.art(k, { w: 1.8, h: 1.1, seed: 81, y: 1.8 }), { wall: 0 });
+  P.put(-10.97, 1.75, 90, (k) => I.art(k, { w: 2.1, h: 1.35, seed: 81, y: 1.85, photo: true }), { wall: 0 });
   P.put(-3.15, 3.25, 0, (k) => I.plant(k, { kind: 'olive', h: 2.0, seed: 31, pot: 'stone-dark' }));
   P.put(-7.45, 1.6, 0, (k) => I.chandelier(k, { ceilY: P.ceil(-7.45, 1.6), y: 2.6, r: 0.75, n: 12 }));
   P.put(-9.8, 0.4, 45, (k) => I.floorLamp(k, { h: 1.6 }));
   P.put(-10.2, 2.0, 90, (k) => { k.push(0, 0.46, 0.1, 0, 0, 0.05); I.throwBlanket(k, { w: 0.6, tint: '#c2a782' }); k.pop(); });
+  P.put(-9.0, -0.05, 0, (k) => { k.push(0, 0.62, 0.05, 0, -0.25); k.box('sheepskin', 0.55, 0.05, 0.45, 0, 0, 0, { r: 0.02 }); k.pop(); });
   P.put(-5.0, 2.4, 0, (k) => I.sheepskinRug(k));
 
   // ---------------------------------------------------------------- keuken
   P.room('R2-Cuisine');
-  P.put(6.45, -5.75, 0, (k) => J.kitchenRun(k, { w: 2.95, d: 0.64, sinkAt: -0.9, uppers: 'none', tall: 'right', front: 'wood-smoked', top: 'stone-dark' }), { wall: 0.64 });
-  P.put(4.6, -5.3, 90, (k) => J.tallUnits(k, { w: 1.3, d: 0.62, h: Math.min(2.35, P.ceil(4.6, -5.3) - 0.1) }), { wall: 0.62 });
-  P.put(6.54, -2.57, 0, (k) => J.island(k, { w: 2.7, d: 1.04, front: 'wood-old', top: 'marble', overhang: 0.3 }));
-  for (const a of [5.5, 6.07, 6.62, 7.15]) P.put(a, -1.72, 180, (k) => I.stool(k, { h: 0.66 }));
+  P.put(6.45, -5.75, 0, (k) => J.kitchenRun(k, { w: 2.95, d: 0.64, sinkAt: -0.9, uppers: 'none', tall: 'right', front: 'oldwood-wall', top: 'calacatta' }), { wall: 0.64 });
+  // achterwand in calacatta met zwevende legplank en LED
+  P.put(6.12, -5.75, 0, (k) => {
+    k.boxB('calacatta', 2.3, 0.62, 0.02, 0, 0.92, 0.01, { grain: 'y' });
+    k.boxB('wood-old', 2.3, 0.06, 0.26, 0, 1.58, 0.13, { r: 0.005 });
+    k.box('led-strip', 2.24, 0.005, 0.012, 0, 1.575, 0.22);
+    k.light(0, 1.45, 0.35, '#ffcf8f', 6, 2.5, 'strip');
+    for (const [x, hh, m] of [[-0.8, 0.22, 'ceramic-glaze'], [-0.62, 0.16, 'ceramic'], [0.4, 0.3, 'wood-walnut'], [0.7, 0.12, 'ceramic-glaze']] as const) k.cylB(m, 0.06, 0.05, hh, x, 1.64, 0.12, { seg: 16 });
+  }, { wall: 0 });
+  P.put(4.6, -5.3, 90, (k) => J.tallUnits(k, { w: 1.3, d: 0.62, h: Math.min(2.35, P.ceil(4.6, -5.3) - 0.1), front: 'oldwood-wall' }), { wall: 0.62 });
+  P.put(6.54, -2.57, 0, (k) => J.island(k, { w: 2.7, d: 1.04, front: 'oldwood-wall', top: 'calacatta', overhang: 0.3, waterfall: true }));
+  for (const a of [5.55, 6.2, 6.85, 7.5]) P.put(a, -1.68, 180, (k) => L.shellStool(k, { h: 0.66 }));
   P.put(6.54, -2.88, 0, (k) => J.hood(k, { y: 1.72, ceilY: P.ceil(6.54, -2.88), w: 1.0, d: 0.6 }));
-  P.put(6.54, -2.35, 0, (k) => I.pendant(k, { ceilY: P.ceil(6.54, -2.35), y: 1.85, style: 'linear', len: 2.0 }));
+  for (const a of [5.65, 7.45]) P.put(a, -2.3, 0, (k) => L.conePendant(k, { ceilY: P.ceil(a, -2.3), y: 1.78, r: 0.19 }));
   P.put(6.54, -2.57, 0, (k) => { k.push(0.9, 0.92, 0.25); I.bowl(k, { r: 0.18, mat: 'wood-walnut' }); k.pop(); k.push(-0.9, 0.92, 0.2); k.boxB('wood-old', 0.45, 0.03, 0.3, 0, 0, 0, { r: 0.006 }); k.pop(); });
   P.put(5.4, -5.75, 0, (k) => { k.push(0, 1.2, 0.05); I.plant(k, { kind: 'bush', h: 0.3, seed: 40, pot: 'ceramic-glaze' }); k.pop(); }, { wall: 0.64 });
 
@@ -381,7 +424,7 @@ export function furnish(ctx: Ctx): Furnished {
   P.put(2.75, -4.8, 90, (k) => J.steelShelf(k, { w: 0.9, d: 0.4, h: 1.9, seed: 8 }), { wall: 0.4 });
   P.downlight(3.4, -4.9, undefined, 6);
   P.room('R2-Ch_-');
-  P.put(3.3, -2.85, 180, (k) => J.steelShelf(k, { w: 1.6, d: 0.45, h: 1.9, seed: 11 }), { wall: 0.45 });
+  P.put(3.05, -2.85, 180, (k) => J.steelShelf(k, { w: 1.1, d: 0.45, h: 1.9, seed: 11 }), { wall: 0.45 });
   P.put(2.75, -3.6, 90, (k) => J.steelShelf(k, { w: 0.9, d: 0.4, h: 1.9, seed: 12 }), { wall: 0.4 });
   P.downlight(3.4, -3.3, undefined, 6);
 
@@ -393,6 +436,7 @@ export function furnish(ctx: Ctx): Furnished {
   P.put(8.25, 1.35, 0, (k) => I.sideTable(k, { r: 0.3, h: 0.44, top: 'travertine' }));
   P.put(7.62, 1.52, 0, (k) => { k.push(-0.1, 0.36, 0.05); I.bookStack(k, { n: 3, seed: 8 }); k.pop(); });
   P.put(6.38, 2.42, 127, (k) => I.armchair(k, { style: 'club', fab: 'leather-cognac' }));
+  P.put(6.38, 2.42, 127, (k) => { k.push(0, 0.72, -0.18, 0, -0.9); k.box('sheepskin', 0.5, 0.04, 0.55, 0, 0, 0, { r: 0.02 }); k.pop(); });
   P.put(9.47, 2.15, 250, (k) => I.armchair(k, { style: 'club', fab: 'fab-velvet', tint: BOS }));
   P.put(5.84, 2.0, 0, (k) => { I.sideTable(k, { r: 0.2, h: 0.52 }); k.push(0, 0.52, 0); I.tableLamp(k, { h: 0.5 }); k.pop(); });
   P.put(9.95, 1.72, 0, (k) => { I.sideTable(k, { r: 0.2, h: 0.52 }); k.push(0, 0.52, 0); I.tableLamp(k, { h: 0.5 }); k.pop(); });
@@ -427,14 +471,14 @@ export function furnish(ctx: Ctx): Furnished {
 
   // ---------------------------------------------------------------- loggia
   P.room('R2-Logia');
-  P.put(2.2, 1.45, 0, (k) => J.outdoorSofa(k, { w: 2.5, d: 0.9 }), { wall: 0.9 });
-  P.put(1.45, 3.3, 160, (k) => I.armchair(k, { style: 'lounge', fab: 'fab-linen', tint: '#b7aea0' }));
-  P.put(2.95, 3.3, 200, (k) => I.armchair(k, { style: 'lounge', fab: 'fab-linen', tint: '#b7aea0' }));
-  P.put(2.2, 2.4, 0, (k) => I.coffeeTable(k, { w: 1.2, d: 0.7, h: 0.34, top: 'larch-deck', leg: 'black-steel' }));
-  P.put(2.2, 2.4, 0, (k) => { k.push(-0.3, 0.34, 0); J.lantern(k, { h: 0.35 }); k.pop(); k.push(0.3, 0.34, 0); I.bowl(k, { r: 0.16, mat: 'stone-dark' }); k.pop(); });
-  P.put(2.2, 2.4, 0, (k) => I.rug(k, { w: 2.8, d: 2.2, mat: 'rug-dark' }));
+  P.put(2.6, 1.45, 0, (k) => J.outdoorSofa(k, { w: 2.2, d: 0.9 }), { wall: 0.9 });
+  P.put(1.85, 3.3, 160, (k) => L.cocoonChair(k, { fab: 'fab-boucle', throw: true, legs: 'wood-smoked' }));
+  P.put(3.35, 3.3, 200, (k) => L.cocoonChair(k, { fab: 'fab-boucle', legs: 'wood-smoked' }));
+  P.put(2.6, 2.4, 0, (k) => I.coffeeTable(k, { w: 1.2, d: 0.7, h: 0.34, top: 'larch-deck', leg: 'black-steel' }));
+  P.put(2.6, 2.4, 0, (k) => { k.push(-0.3, 0.34, 0); J.lantern(k, { h: 0.35 }); k.pop(); k.push(0.3, 0.34, 0); I.bowl(k, { r: 0.16, mat: 'stone-dark' }); k.pop(); });
+  P.put(2.6, 2.4, 0, (k) => I.rug(k, { w: 2.6, d: 2.2, mat: 'rug-dark' }));
   P.put(0.0, 1.5, 0, (k) => J.planter(k, { w: 0.6, d: 0.6, h: 0.7, tree: true }));
-  P.put(4.2, 1.4, 0, (k) => J.firewoodStack(k, { w: 0.9, h: 1.3 }), { wall: 0.45 });
+  P.put(4.4, 1.4, 0, (k) => J.firewoodStack(k, { w: 0.7, h: 1.3 }), { wall: 0.45 });
   P.put(0.2, 3.9, 0, (k) => J.lantern(k, { h: 0.6 }));
   P.put(3.9, 3.9, 0, (k) => J.lantern(k, { h: 0.6 }));
   P.put(2.2, 2.4, 0, (k) => I.pendant(k, { ceilY: P.ceil(2.2, 2.4), y: Math.min(2.5, P.ceil(2.2, 2.4) - 0.4), style: 'dome', r: 0.3 }));
@@ -457,16 +501,15 @@ export function furnish(ctx: Ctx): Furnished {
   }
   out(1.0, 6.9, 0, ty, (k) => { k.push(-0.5, 0.75, 0); J.lantern(k, { h: 0.35 }); k.pop(); k.push(0.5, 0.75, 0); I.bowl(k, { r: 0.18, mat: 'ceramic-glaze' }); k.pop(); });
   out(4.8, 5.15, 0, ty, (k) => J.outdoorSofa(k, { w: 2.6, d: 0.9 }));
-  out(3.75, 7.9, 160, ty, (k) => I.armchair(k, { style: 'lounge', fab: 'fab-linen', tint: '#b7aea0' }));
-  out(5.85, 7.9, 200, ty, (k) => I.armchair(k, { style: 'lounge', fab: 'fab-linen', tint: '#b7aea0' }));
+  out(3.75, 7.75, 160, ty, (k) => L.cocoonChair(k, { fab: 'fab-boucle', throw: true, legs: 'wood-smoked' }));
+  out(5.85, 7.75, 200, ty, (k) => L.cocoonChair(k, { fab: 'fab-boucle', throw: true, legs: 'wood-smoked' }));
   out(4.8, 6.55, 0, ty, (k) => J.fireBowl(k, { r: 0.55 }));
   out(9.7, 7.3, 0, ty, (k) => J.jacuzzi(k, { w: 2.2, h: 0.85 }));
   out(7.4, 8.5, 0, ty, (k) => J.lounger(k, { fab: 'fab-linen' }));
   out(6.55, 8.5, 0, ty, (k) => J.lounger(k, { fab: 'fab-linen' }));
   out(-1.9, 9.1, 0, ty, (k) => J.planter(k, { w: 0.7, d: 0.7, h: 0.7, tree: true }));
   out(11.4, 9.1, 0, ty, (k) => J.planter(k, { w: 0.7, d: 0.7, h: 0.7, tree: true }));
-  out(11.4, 5.0, 0, ty, (k) => J.planter(k, { w: 0.7, d: 0.7, h: 0.7, tree: true }));
-  out(7.6, 4.62, 0, ty, (k) => J.firewoodStack(k, { w: 1.4, h: 1.2 }));
+  out(11.6, 5.55, -90, ty, (k) => J.firewoodStack(k, { w: 1.3, h: 1.2 }));
   for (const x of [-1.5, 2.8, 6.8, 10.8]) out(x, 9.35, 0, ty, (k) => J.lantern(k, { h: 0.55 }));
   // voordeur
   out(1.55, -6.6, 180, 0.0, (k) => J.lantern(k, { h: 0.7 }));
@@ -496,7 +539,24 @@ export function furnish(ctx: Ctx): Furnished {
     const a0 = Math.min(...loc.map((p) => p[0])), a1 = Math.max(...loc.map((p) => p[0]));
     const b0 = Math.min(...loc.map((p) => p[1])), b1 = Math.max(...loc.map((p) => p[1]));
     const bm = (b0 + b1) / 2 + 0.05;
-    const sets = a1 - a0 > 8 ? [a0 + (a1 - a0) * 0.22, a0 + (a1 - a0) * 0.72] : [(a0 + a1) / 2];
+    // raamdeuren die op dit balkon uitkomen: de zithoek blijft er minstens een meter vandaan
+    const doors: [number, number][] = [];
+    for (const o of ctx.openings) {
+      if (!o.exterior || o.sill > 0.3 || Math.abs(o.level - bal.level) > 0.2) continue;
+      if (!['porte-fenetre', 'baie-coulissante', 'porte-exterieure', 'porte'].includes(o.type)) continue;
+      const [oa, ob] = W2L(o.c[0], o.c[1]);
+      if (oa < a0 - 0.5 || oa > a1 + 0.5 || ob < b0 - 1.0 || ob > b1) continue;
+      doors.push([oa, o.width / 2]);
+    }
+    const clear = (a: number) => Math.min(...doors.map(([da, hw]) => Math.abs(a - da) - hw), 99);
+    const cands: number[] = [];
+    for (let a = a0 + 0.8; a <= a1 - 0.8; a += 0.1) cands.push(a);
+    cands.sort((p, q) => clear(q) - clear(p));
+    const sets: number[] = [];
+    for (const a of cands) {
+      if (clear(a) < 1.05) break;
+      if (sets.every((b) => Math.abs(b - a) > 3) && sets.length < (a1 - a0 > 8 ? 2 : 1)) sets.push(a);
+    }
     for (const am of sets) {
       for (const [da, rot] of [[-0.55, 15], [0.55, -15]] as const) {
         const [x, z] = L2W(am + da, bm);
