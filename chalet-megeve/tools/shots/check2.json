@@ -1,0 +1,11 @@
+[
+  {"name":"ext-so-dag","mode":"dag","pos":[-24,9.5,27],"target":[0,4,0],"fov":45},
+  {"name":"ext-ne-dag","pos":[18,12,-32],"target":[2,4,-2],"fov":45},
+  {"name":"ext-far-dag","pos":[-55,20,62],"target":[0,5,0],"fov":40},
+  {"name":"ext-so-nacht","mode":"nacht","pos":[-24,9.5,27],"target":[0,4,0],"fov":45},
+  {"name":"int-salon-nacht","pos":[-10.3,6.48,2.6],"target":[-5.3,6.15,0.1],"fov":72},
+  {"name":"int-master-nacht","pos":[4.81,5.21,3.32],"target":[8.56,4.96,0.02],"fov":72},
+  {"name":"int-salon-schem","mode":"schemering","pos":[-10.3,6.48,2.6],"target":[-5.3,6.15,0.1],"fov":72},
+  {"name":"sec-r1","mode":"dag","api":"window.__api.section('R1')","pos":[-9,21,17],"target":[0.5,3.5,-0.6],"fov":45},
+  {"name":"sec-r2","api":"window.__api.section('R2')","pos":[-9,23,17],"target":[0.5,5.5,-0.6],"fov":45}
+]

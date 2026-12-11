@@ -46,10 +46,10 @@ export const MODES: Record<Mode, ModeDef> = {
     exposure: 1.25, fog: '#8b7f95', fogDensity: 0.00028, envIntensity: 0.7, lampsOn: true, mountainTint: '#ffd2b8',
   },
   nacht: {
-    sunBearing: 150, sunElev: 38, sunColor: '#a9bfff', sunIntensity: 0.32,
+    sunBearing: 150, sunElev: 38, sunColor: '#a9bfff', sunIntensity: 0.5,
     zenith: '#03060f', horizon: '#121a2e', ground: '#0a0c12', glow: '#8fa8ff', glowStrength: 0.4, stars: 1,
     hemiSky: '#223354', hemiGround: '#1d2230', hemiIntensity: 0.12,
-    exposure: 1.45, fog: '#0c1220', fogDensity: 0.0003, envIntensity: 0.35, lampsOn: true, mountainTint: '#7d8bb0',
+    exposure: 1.45, fog: '#0c1220', fogDensity: 0.0003, envIntensity: 0.55, lampsOn: true, mountainTint: '#7d8bb0',
   },
 };
 

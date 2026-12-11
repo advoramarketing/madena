@@ -19,16 +19,16 @@ function spruceGeometry(seed: number) {
     return g;
   };
   // stam
-  const trunk = new THREE.CylinderGeometry(0.05, 0.11, 1.2, 6, 1, true).translate(0, 0.6, 0).toNonIndexed();
-  parts.push(col(trunk, () => [0.16, 0.11, 0.08]));
+  const trunk = new THREE.CylinderGeometry(0.008, 0.022, 1.15, 7, 1, true).translate(0, 0.575, 0).toNonIndexed();
+  parts.push(col(trunk, () => [0.13, 0.09, 0.07]));
   // gelaagde kegels: onderaan breed, naar boven smaller, elk met een gekartelde rand en sneeuw bovenop
-  const layers = 7;
+  const layers = 10;
   for (let i = 0; i < layers; i++) {
     const t = i / (layers - 1);
-    const y0 = 0.45 + t * 0.62;
-    const h = 0.34 - t * 0.12;
-    const r = 0.42 * (1 - t * 0.82) + 0.04;
-    const seg = 11;
+    const y0 = 0.1 + t * 0.92 + (R() - 0.5) * 0.02;
+    const h = 0.26 - t * 0.1;
+    const r = 0.3 * Math.pow(1 - t, 0.9) + 0.025;
+    const seg = 16;
     const g = new THREE.ConeGeometry(r, h, seg, 2, true);
     const p = g.getAttribute('position') as THREE.BufferAttribute;
     for (let k = 0; k < p.count; k++) {
@@ -48,8 +48,9 @@ function spruceGeometry(seed: number) {
       col(gg, (y) => {
         const local = (y - y0) / h;
         const snow = local > 0.42 ? Math.min(1, (local - 0.42) * 3.2) * (0.75 + 0.25 * R()) : 0;
-        const g0: [number, number, number] = [0.06 + R() * 0.02, 0.13 + R() * 0.03, 0.09];
-        return [g0[0] + (0.86 - g0[0]) * snow, g0[1] + (0.89 - g0[1]) * snow, g0[2] + (0.93 - g0[2]) * snow];
+        const v = 0.8 + R() * 0.35;
+        const g0: [number, number, number] = [0.035 * v, 0.075 * v, 0.05 * v];
+        return [g0[0] + (0.8 - g0[0]) * snow, g0[1] + (0.83 - g0[1]) * snow, g0[2] + (0.87 - g0[2]) * snow];
       }),
     );
     g.dispose();
@@ -59,7 +60,7 @@ function spruceGeometry(seed: number) {
   return m;
 }
 
-export function buildTrees(houseFootprint: [number, number][], avoid: [number, number][][], count = 260) {
+export function buildTrees(houseFootprint: [number, number][], avoid: [number, number][][], count = 220) {
   const R = rng(4242);
   const mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.92, metalness: 0, side: THREE.DoubleSide });
   mat.name = 'spar';
@@ -81,19 +82,22 @@ export function buildTrees(houseFootprint: [number, number][], avoid: [number, n
     tries++;
     // clusters: meer bomen achter het huis (noordoost, -z) en op de flanken, open naar het dal (+z)
     const ang = R() * Math.PI * 2;
-    const dist = 16 + Math.pow(R(), 0.7) * 150;
+    const dist = 24 + Math.pow(R(), 0.8) * 150;
     const x = Math.cos(ang) * dist * 1.25;
     const z = Math.sin(ang) * dist;
     // zicht op het dal vrijhouden: weinig bomen recht voor de zuidwestgevel
-    if (z > 8 && Math.abs(x) < 16 + (z - 8) * 0.9 && R() > 0.06) continue;
+    if (z > 8 && Math.abs(x) < 16 + (z - 8) * 0.9 && R() > 0.04) continue;
+    // de standaardstandpunten (zuidwest en noordoost) niet dichtplanten
+    if (z > 0 && x < 0 && Math.abs(x + z * 0.9) < 22 && Math.hypot(x, z) < 80) continue;
+    if (z < 0 && x > 0 && Math.abs(z + x * 1.8) < 18 && Math.hypot(x, z) < 70) continue;
     // oprit en voorplein vrij
     if (avoid.some((r) => inside(x, z, r))) continue;
     if (inside(x, z, houseFootprint)) continue;
     // bosranden: dichtheid moduleren
     const dens = 0.5 + 0.5 * Math.sin(x * 0.045 + 1.3) * Math.cos(z * 0.05 - 0.4);
     if (R() > 0.25 + dens * 0.75) continue;
-    const s = 7 + R() * 11 + Math.min(8, dist * 0.04);
-    if (placed.some(([px, pz, ps]) => Math.hypot(px - x, pz - z) < (ps + s) * 0.11)) continue;
+    const s = 11 + R() * 10 + Math.min(6, dist * 0.03);
+    if (placed.some(([px, pz, ps]) => Math.hypot(px - x, pz - z) < (ps + s) * 0.16)) continue;
     placed.push([x, z, s]);
     const y = terrainY(x, z) - 0.15;
     const m = new THREE.Matrix4().compose(

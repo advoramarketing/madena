@@ -43,7 +43,7 @@ export function furnish(ctx: Ctx): Furnished {
   P.room('RDC-Salle_de_sport');
   P.put(4.95, -4.0, 180, (k) => J.treadmill(k));
   P.put(3.55, -4.3, 180, (k) => J.bike(k));
-  P.put(3.05, -2.65, 0, (k) => J.rower(k), { wall: 0 });
+  P.put(2.95, -3.25, 0, (k) => J.rower(k));
   P.put(5.94, -2.0, 270, (k) => I.mirror(k, { w: 2.6, h: 1.9, y: 1.15, frame: 'black-steel' }), { wall: 0 });
   P.put(5.7, -1.05, 270, (k) => J.dumbbellRack(k, { w: 1.1 }), { wall: 0.45 });
   P.put(4.55, -2.2, 90, (k) => J.weightBench(k));
@@ -471,6 +471,23 @@ export function furnish(ctx: Ctx): Furnished {
   // voordeur
   out(1.55, -6.6, 180, 0.0, (k) => J.lantern(k, { h: 0.7 }));
   out(2.95, -6.2, 180, 0.0, (k) => J.planter(k, { w: 0.5, d: 0.5, h: 0.8, tree: true }));
+
+  // gevelverlichting: spots onder de balkons van de zuidwestgevel en boven de voordeur
+  for (const bal of ctx.spec.balconies) {
+    if (bal.kind === 'terras' || bal.level < 3) continue;
+    const loc = bal.poly.map((p) => W2L(p[0], p[1]));
+    const a0 = Math.min(...loc.map((p) => p[0])), a1 = Math.max(...loc.map((p) => p[0]));
+    const b0 = Math.min(...loc.map((p) => p[1]));
+    const n = Math.max(2, Math.round((a1 - a0) / 2.6));
+    for (let i = 0; i < n; i++) {
+      const [x, z] = L2W(a0 + ((i + 0.5) * (a1 - a0)) / n, b0 + 0.35);
+      out(x, z, 0, bal.level, (k) => {
+        k.cylB('black-steel', 0.04, 0.04, 0.03, 0, -0.2, 0, { seg: 12 });
+        k.light(0, -0.32, 0, '#ffc78a', 9, 7, 'spot');
+      });
+    }
+  }
+  out(1.55, -6.95, 0, 2.6, (k) => k.light(0, 0, 0, '#ffc78a', 8, 6, 'spot'));
 
   // balkons: telkens een paar ligstoelen of fauteuils met een bijzettafel
   for (const bal of ctx.spec.balconies) {

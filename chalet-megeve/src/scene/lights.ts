@@ -26,6 +26,8 @@ export class LightManager {
   private litRooms = new Set<string>();
   private t = 0;
   outsideGlow = 0;
+  /** zichtlijntest van buitenaf (met deuropeningen); anders enkel de muren */
+  los: ((ax: number, az: number, bx: number, bz: number, y: number) => boolean) | null = null;
 
   constructor(scene: THREE.Scene, private ctx: Ctx, private specs: LightSpec[], n = 10) {
     for (let i = 0; i < n; i++) {
@@ -113,6 +115,7 @@ export class LightManager {
   }
 
   private choose(cam: THREE.Vector3, zone: ZoneX | null) {
+    if (!zone) return this.chooseOutside(cam);
     const eyeFloor = zone ? zone.lo : cam.y - 1.6;
     const yTest = eyeFloor + 1.2;
     const cand: { s: LightSpec; w: number }[] = [];
@@ -123,17 +126,27 @@ export class LightManager {
       const d2 = (s.pos.x - cam.x) ** 2 + (s.pos.z - cam.z) ** 2 + dy * dy;
       if (d2 > (s.distance + 5) ** 2) continue;
       const same = !!zone && s.room === zone.id;
-      if (!same && this.blocked(cam.x, cam.z, s.pos.x, s.pos.z, yTest)) continue;
+      if (!same && (this.los ? !this.los(cam.x, cam.z, s.pos.x, s.pos.z, yTest) : this.blocked(cam.x, cam.z, s.pos.x, s.pos.z, yTest))) continue;
       cand.push({ s, w: (s.intensity / (d2 + 1)) * (same ? 3 : 1) * (s.kind === 'fire' ? 2 : 1) });
     }
     cand.sort((a, b) => b.w - a.w);
-    const want = new Set(cand.slice(0, this.slots.length).map((c) => c.s));
+    this.assign(new Set(cand.slice(0, this.slots.length).map((c) => c.s)));
+  }
+
+  /** camera buiten: de buitenlichten (lantaarns, vuurschaal, jacuzzi, gevelspots) die het dichtst bij zijn */
+  private chooseOutside(cam: THREE.Vector3) {
+    const cand = this.specs
+      .filter((s) => (s.floor === 'buiten' || s.kind === 'pool') && this.active(s))
+      .map((s) => ({ s, w: s.intensity / (s.pos.distanceToSquared(cam) * 0.02 + 1) }))
+      .sort((a, b) => b.w - a.w);
+    this.assign(new Set(cand.slice(0, this.slots.length).map((c) => c.s)));
+  }
+
+  private assign(want: Set<LightSpec>) {
     for (const sl of this.slots) if (sl.spec && !want.has(sl.spec)) sl.target = 0;
     for (const s of want) {
-      if (this.slots.some((sl) => sl.spec === s)) {
-        this.slots.find((sl) => sl.spec === s)!.target = 1;
-        continue;
-      }
+      const have = this.slots.find((sl) => sl.spec === s);
+      if (have) { have.target = 1; continue; }
       const free = this.slots.find((sl) => !sl.spec);
       if (!free) break;
       free.spec = s;

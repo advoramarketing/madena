@@ -14,7 +14,10 @@ const STEP_DOWN = 0.6;
 const WALK = 1.45;
 const RUN = 3.0;
 
-type Seg = { x0: number; z0: number; x1: number; z1: number; y0: number; y1: number };
+type Seg = { x0: number; z0: number; x1: number; z1: number; y0: number; y1: number; wall: boolean };
+/** doorgang door een muur (deur, raamdeur): binnen dit vak tellen de muurstukken niet */
+type Passage = { cx: number; cz: number; ux: number; uz: number; nx: number; nz: number; hw: number; hd: number; y0: number; y1: number; lv: number; td: number };
+const DOOR_TYPES = ['porte', 'porte-poche', 'porte-fenetre', 'porte-exterieure', 'porte-entree', 'baie-coulissante'];
 type Area = { ring: V2[]; y: number; bb: [number, number, number, number] };
 
 function pip(x: number, z: number, r: V2[]) {
@@ -41,6 +44,7 @@ export class Walker {
   private keys = new Set<string>();
   private joy = new THREE.Vector2();
   private segs: Seg[] = [];
+  private passages: Passage[] = [];
   private areas: Area[] = [];
   private noGo: V2[][] = [];
   private grid = new Map<string, number[]>();
@@ -55,21 +59,32 @@ export class Walker {
       for (const r of [p.poly, ...p.holes])
         for (let i = 0; i < r.length; i++) {
           const a = r[i], b = r[(i + 1) % r.length];
-          this.segs.push({ x0: a[0], z0: a[1], x1: b[0], z1: b[1], y0: p.base, y1: top });
+          this.segs.push({ x0: a[0], z0: a[1], x1: b[0], z1: b[1], y0: p.base, y1: top, wall: true });
         }
+    }
+    for (const o of ctx.openings) {
+      if (!DOOR_TYPES.includes(o.type) || o.sill > 0.25) continue;
+      const wt = o.wall_t ?? o.depth;
+      const mid = (wt[0] + wt[1]) / 2;
+      this.passages.push({
+        cx: o.c[0] + o.n[0] * mid, cz: o.c[1] + o.n[1] * mid,
+        ux: o.u[0], uz: o.u[1], nx: o.n[0], nz: o.n[1],
+        hw: o.width / 2, hd: (wt[1] - wt[0]) / 2 + 0.45,
+        y0: o.y0 - 0.25, y1: o.y1, lv: o.y0, td: (wt[1] - wt[0]) / 2 + 0.06,
+      });
     }
     for (const c of colliders) {
       const r = c.poly;
       for (let i = 0; i < r.length; i++) {
         const a = r[i], b = r[(i + 1) % r.length];
-        this.segs.push({ x0: a[0], z0: a[1], x1: b[0], z1: b[1], y0: c.y0, y1: c.y1 });
+        this.segs.push({ x0: a[0], z0: a[1], x1: b[0], z1: b[1], y0: c.y0, y1: c.y1, wall: false });
       }
     }
     // liftschacht: de kooi is enkel via de knoppen bereikbaar
     const sh = ctx.spec.lift.shaft as V2[];
     for (let i = 0; i < sh.length; i++) {
       const a = sh[i], b = sh[(i + 1) % sh.length];
-      this.segs.push({ x0: a[0], z0: a[1], x1: b[0], z1: b[1], y0: -5, y1: 30 });
+      this.segs.push({ x0: a[0], z0: a[1], x1: b[0], z1: b[1], y0: -5, y1: 30, wall: false });
     }
     // ruimtelijk raster voor de segmenten
     this.segs.forEach((s, i) => {
@@ -105,6 +120,14 @@ export class Walker {
       if (a.y > y + up || a.y < y - down) continue;
       if (!pip(x, z, a.ring)) continue;
       if (best === null || a.y > best) best = a.y;
+    }
+    if (best === null) {
+      // drempel in de muurdikte van een deur
+      for (const p of this.passages) {
+        if (p.lv > y + up || p.lv < y - down) continue;
+        const dx = x - p.cx, dz = z - p.cz;
+        if (Math.abs(dx * p.ux + dz * p.uz) <= p.hw && Math.abs(dx * p.nx + dz * p.nz) <= p.td) return p.lv;
+      }
     }
     if (best === null) {
       // terrein buiten het huis
@@ -212,6 +235,7 @@ export class Walker {
   blockedAt(x: number, z: number, y: number, radius = RADIUS) {
     // botsing van een cirkel met de segmenten in de buurt (lichaam van knie tot hoofd)
     const lo = y + 0.3, hi = y + 1.75;
+    const door = this.inPassage(x, z, y, y + 1.75, radius * 0.4);
     const gx = Math.floor(x), gz = Math.floor(z);
     const seen = new Set<number>();
     for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) {
@@ -222,12 +246,53 @@ export class Walker {
         seen.add(k);
         const s = this.segs[k];
         if (s.y1 < lo || s.y0 > hi) continue;
+        if (door && s.wall) continue;
         const ex = s.x1 - s.x0, ez = s.z1 - s.z0;
         const l2 = ex * ex + ez * ez || 1e-9;
         const t = THREE.MathUtils.clamp(((x - s.x0) * ex + (z - s.z0) * ez) / l2, 0, 1);
         const dx = x - (s.x0 + ex * t), dz = z - (s.z0 + ez * t);
         if (dx * dx + dz * dz < radius * radius) return true;
       }
+    }
+    return false;
+  }
+
+  /** richting van het dichtstbijzijnde blokkerende segment (om langs muren te glijden) */
+  private blockTangent(x: number, z: number, y: number): [number, number] | null {
+    const lo = y + 0.3, hi = y + 1.75;
+    const door = this.inPassage(x, z, y, y + 1.75, RADIUS * 0.4);
+    let best = RADIUS * RADIUS, tan: [number, number] | null = null;
+    const gx = Math.floor(x), gz = Math.floor(z);
+    for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) {
+      const a = this.grid.get(gx + i + ',' + (gz + j));
+      if (!a) continue;
+      for (const k of a) {
+        const s = this.segs[k];
+        if (s.y1 < lo || s.y0 > hi || (door && s.wall)) continue;
+        const ex = s.x1 - s.x0, ez = s.z1 - s.z0;
+        const l2 = ex * ex + ez * ez;
+        if (l2 < 1e-6) continue;
+        const t = THREE.MathUtils.clamp(((x - s.x0) * ex + (z - s.z0) * ez) / l2, 0, 1);
+        const dx = x - (s.x0 + ex * t), dz = z - (s.z0 + ez * t);
+        const d2 = dx * dx + dz * dz;
+        if (d2 < best) {
+          best = d2;
+          const l = Math.sqrt(l2);
+          tan = [ex / l, ez / l];
+        }
+      }
+    }
+    return tan;
+  }
+
+  /** ligt (x, z) in een doorgang die op hoogte y (voeten) open is; margin verkleint de breedte */
+  inPassage(x: number, z: number, lo: number, hi: number, margin = 0) {
+    for (const p of this.passages) {
+      if (lo < p.y0 || hi > p.y1 + 0.3) continue;
+      const dx = x - p.cx, dz = z - p.cz;
+      if (Math.abs(dx * p.ux + dz * p.uz) > p.hw - margin) continue;
+      if (Math.abs(dx * p.nx + dz * p.nz) > p.hd) continue;
+      return true;
     }
     return false;
   }
@@ -242,7 +307,10 @@ export class Walker {
       if (Math.abs(den) < 1e-9) continue;
       const t = ((s.x0 - ax) * ez - (s.z0 - az) * ex) / den;
       const u = ((s.x0 - ax) * dz - (s.z0 - az) * dx) / den;
-      if (t > 0.001 && t < 0.999 && u >= 0 && u <= 1) return false;
+      if (t > 0.001 && t < 0.999 && u >= 0 && u <= 1) {
+        if (s.wall && this.inPassage(ax + dx * t, az + dz * t, y - 1.5, y - 1.5 + 1.75, 0.05)) continue;
+        return false;
+      }
     }
     return true;
   }
@@ -283,9 +351,15 @@ export class Walker {
       // in kleine stappen, met glijden langs muren
       const n = Math.max(1, Math.ceil(Math.hypot(dx, dz) / 0.08));
       for (let i = 0; i < n; i++) {
-        if (!this.tryMove(this.pos.x + dx / n, this.pos.z + dz / n)) {
-          if (!this.tryMove(this.pos.x + dx / n, this.pos.z)) this.tryMove(this.pos.x, this.pos.z + dz / n);
+        const sx = dx / n, sz = dz / n;
+        if (this.tryMove(this.pos.x + sx, this.pos.z + sz)) continue;
+        // langs de muur glijden: de beweging op de richting van de muur projecteren
+        const t = this.blockTangent(this.pos.x + sx, this.pos.z + sz, this.pos.y);
+        if (t) {
+          const d = sx * t[0] + sz * t[1];
+          if (this.tryMove(this.pos.x + t[0] * d, this.pos.z + t[1] * d)) continue;
         }
+        if (!this.tryMove(this.pos.x + sx, this.pos.z)) this.tryMove(this.pos.x, this.pos.z + sz);
       }
     }
     // zwaartekracht: zacht naar de vloer onder je

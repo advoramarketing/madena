@@ -87,6 +87,7 @@ const lights = new LightManager(scene, built.ctx, furn.lights, quality === 'laag
 const section = new Section(renderer);
 section.attach([built.arch, built.roof, built.site, furn.root], [built.arch, built.roof]);
 const walker = new Walker(camera, renderer.domElement, built.ctx, built.steps, furn.colliders, built.pool.poly);
+lights.los = (ax, az, bx, bz, y) => walker.los(ax, az, bx, bz, y);
 let mode: Mode = 'dag';
 
 // ---------------------------------------------------------------- standpunten per kamer
@@ -504,6 +505,71 @@ const api = {
   walker,
   camera,
   lights: () => lights.activeCount,
+  /** loopt elke trap op en af met de echte wandelbesturing en meldt of het eindpeil gehaald wordt */
+  testStairs() {
+    const out: { id: string; dir: string; end: number; want: number; ok: boolean }[] = [];
+    const prev = walker.enabled;
+    for (const st of spec.stairs) for (const dir of [1, -1]) {
+      const pts = (dir > 0 ? st.path : [...st.path].reverse()).map((p) => new THREE.Vector2(p[0], p[1]));
+      const n = pts.length;
+      const s0 = pts[0].clone().add(pts[0].clone().sub(pts[1]).normalize().multiplyScalar(0.35));
+      const e1 = pts[n - 1].clone().add(pts[n - 1].clone().sub(pts[n - 2]).normalize().multiplyScalar(0.55));
+      const y0 = dir > 0 ? st.frm : st.to, y1 = dir > 0 ? st.to : st.frm;
+      // tussenpunten die tegen een muur liggen zijdelings verschuiven, zoals een bezoeker zou doen
+      const route = [s0, ...pts, e1].map((p, i, arr) => {
+        const yy = walker.groundAt(p.x, p.y, i === 0 ? y0 : y1 + 0.1, 3, 4) ?? y0;
+        if (!walker.blockedAt(p.x, p.y, yy, 0.26)) return p;
+        const q = arr[Math.min(arr.length - 1, i + 1)], r = arr[Math.max(0, i - 1)];
+        const d = q.clone().sub(r).normalize();
+        const nrm = new THREE.Vector2(-d.y, d.x);
+        for (const o of [0.12, -0.12, 0.24, -0.24, 0.36, -0.36]) {
+          const c = p.clone().addScaledVector(nrm, o);
+          if (!walker.blockedAt(c.x, c.y, yy, 0.26)) return c;
+        }
+        return p;
+      });
+      walker.pos.set(route[0].x, y0, route[0].y);
+      walker.enabled = true;
+      let wi = 1, k = 0;
+      while (wi < route.length && k < 1500) {
+        const t = route[wi];
+        const dx = t.x - walker.pos.x, dz = t.y - walker.pos.z;
+        if (Math.hypot(dx, dz) < 0.12) { wi++; continue; }
+        walker.yaw = Math.atan2(dx, -dz);
+        walker.setJoystick(0, 1);
+        walker.update(1 / 30);
+        k++;
+      }
+      walker.setJoystick(0, 0);
+      out.push({ id: st.id, dir: dir > 0 ? 'op' : 'af', end: +walker.pos.y.toFixed(2), want: y1, ok: Math.abs(walker.pos.y - y1) < 0.2 });
+    }
+    walker.enabled = prev;
+    return out;
+  },
+  /** stapt door elke binnendeur en buitendeur met een drempel op loophoogte */
+  testDoors() {
+    const out: { id: string; code: string | null; ok: boolean; zones?: string[] }[] = [];
+    const prev = walker.enabled;
+    walker.enabled = true;
+    for (const o of built.ctx.openings) {
+      if (!['porte', 'porte-poche', 'porte-fenetre', 'porte-exterieure', 'porte-entree', 'baie-coulissante'].includes(o.type)) continue;
+      let ok = false;
+      for (const sgn of [1, -1]) {
+        const sx = o.c[0] - o.n[0] * 0.55 * sgn, sz = o.c[1] - o.n[1] * 0.55 * sgn;
+        const g = walker.groundAt(sx, sz, o.level + 0.05, 0.6, 0.6);
+        if (g === null) continue;
+        walker.pos.set(sx, g, sz);
+        walker.yaw = Math.atan2(o.n[0] * sgn, -o.n[1] * sgn);
+        for (let k = 0; k < 40; k++) { walker.setJoystick(0, 1); walker.update(1 / 30); }
+        walker.setJoystick(0, 0);
+        const d = (walker.pos.x - o.c[0]) * o.n[0] * sgn + (walker.pos.z - o.c[1]) * o.n[1] * sgn;
+        if (d > 0.3) { ok = true; break; }
+      }
+      out.push({ id: o.id, code: o.code, ok, zones: o.zones });
+    }
+    walker.enabled = prev;
+    return out;
+  },
   state: () => ({ nav, floorView, lastRoom, tourIndex, fps, photo, started }),
 };
 (window as any).__api = api;
