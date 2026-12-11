@@ -10,12 +10,12 @@ export function floorPoly(z: ZoneX): MPoly {
 }
 
 /** vloerveelhoek zonder overlap met buurzones op hetzelfde verdiep (geen z-fighting in deuropeningen) */
-export function clippedFloor(ctx: Ctx, z: ZoneX): MPoly {
+export function clippedFloor(ctx: Ctx, z: ZoneX, withoutPool = true): MPoly {
   let m = floorPoly(z);
   const others = ctx.zones.filter((o) => o !== z && o.floor === z.floor && o.type !== 'vide' && bboxHit(o.bb, z.bb, 0.2));
   const cut = others.map((o) => mp(o.poly, o.holes));
   if (cut.length) m = diff(m, ...cut);
-  if (z.id === 'RDC-Espace_wellness') m = diff(m, mp(ctx.spec.pool.poly));
+  if (withoutPool && z.id === 'RDC-Espace_wellness') m = diff(m, mp(ctx.spec.pool.poly));
   return m;
 }
 
@@ -63,7 +63,8 @@ export function buildFloors(ctx: Ctx, mb: MeshBuilder) {
   for (const z of ctx.zones) {
     if (z.type === 'vide' || z.type === 'trap') continue;
     if (typeof z.ceiling !== 'number') continue;
-    const m = clippedFloor(ctx, z);
+    // boven het zwembad loopt het plafond van de wellness gewoon door
+    const m = clippedFloor(ctx, z, false);
     if (!m.length) continue;
     mb.polyH(finishOf(z).ceiling, m, z.ceiling, false);
   }

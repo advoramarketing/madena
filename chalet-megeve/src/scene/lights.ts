@@ -35,7 +35,7 @@ export class LightManager {
 
   constructor(scene: THREE.Scene, private ctx: Ctx, private specs: LightSpec[], n = 10) {
     for (let i = 0; i < n; i++) {
-      const l = new THREE.PointLight('#ffc78a', 0, 6, 2);
+      const l = new THREE.PointLight('#ffd8ae', 0, 6, 2);
       l.castShadow = false;
       l.name = 'pool-' + i;
       scene.add(l);
@@ -84,7 +84,7 @@ export class LightManager {
     if (Math.abs(v - this.outsideGlow) < 1e-3) return;
     this.outsideGlow = v;
     const g = mat('glass') as THREE.MeshStandardMaterial;
-    g.emissive.set('#ffb867');
+    g.emissive.set('#ffc98a');
     g.emissiveIntensity = v * 5.5;
   }
 
@@ -93,6 +93,9 @@ export class LightManager {
     if (this.lampsOn) return true;
     return !!s.room && this.litRooms.has(s.room);
   }
+
+  /** algemene sterkte van de binnenlampen (fijnregeling per lichtstand) */
+  scale = 1;
 
   update(cam: THREE.Vector3, zone: ZoneX | null, dt: number) {
     this.t += dt;
@@ -113,7 +116,7 @@ export class LightManager {
         const t = this.t * 9 + s.light.id;
         f = 0.82 + 0.1 * Math.sin(t) + 0.06 * Math.sin(t * 2.7 + 1.3) + 0.05 * Math.sin(t * 5.1 + 0.4);
       }
-      s.light.intensity = s.spec ? s.spec.intensity * s.cur * f : 0;
+      s.light.intensity = s.spec ? s.spec.intensity * s.cur * f * (s.spec.kind === 'fire' || s.spec.kind === 'pool' ? 1 : this.scale) : 0;
       s.light.visible = s.light.intensity > 0.001;
     }
   }

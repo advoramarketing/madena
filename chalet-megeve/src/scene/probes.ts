@@ -13,13 +13,14 @@ export interface Probe {
 }
 
 /** punt diep in de zone (zo ver mogelijk van de randen) */
-export function innerPoint(z: ZoneX): [number, number] {
+export function innerPoint(z: ZoneX, ok?: (x: number, z: number) => boolean): [number, number] {
   const bb = bboxOf(z.poly);
   let best: [number, number] = [(bb.x0 + bb.x1) / 2, (bb.z0 + bb.z1) / 2], bd = -1;
   const n = 14;
   for (let i = 0; i <= n; i++) for (let j = 0; j <= n; j++) {
     const p: [number, number] = [bb.x0 + ((bb.x1 - bb.x0) * i) / n, bb.z0 + ((bb.z1 - bb.z0) * j) / n];
     if (!pointInPoly(p, z.poly, z.holes)) continue;
+    if (ok && !ok(p[0], p[1])) continue;
     let d = Infinity;
     const rings = [z.poly, ...z.holes];
     for (const r of rings) for (let k = 0; k < r.length; k++) {
@@ -52,6 +53,17 @@ export class Probes {
     }
   }
 
+  /** sondes die in een meubel staan (kast, bank) naar het diepste vrije punt verplaatsen */
+  relocate(blocked: (x: number, z: number, y: number) => boolean) {
+    for (const pr of this.probes.values()) {
+      const lo = pr.pos.y - 1.5;
+      if (!blocked(pr.pos.x, pr.pos.z, lo)) continue;
+      const p = innerPoint(pr.zone, (x, z) => !blocked(x, z, lo));
+      pr.pos.set(p[0], pr.pos.y, p[1]);
+      pr.mode = '';
+    }
+  }
+
   /** neem de sonde op; tijdens de opname geen omgevingslicht (anders telt het buitenlicht dubbel) */
   capture(id: string, mode: string, hide: THREE.Object3D[] = []) {
     const pr = this.probes.get(id);
@@ -73,6 +85,12 @@ export class Probes {
     pr.env = rt.texture;
     pr.mode = mode;
     return pr.env;
+  }
+
+  /** is de sonde voor deze lichtstand al opgenomen */
+  fresh(id: string, mode: string) {
+    const pr = this.probes.get(id);
+    return !!pr?.env && pr.mode === mode;
   }
 
   invalidate() {

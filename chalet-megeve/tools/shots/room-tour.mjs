@@ -26,7 +26,7 @@ await page.goto(url, { waitUntil: 'load', timeout: 300000 });
 await page.waitForFunction(() => window.__ready === true, null, { timeout: 600000, polling: 500 });
 await page.evaluate(async (m) => { await window.__api.mode(m); }, mode);
 
-const rooms = await page.evaluate(() => window.__api.rooms().map((r) => r.id));
+const rooms = await page.evaluate((all) => window.__api.rooms().filter((r) => all || r.listed !== false).map((r) => r.id), !!process.env.ALL);
 const list = rooms.filter((id) => !filter.length || filter.some((f) => id.includes(f)));
 const settle = async (n = 9) => {
   const f0 = await page.evaluate(() => window.__api.frames());

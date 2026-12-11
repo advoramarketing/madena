@@ -30,7 +30,7 @@ export function furnish(ctx: Ctx): Furnished {
   // ================================================================ RDC
   // ---------------------------------------------------------------- inkomhal
   P.room('RDC-Entrée');
-  P.put(0.02, 0.05, 90, (k) => L.woodWall(k, { w: 2.0, h: Math.min(2.5, P.ceil(0.02, 0.05) - 0.05), seed: 4, cove: 'top' }), { wall: 0 });
+  P.put(0.02, 0.05, 90, (k) => L.woodWall(k, { w: 2.0, h: Math.min(2.5, P.ceil(0.02, 0.05) - 0.05), seed: 4, cove: 'top', light: 2.5 }), { wall: 0 });
   P.put(0.02, 0.05, 90, (k) => I.bench(k, { w: 1.5, d: 0.42, h: 0.46, fab: 'leather-cognac', legs: 'wood-old' }), { wall: 0.42, gap: 0.05 });
   P.put(0.02, 0.05, 90, (k) => { I.throwBlanket(k, { w: 0.5, tint: '#d9cdb9' }); }, { wall: 0.42, gap: 0.05, y: 0.46 });
   P.put(0.02, 0.05, 90, (k) => J.coatHooks(k, { w: 1.6, n: 5, seed: 2 }), { wall: 0.0, gap: 0.05 });
@@ -88,7 +88,7 @@ export function furnish(ctx: Ctx): Furnished {
   P.put(6.0, -0.05, 0, (k) => I.plant(k, { kind: 'grass', h: 0.9, seed: 4, pot: 'stone-dark' }), { wall: 0.4 });
   P.put(6.9, -1.5, 90, (k) => J.towelRail(k, { h: 1.3, w: 0.6 }), { wall: 0 });
   for (const [a, b] of [[1.5, 0.4], [4.0, 0.5], [6.6, 0.5], [9.2, 2.6], [9.8, 0.4], [7.0, -2.2]]) P.downlight(a, b, undefined, 9);
-  for (const a of [0.8, 3.2, 5.6]) P.put(a, 3.62, 180, (k) => I.sconce(k, { y: 1.9, style: 'up' }), { wall: 0 });
+  for (const a of [0.8, 3.2, 5.6]) P.put(a, 3.2, 180, (k) => I.sconce(k, { y: 1.9, style: 'up' }), { wall: 0 });
 
   // zwembadwater met onderwaterverlichting
   {
@@ -122,9 +122,12 @@ export function furnish(ctx: Ctx): Furnished {
   // ---------------------------------------------------------------- gastentoilet
   P.room('RDC-WC_invités_rdc');
   P.put(-5.2, -4.3, 0, (k) => J.toilet(k), { wall: 0.62 });
-  P.put(-5.75, -3.35, 90, (k) => { k.boxB('travertine', 0.42, 0.14, 0.3, 0, 0.72, 0, { r: 0.01 }); k.lathe('travertine', [[0, 0], [0.13, 0], [0.15, 0.1], [0, 0.09]], 0, 0.86, 0.02, { seg: 24 }); k.tube('bronze', [[0, 1.0, -0.14], [0, 1.0, -0.02]], 0.01); I.mirror(k, { w: 0.4, h: 0.6, y: 1.45 }); }, { wall: 0.3 });
-  P.put(-4.5, -3.6, 270, (k) => I.sconce(k, { y: 1.75 }), { wall: 0 });
-  P.put(-4.5, -4.2, 270, (k) => I.art(k, { w: 0.4, h: 0.55, seed: 7, y: 1.5 }), { wall: 0 });
+  // verlichte onyxwand achter de fontein, oud hout op de lange wand
+  P.put(-5.8, -3.24, 90, (k) => { k.boxB('onyx-lit', 1.1, Math.min(2.45, P.ceil(-5.8, -3.24) - 0.05), 0.03, 0, 0, 0.015); k.light(0, 1.3, 0.45, '#ffd8ae', 5, 2.5, 'strip', { always: true }); }, { wall: 0 });
+  P.put(-5.75, -3.35, 90, (k) => { k.boxB('travertine', 0.42, 0.14, 0.3, 0, 0.72, 0, { r: 0.01 }); k.lathe('travertine', [[0, 0], [0.13, 0], [0.15, 0.1], [0, 0.09]], 0, 0.86, 0.02, { seg: 24 }); k.tube('bronze', [[0, 1.0, -0.14], [0, 1.0, -0.02]], 0.01); L.litMirror(k, { w: 0.42, h: 0.42, y: 1.45, round: true, frame: 'bronze', light: 3 }); }, { wall: 0.3, gap: 0.03 });
+  P.put(-4.6, -3.83, 270, (k) => L.woodWall(k, { w: 1.5, h: Math.min(2.45, P.ceil(-4.6, -3.83) - 0.05), seed: 17, cove: 'top', light: 1.5 }), { wall: 0 });
+  P.put(-4.5, -3.35, 270, (k) => I.sconce(k, { y: 1.75 }), { wall: 0, gap: 0.04 });
+  P.put(-4.5, -4.2, 270, (k) => I.art(k, { w: 0.4, h: 0.55, seed: 7, y: 1.5, photo: true }), { wall: 0, gap: 0.04 });
   P.downlight(-5.2, -3.6, undefined, 8);
 
   // ---------------------------------------------------------------- massageruimte
@@ -137,7 +140,7 @@ export function furnish(ctx: Ctx): Furnished {
   P.put(-10.18, 1.55, 90, (k) => J.vanity(k, { w: 0.8, d: 0.42, basins: 1, wood: 'wood-oak', mirror: true }), { wall: 0.42 });
   P.put(-10.18, 2.75, 90, (k) => I.wardrobe(k, { w: 1.05, d: 0.42, h: 2.0, front: 'wood-oak' }), { wall: 0.42 });
   P.put(-9.15, -0.62, 0, (k) => I.consoleTable(k, { w: 1.2, d: 0.36, h: 0.78, top: 'wood-oak', base: 'bronze-satin' }), { wall: 0.36 });
-  P.put(-9.15, -0.62, 0, (k) => { k.push(-0.3, 0.78, 0); I.candles(k); k.pop(); k.push(0.3, 0.78, 0); I.bowl(k, { r: 0.14, mat: 'stone-dark' }); k.pop(); I.art(k, { w: 0.9, h: 0.6, seed: 4, y: 1.55 }); }, { wall: 0.36 });
+  P.put(-9.15, -0.62, 0, (k) => { k.push(-0.3, 0.78, 0); I.candles(k); k.pop(); k.push(0.3, 0.78, 0); I.bowl(k, { r: 0.14, mat: 'stone-dark' }); k.pop(); I.art(k, { w: 0.9, h: 0.6, seed: 4, y: 1.55, photo: true }); }, { wall: 0.36 });
   P.put(-8.55, 2.95, 0, (k) => I.pouf(k, { r: 0.2, h: 0.48, fab: 'leather-cognac' }));
   P.put(-7.4, 3.1, 0, (k) => I.plant(k, { kind: 'bush', h: 0.9, seed: 9, pot: 'ceramic-glaze' }));
   P.put(-8.5, 1.55, 0, (k) => I.rug(k, { w: 2.4, d: 2.6, mat: 'rug-berber' }));
@@ -294,7 +297,6 @@ export function furnish(ctx: Ctx): Furnished {
   P.put(10.72, -5.03, 270, (k) => L.woodWall(k, { w: 2.2, h: Math.min(2.6, P.ceil(10.72, -5.03) - 0.04), seed: 33, light: 5 }), { wall: 0 });
   P.put(10.5, -5.03, 270, (k) => L.vanityLux(k, { w: 2.0, d: 0.52, basins: 2, top: 'onyx', mirrorH: 1.0 }), { wall: 0.52, gap: 0.05 });
   P.put(8.37, -3.1, 90, (k) => J.shower(k, { w: 1.55, d: 1.2, ceilY: 2.25, glass: 0.7, bench: true }), { wall: 1.2 });
-  P.put(9.55, -2.45, 180, (k) => J.towelRail(k, { h: 1.2, w: 0.5 }), { wall: 0 });
   P.put(9.55, -5.9, 0, (k) => I.plant(k, { kind: 'bush', h: 1.1, seed: 19, pot: 'ceramic-glaze' }));
   P.put(9.4, -5.0, 0, (k) => I.rug(k, { w: 1.0, d: 1.6, mat: 'rug-berber' }));
   P.put(8.6, -5.0, 0, (k) => I.pendant(k, { ceilY: P.ceil(8.6, -5.0), y: P.ceil(8.6, -5.0) - 0.55, style: 'dome', r: 0.2 }));
@@ -307,13 +309,13 @@ export function furnish(ctx: Ctx): Furnished {
 
   // ---------------------------------------------------------------- masterslaapkamer
   P.room('R1-Chambre_5_master');
-  P.put(10.95, 1.3, 270, (k) => L.woodWall(k, { w: 3.4, h: Math.min(2.7, P.ceil(10.95, 1.3) - 0.04), seed: 15, light: 9 }), { wall: 0 });
+  P.put(10.8, 1.3, 270, (k) => L.woodWall(k, { w: 3.4, h: Math.min(2.7, P.ceil(10.95, 1.3) - 0.04), seed: 15, light: 9 }), { wall: 0 });
   P.put(9.75, 1.3, 270, (k) => I.bed(k, { w: 2.0, l: 2.1, head: 'fab-boucle', headTint: '#e6ddd0', throwTint: INKT, glow: true, fur: true }), { wall: 2.24, gap: 0.05 });
   P.put(10.6, -0.15, 270, (k) => { I.nightstand(k, { w: 0.48 }); k.push(0, 0.52, 0); I.tableLamp(k, { h: 0.55, base: 'brass' }); k.pop(); }, { wall: 0.4, gap: 0.05 });
   P.put(10.6, 2.72, 270, (k) => { I.nightstand(k, { w: 0.48 }); k.push(0, 0.52, 0); I.tableLamp(k, { h: 0.55, base: 'brass' }); k.pop(); }, { wall: 0.4, gap: 0.05 });
   P.put(9.0, 1.35, 0, (k) => I.rug(k, { w: 2.6, d: 2.9, mat: 'rug-wool' }));
   P.put(8.45, 1.3, 270, (k) => I.bench(k, { w: 1.5, d: 0.45, h: 0.45, fab: 'leather-cognac' }));
-  P.put(7.14, 1.53, 90, (k) => I.art(k, { w: 1.4, h: 1.0, seed: 51, y: 1.45 }), { wall: 0 });
+  P.put(7.3, 1.53, 90, (k) => I.art(k, { w: 1.4, h: 1.0, seed: 51, y: 1.45 }), { wall: 0 });
   P.put(6.75, 1.53, 270, (k) => L.dressing(k, { w: 1.95, d: 0.58, h: Math.min(2.4, P.ceil(6.75, 1.53) - 0.05), wood: 'wood-smoked', seed: 3 }), { wall: 0.58 });
   P.put(4.68, 1.53, 90, (k) => L.dressing(k, { w: 1.95, d: 0.58, h: Math.min(2.4, P.ceil(4.68, 1.53) - 0.05), wood: 'wood-smoked', seed: 8 }), { wall: 0.58 });
   P.put(5.75, 1.53, 0, (k) => I.rug(k, { w: 1.0, d: 2.0, mat: 'rug-berber' }));
@@ -336,6 +338,7 @@ export function furnish(ctx: Ctx): Furnished {
   for (const a of [-0.8, 1.5, 3.8]) P.downlight(a, -1.8, undefined, 8);
   P.room('R1-Rgt');
   P.put(-1.4, -4.6, 0, (k) => { J.steelShelf(k, { w: 0.7, d: 0.4, h: 1.9, goods: false }); for (let i = 0; i < 3; i++) { k.push(0, 0.17 + i * 0.43, 0); J.towelStack(k, { n: 3 }); k.pop(); } }, { wall: 0.4 });
+  P.downlight(-1.05, -3.6, undefined, 6);
   flush('inrichting-R1');
 
   // ================================================================ R+2
@@ -360,7 +363,7 @@ export function furnish(ctx: Ctx): Furnished {
   P.put(-7.55, -2.95, 0, (k) => I.rug(k, { w: 4.1, d: 2.8, mat: 'rug-dark' }), { y: 0.004 });
   P.put(-7.55, -2.95, 0, (k) => L.bubbleChandelier(k, { ceilY: P.ceil(-7.55, -2.95), y: 1.75, w: 2.4, d: 0.75, n: 46, seed: 7 }));
   P.put(-7.15, -4.72, 0, (k) => I.art(k, { w: 1.2, h: 0.8, seed: 3, y: 1.75, photo: true }), { wall: 0 });
-  P.put(-10.75, -3.0, 90, (k) => I.art(k, { w: 1.3, h: 1.0, seed: 70, y: 1.6 }), { wall: 0 });
+  P.put(-10.6, -3.0, 90, (k) => I.art(k, { w: 1.3, h: 1.0, seed: 70, y: 1.6 }), { wall: 0 });
   P.put(-4.85, -4.55, 0, (k) => I.plant(k, { kind: 'olive', h: 1.9, seed: 30, pot: 'stone-dark' }));
 
   // ---------------------------------------------------------------- salon
@@ -374,13 +377,13 @@ export function furnish(ctx: Ctx): Furnished {
   P.put(-4.15, 0.87, 270, (k) => L.cocoonChair(k, { fab: 'fab-boucle', throw: true }));
   P.put(-4.15, 2.39, 270, (k) => L.cocoonChair(k, { fab: 'fab-boucle' }));
   P.put(-4.15, 1.63, 0, (k) => L.logTable(k, { r: 0.2, h: 0.46, seed: 8 }));
-  P.put(-2.15, 1.68, 270, (k) => L.woodWall(k, { w: 4.0, h: Math.min(3.4, P.ceil(-2.15, 1.68) - 0.1), seed: 41, vertical: true, light: 9 }), { wall: 0 });
-  P.put(-2.8, 1.68, 270, (k) => I.fireplace(k, { w: 2.3, d: 0.7, h: 2.4, ceil: P.ceil(-2.8, 1.68), stone: 'travertine' }), { wall: 0.7, gap: 0.05 });
+  P.put(-2.6, 1.68, 270, (k) => L.woodWall(k, { w: 4.0, h: Math.min(3.4, P.ceil(-2.15, 1.68) - 0.1), seed: 41, vertical: true, light: 9 }), { wall: 0 });
+  P.put(-2.8, 1.68, 270, (k) => I.fireplace(k, { w: 2.3, d: 0.7, h: 2.4, ceil: P.ceil(-2.8, 1.68), stone: 'stone-dark' }), { wall: 0.7, gap: 0.05 });
   P.put(-3.6, 0.0, 300, (k) => I.logBasket(k));
   for (const a of [-7.85, -7.1, -6.35, -5.6]) P.put(a, 3.25, 0, (k) => I.pouf(k, { r: 0.28, h: 0.42, fab: 'fab-wool', tint: a < -7 ? '#c2a782' : '#8c7b6b' }));
   P.put(-5.6, -0.55, 0, (k) => { I.sideTable(k, { r: 0.2, h: 0.52 }); k.push(0, 0.52, 0); I.tableLamp(k, { h: 0.55 }); k.pop(); });
   P.put(-10.2, 3.55, 0, (k) => { I.sideTable(k, { r: 0.2, h: 0.52 }); k.push(0, 0.52, 0); I.tableLamp(k, { h: 0.55 }); k.pop(); });
-  P.put(-10.97, 1.75, 90, (k) => I.art(k, { w: 2.1, h: 1.35, seed: 81, y: 1.85, photo: true }), { wall: 0 });
+  P.put(-10.8, 1.75, 90, (k) => I.art(k, { w: 2.1, h: 1.35, seed: 81, y: 1.85, photo: true }), { wall: 0 });
   P.put(-3.15, 3.25, 0, (k) => I.plant(k, { kind: 'olive', h: 2.0, seed: 31, pot: 'stone-dark' }));
   P.put(-7.45, 1.6, 0, (k) => I.chandelier(k, { ceilY: P.ceil(-7.45, 1.6), y: 2.6, r: 0.75, n: 12 }));
   P.put(-9.8, 0.4, 45, (k) => I.floorLamp(k, { h: 1.6 }));
@@ -455,7 +458,6 @@ export function furnish(ctx: Ctx): Furnished {
 
   // ---------------------------------------------------------------- circulatie
   P.room('R2-Circulation');
-  P.put(-0.28, -2.97, 270, (k) => I.wardrobe(k, { w: 1.0, d: 0.36, h: 2.2, front: 'wood-oak' }), { wall: 0.36 });
   P.put(2.58, -0.81, 30, (k) => I.armchair(k, { style: 'wing', fab: 'leather-cognac' }));
   P.put(3.27, -0.63, 0, (k) => { I.sideTable(k, { r: 0.2, h: 0.5 }); k.push(0, 0.5, 0); I.bookStack(k, { n: 2 }); k.pop(); });
   P.put(2.9, -0.2, 0, (k) => I.floorLamp(k, { h: 1.5 }));
@@ -526,11 +528,11 @@ export function furnish(ctx: Ctx): Furnished {
       const [x, z] = L2W(a0 + ((i + 0.5) * (a1 - a0)) / n, b0 + 0.35);
       out(x, z, 0, bal.level, (k) => {
         k.cylB('black-steel', 0.04, 0.04, 0.03, 0, -0.2, 0, { seg: 12 });
-        k.light(0, -0.32, 0, '#ffc78a', 9, 7, 'spot');
+        k.light(0, -0.32, 0, '#ffd8ae', 9, 7, 'spot');
       });
     }
   }
-  out(1.55, -6.95, 0, 2.6, (k) => k.light(0, 0, 0, '#ffc78a', 8, 6, 'spot'));
+  out(1.55, -6.95, 0, 2.6, (k) => k.light(0, 0, 0, '#ffd8ae', 8, 6, 'spot'));
 
   // balkons: telkens een paar ligstoelen of fauteuils met een bijzettafel
   for (const bal of ctx.spec.balconies) {

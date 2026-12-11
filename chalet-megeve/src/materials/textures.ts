@@ -123,13 +123,20 @@ export function planks(o: PlankOpts = {}): TexSet {
       const next = k < rd.cuts.length ? rd.cuts[k] : rd.cuts[0] + 1;
       const du = Math.min(uu - prev, next - uu) * tileM, dv = Math.min(fy, 1 - fy) * pw;
       const edge = Math.min(du * 3, dv);
-      // nerf: uitgerekte ruis
-      const g1 = gr(uu * 0.25 + row * 0.13, fy * 0.9 * (pw / tileM) * rows * 0.25 + row * 0.31);
-      const lines = 0.5 + 0.5 * Math.sin((fy * 18 + g1 * 22 + row * 3.1) * grainK);
+      // nerf: fijne, bijna evenwijdige jaarringen die traag golven, met een brede vlam eronder
+      const g1 = gr(uu * 0.22 + row * 0.13, fy * 0.06 + row * 0.31);
+      const g2 = gr(uu * 0.9 + row * 0.7 + 5.3, fy * 0.1 + row * 0.11);
+      const cyc = Math.max(5, pw / 0.016) * grainK;
+      const ph = fy * cyc + (g1 - 0.5) * cyc * 0.45 + (g2 - 0.5) * 1.5 + row * 0.37;
+      const fine = Math.pow(0.5 + 0.5 * Math.sin(ph * 2 * Math.PI), 4) * (0.45 + 0.75 * g2);
+      // vlam: brede banden die met de stam mee kronkelen (kathedraalpatroon), zacht in contrast
+      const fl = fy * 2.4 + (g1 - 0.5) * 3.2 + Math.abs(fy - 0.5 - (g2 - 0.5) * 0.6) * 1.8 + row * 0.7;
+      const broad = Math.pow(0.5 + 0.5 * Math.sin(fl * 2 * Math.PI), 2);
+      const lines = fine * 0.5 + broad * 0.5;
       const n = fb(uu, vv);
       const kn = knot(uu * 1.0, vv * 1.0, 1, 3.5);
-      const knotMask = kn.id > 0.82 ? smooth(0.12, 0.0, kn.d1) : 0;
-      let c: RGB = mixc(tone, [tone[0] * 0.72, tone[1] * 0.68, tone[2] * 0.62], lines * 0.45 + (n - 0.5) * 0.5);
+      const knotMask = kn.id > 0.93 ? smooth(0.07, 0.0, kn.d1) : 0;
+      let c: RGB = mixc(tone, [tone[0] * 0.72, tone[1] * 0.68, tone[2] * 0.62], lines * 0.5 + (n - 0.5) * 0.35);
       c = mixc(c, [c[0] * 0.55, c[1] * 0.5, c[2] * 0.45], knotMask);
       let h = 0.5 + (lines - 0.5) * 0.08 + (n - 0.5) * 0.1 - knotMask * 0.1;
       if (edge < gap * 4) {
@@ -153,10 +160,10 @@ export function oldWood(seed = 7, tone = '#6b5039', size = 512, tileM = 1.6): Te
     const crack = makeFbm(seed + 9, 6, 3);
     const gen: Gen = (u, v) => {
       const g = gr(u * 0.15, v);
-      const lines = 0.5 + 0.5 * Math.sin(v * 140 + g * 30 + fb(u, v) * 8);
+      const lines = Math.pow(0.5 + 0.5 * Math.sin(v * 150 + g * 9 + fb(u, v) * 2.5), 2);
       const n = fb(u, v);
       const cr = crack(u * 0.3, v * 2.0);
-      const crackMask = smooth(0.06, 0.0, Math.abs(cr - 0.5)) * smooth(0.45, 0.7, fb(u * 2, v * 0.5));
+      const crackMask = smooth(0.04, 0.0, Math.abs(cr - 0.5)) * smooth(0.55, 0.75, fb(u * 2, v * 0.5));
       const adze = 0.5 + 0.5 * Math.sin(u * 60 + n * 6) * 0.5;
       let c: RGB = mixc(base, [base[0] * 0.62, base[1] * 0.58, base[2] * 0.52], lines * 0.4 + (n - 0.5) * 0.8);
       c = mixc(c, [base[0] * 1.25, base[1] * 1.18, base[2] * 1.08], smooth(0.6, 0.85, n) * 0.35);

@@ -28,6 +28,10 @@ interface ModeDef {
   fog: string;
   fogDensity: number;
   envIntensity: number;
+  /** sterkte van de kamerprobe binnen (de lampen dragen dan het meeste licht) */
+  envInside: number;
+  /** belichting binnen (buiten geldt exposure) */
+  exposureIn: number;
   lampsOn: boolean;
   mountainTint: string;
 }
@@ -37,19 +41,19 @@ export const MODES: Record<Mode, ModeDef> = {
     sunBearing: 200, sunElev: 34, sunColor: '#fff1de', sunIntensity: 3.4,
     zenith: '#2f62a8', horizon: '#bcd3ea', ground: '#d9dde2', glow: '#fff4dc', glowStrength: 1.2, stars: 0,
     hemiSky: '#cfe0f5', hemiGround: '#e9e5dc', hemiIntensity: 0.5,
-    exposure: 1.0, fog: '#c3d3e4', fogDensity: 0.00022, envIntensity: 1.0, lampsOn: false, mountainTint: '#ffffff',
+    exposure: 1.0, exposureIn: 0.95, fog: '#c3d3e4', fogDensity: 0.00022, envIntensity: 1.0, envInside: 1.0, lampsOn: false, mountainTint: '#ffffff',
   },
   schemering: {
     sunBearing: 248, sunElev: 3.5, sunColor: '#ff9d5c', sunIntensity: 1.6,
     zenith: '#22305c', horizon: '#f2a06a', ground: '#4a4250', glow: '#ff8a4a', glowStrength: 3.0, stars: 0.15,
     hemiSky: '#6c78a8', hemiGround: '#8a7466', hemiIntensity: 0.28,
-    exposure: 1.25, fog: '#8b7f95', fogDensity: 0.00028, envIntensity: 0.7, lampsOn: true, mountainTint: '#ffd2b8',
+    exposure: 1.25, exposureIn: 0.95, fog: '#8b7f95', fogDensity: 0.00028, envIntensity: 0.7, envInside: 0.55, lampsOn: true, mountainTint: '#ffd2b8',
   },
   nacht: {
     sunBearing: 150, sunElev: 38, sunColor: '#a9bfff', sunIntensity: 0.5,
     zenith: '#03060f', horizon: '#121a2e', ground: '#0a0c12', glow: '#8fa8ff', glowStrength: 0.4, stars: 1,
-    hemiSky: '#223354', hemiGround: '#1d2230', hemiIntensity: 0.12,
-    exposure: 1.45, fog: '#0c1220', fogDensity: 0.0003, envIntensity: 0.55, lampsOn: true, mountainTint: '#7d8bb0',
+    hemiSky: '#2a3d63', hemiGround: '#1d2230', hemiIntensity: 0.2,
+    exposure: 1.45, exposureIn: 1.1, fog: '#0c1220', fogDensity: 0.0003, envIntensity: 0.55, envInside: 0.5, lampsOn: true, mountainTint: '#7d8bb0',
   },
 };
 

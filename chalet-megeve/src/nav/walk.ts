@@ -343,6 +343,24 @@ export class Walker {
   }
 
   /** vrije zichtlijn op hoogte y tussen twee punten (muren en hoge meubels) */
+  /** vrije afstand langs een straal op hoogte y (eerste muur of meubel), hoogstens max */
+  rayFree(ax: number, az: number, dx: number, dz: number, max: number, y: number) {
+    let best = max;
+    for (const s of this.segs) {
+      if (y < s.y0 || y > s.y1) continue;
+      const ex = s.x1 - s.x0, ez = s.z1 - s.z0;
+      const den = dx * ez - dz * ex;
+      if (Math.abs(den) < 1e-9) continue;
+      const t = ((s.x0 - ax) * ez - (s.z0 - az) * ex) / den;
+      if (t <= 0.001 || t >= best) continue;
+      const u = ((s.x0 - ax) * dz - (s.z0 - az) * dx) / den;
+      if (u < 0 || u > 1) continue;
+      if (s.wall && this.inPassage(ax + dx * t, az + dz * t, y - 1.5, y - 1.5 + 1.75, 0.05)) continue;
+      best = t;
+    }
+    return best;
+  }
+
   los(ax: number, az: number, bx: number, bz: number, y: number) {
     const dx = bx - ax, dz = bz - az;
     for (const s of this.segs) {

@@ -29,7 +29,7 @@ export interface RoomInfo {
   /** veelhoek in plancoördinaten (x naar rechts, z naar beneden op het plan; meter) */
   poly: V2[];
   /** standpunt voor de rondleiding: oogpositie en kijkdoel in 3D (x, y, z) */
-  hotspot: { pos: [number, number, number]; target: [number, number, number] };
+  hotspot: { pos: [number, number, number]; target: [number, number, number]; fov?: number };
   /** tonen in de lijst (trappen en schachten niet) */
   listed: boolean;
 }

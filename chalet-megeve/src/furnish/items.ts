@@ -4,7 +4,7 @@ import * as THREE from 'three';
 import type { Kit } from './kit';
 import { flames, paintingTexture, mountainPhoto } from './fx';
 
-const WARM = '#ffc78a';
+const WARM = '#ffd8ae';
 const r = (seed: number) => {
   let s = seed * 9301 + 49297;
   return () => ((s = (s * 9301 + 49297) % 233280) / 233280);
@@ -591,19 +591,27 @@ export function sheepskinRug(k: Kit) {
 
 /** linnen gordijn (geplooid paneel), breedte w, van de vloer tot h; achterkant tegen de muur */
 export function curtain(k: Kit, p: { w: number; h: number; tint?: string; rod?: boolean }) {
+  // zachte plooien: een fijn raster met afgevlakte normalen (voor- en achterkant), onderaan iets dieper
   const folds = Math.max(3, Math.round(p.w / 0.11));
-  const shape: [number, number][] = [];
-  for (let i = 0; i <= folds * 4; i++) {
-    const x = -p.w / 2 + (p.w * i) / (folds * 4);
-    shape.push([x, 0.035 + Math.sin((i / 4) * Math.PI * 2) * 0.03]);
+  const nx = folds * 10, ny = 6;
+  const zAt = (u: number, t: number, back: number) => -0.035 + Math.sin(u * folds * Math.PI * 2) * (0.024 + 0.012 * (1 - t)) - back;
+  for (const back of [0, 0.006]) {
+    const pos: number[] = [], idx: number[] = [];
+    for (let j = 0; j <= ny; j++) {
+      const t = j / ny, y = 0.01 + t * (p.h - 0.02);
+      for (let i = 0; i <= nx; i++) { const u = i / nx; pos.push(-p.w / 2 + p.w * u, y, zAt(u, t, back)); }
+    }
+    for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
+      const a = j * (nx + 1) + i, b = a + 1, c = a + nx + 1, d = c + 1;
+      if (back) idx.push(a, d, b, a, c, d);
+      else idx.push(a, b, d, a, d, c);
+    }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+    g.setIndex(idx);
+    g.computeVertexNormals();
+    k.add(g, 'fab-linen', { tint: p.tint ?? '#f4eee4' });
   }
-  for (let i = folds * 4; i >= 0; i--) {
-    const x = -p.w / 2 + (p.w * i) / (folds * 4);
-    shape.push([x, 0.035 + Math.sin((i / 4) * Math.PI * 2) * 0.03 - 0.008]);
-  }
-  k.push(0, 0, 0, 0, -Math.PI / 2);
-  k.extrude('fab-linen', shape, p.h - 0.02, 0, 0, (p.h - 0.02) / 2 + 0.01, { tint: p.tint ?? '#f4eee4', curveSeg: 2 });
-  k.pop();
   if (p.rod !== false) k.cyl('bronze', 0.012, 0.012, p.w + 0.1, 0, p.h + 0.02, -0.035, { rz: Math.PI / 2, seg: 8 });
 }
 

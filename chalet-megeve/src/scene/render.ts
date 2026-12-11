@@ -1,6 +1,6 @@
-// Renderer en nabewerking: N8AO (ambient occlusion), bloom, AgX-tonemapping, SMAA.
+// Renderer en nabewerking: N8AO (ambient occlusion), bloom, Neutral-tonemapping, SMAA.
 import * as THREE from 'three';
-import { EffectComposer, RenderPass, EffectPass, BloomEffect, ToneMappingEffect, ToneMappingMode, SMAAEffect, SMAAPreset, VignetteEffect } from 'postprocessing';
+import { EffectComposer, RenderPass, EffectPass, BlendFunction, BloomEffect, ToneMappingEffect, ToneMappingMode, SMAAEffect, SMAAPreset, VignetteEffect } from 'postprocessing';
 import { N8AOPostPass } from 'n8ao';
 
 export type Quality = 'hoog' | 'midden' | 'laag';
@@ -53,8 +53,10 @@ export class Renderer {
       composer.addPass(ao);
       this.ao = ao;
     }
-    this.bloom = new BloomEffect({ luminanceThreshold: 1.0, luminanceSmoothing: 0.25, intensity: 0.55, mipmapBlur: true, radius: 0.7 });
-    this.tone = new ToneMappingEffect({ mode: ToneMappingMode.AGX });
+    // optellen i.p.v. 'screen': screen met HDR-waarden boven 1 geeft roze kringen rond lampen
+    this.bloom = new BloomEffect({ blendFunction: BlendFunction.ADD, luminanceThreshold: 1.6, luminanceSmoothing: 0.4, intensity: 0.3, mipmapBlur: true, radius: 0.65 });
+    // Khronos PBR Neutral: kleurtrouw voor materialen (AgX vlakt warme interieurs grijs af)
+    this.tone = new ToneMappingEffect({ mode: ToneMappingMode.NEUTRAL });
     const vignette = new VignetteEffect({ offset: 0.32, darkness: 0.38 });
     composer.addPass(new EffectPass(camera, this.bloom, this.tone, vignette));
     composer.addPass(new EffectPass(camera, new SMAAEffect({ preset: quality === 'hoog' ? SMAAPreset.HIGH : SMAAPreset.MEDIUM })));
@@ -98,7 +100,7 @@ export class Renderer {
 
   setExposure(e: number) {
     this.exposure = e;
-    // AgX in postprocessing gebruikt renderer.toneMappingExposure
+    // de tonemapping in postprocessing gebruikt renderer.toneMappingExposure
     this.renderer.toneMappingExposure = e;
   }
 

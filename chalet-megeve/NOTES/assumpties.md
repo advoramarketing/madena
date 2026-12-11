@@ -51,6 +51,26 @@ Elke keuze die niet rechtstreeks uit de plannen volgt, staat hier. De plannen zi
 - Sauna en infraroodcabine en hammam volgens de cabines die op het plan getekend zijn; inrichting naar de design bible.
 - Bedmaten zoals getekend (180, 160 en 200 x 200 cm).
 
+## Luxe-upgrade interieur (referenties van de opdrachtgever)
+
+- Op basis van het Pinterest-bord "Chalet de luxe Megève" en de bronnen in `NOTES/referenties.md`: oud hout op de wanden met ledlijnen, onyx en calacatta, verlichte steen- en zoutwanden, bouclé-fauteuils, schapenvachten, boomstamtafels, zwart-witfoto's van bergen, bubbelluster en een sterrenhemel in de massageruimte. Alles is zelf gemodelleerd; de beelden dienen enkel als inspiratie.
+- Gasten-WC's: wanden in calacatta, plafond in oud hout. De WC op het RDC krijgt een verlichte onyxwand achter de fontein en een wand in oud hout.
+- Badkamers en gangen: plafond in oud hout in plaats van pleisterwerk, voor een warmer geheel.
+- Houten oppervlakken: fijne, bijna evenwijdige jaarringen met een zachte vlam (vroeger een golvend patroon dat op multiplex leek).
+
+## Technische ingrepen in het plan
+
+- In de traphallen staan op het plan dunne muurstukken die in de trapopening vallen (tekenresten rond de doorgang bij Fe-19). Die worden binnen de trapopening weggesneden, anders kan je de trap niet op.
+- Daardoor verdween het dunne muurtje dat de gasten-WC op R+2 van de trapkoker scheidt. Dat muurtje is opnieuw toegevoegd (van -3,62 tot -5,32 in de lengte van de gang).
+- WC_5: het toilet staat tegen de oostmuur, zodat de deur vrij opendraait.
+
+## Licht en beeld
+
+- Tonemapping Khronos PBR Neutral in plaats van AgX: de materiaalkleuren blijven trouw en het interieur oogt warm, zoals in de referentiefoto's.
+- Binnen en buiten krijgen elk een eigen belichting en omgevingssterkte. Binnen brandt het hemelslicht (dat geen muren kent) grotendeels uit, anders kleurt de paarse schemer de kamers roze.
+- Bloom wordt opgeteld in plaats van met 'screen' gemengd (dat gaf roze kringen rond lampen) en reageert enkel op echt felle bronnen.
+- Spiegels tonen de omgeving op volle sterkte, ook al is de omgevingssterkte binnen gedempt.
+
 ## Te bevestigen door de opdrachtgever
 
 1. Dakhelling (nu 50%) en dakbedekking (nu lauzes): het PLU van Megève en de wens van de klant bepalen dit.

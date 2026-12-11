@@ -4,6 +4,7 @@
 import * as THREE from 'three';
 import type { Ctx, ZoneX } from '../build/context';
 import type { Kit } from './kit';
+import { pointInPoly } from '../core/poly';
 
 export const TH = (4.6 * Math.PI) / 180;
 const C = Math.cos(TH), S = Math.sin(TH);
@@ -81,6 +82,7 @@ export class Placer {
     let [x, z] = L2W(a, b);
     let yaw = o.yaw ?? (face * Math.PI) / 180 - TH;
     if (o.wall !== undefined) {
+      if (!pointInPoly([x, z], this.zone.poly, this.zone.holes ?? [])) this.log.push(`object tegen de muur start buiten ${this.zone.id} op (${a.toFixed(2)}, ${b.toFixed(2)})`);
       const bx = -Math.sin(yaw), bz = -Math.cos(yaw);
       const hit = this.ray(x, z, bx, bz, o.wall / 2 + 1.2);
       if (hit) {
@@ -109,7 +111,7 @@ export class Placer {
     this.k.push(x, this.floorY, z, 0);
     this.k.cylB('bronze-satin', 0.05, 0.05, 0.012, 0, hh - 0.006, 0, { seg: 16 });
     this.k.cylB('bulb', 0.035, 0.035, 0.004, 0, hh - 0.01, 0, { seg: 14 });
-    this.k.light(0, hh - 0.1, 0, '#ffc78a', intensity, 5);
+    this.k.light(0, hh - 0.1, 0, '#ffd8ae', intensity, 5);
     this.k.pop();
     return this;
   }

@@ -88,6 +88,7 @@ Alle drie zitten in r187 (`ACESFilmicToneMapping = 4`, `AgXToneMapping = 6`, `Ne
 - **Neutral** als schakelbare "materiaalmodus" voor als de klant afwerkingen vergelijkt (stof, hout, steen): kleuren blijven daar het dichtst bij de staal.
 - ACES gebruiken we niet.
 - Vergelijk op eigen beelden met het officiële voorbeeld `webgl_tonemapping` [8].
+- **Bijgestuurd na de fotorondes:** op de eigen beelden maakte AgX de warm verlichte kamers grijs en flets. Neutral hield hout, steen en stof warm zoals in de referenties, dus Neutral is nu de standaard. De belichting binnen is daarvoor iets verlaagd (0,95 bij dag en schemering, 1,1 's nachts).
 
 **Implementatie:**
 

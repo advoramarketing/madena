@@ -12,6 +12,7 @@ import { Atmosphere, MODES, type Mode } from './scene/atmosphere';
 import { Probes } from './scene/probes';
 import type { ZoneX } from './build/context';
 import { buildFurnishing, updateFx } from './furnish';
+import { mirrorBoost } from './furnish/kit';
 import { LightManager } from './scene/lights';
 import { Walker } from './nav/walk';
 import { testStairs, testDoors } from './nav/selftest';
@@ -23,6 +24,8 @@ import { L2W } from './furnish/layout';
 const spec = specJson as unknown as ChaletSpec;
 const params = new URLSearchParams(location.search);
 const SHOT = params.has('shot');
+/** video-opname: de lus loopt niet vanzelf, maar beeld per beeld met een vaste tijdstap via __api.step */
+const VID = params.has('vid');
 const app = document.getElementById('app')!;
 let quality: Quality = detectQuality();
 const scene = new THREE.Scene();
@@ -89,11 +92,14 @@ const section = new Section(renderer);
 section.attach([built.arch, built.roof, built.site, furn.root], [built.arch, built.roof]);
 const walker = new Walker(camera, renderer.domElement, built.ctx, built.steps, furn.colliders, built.pool.poly);
 lights.los = (ax, az, bx, bz, y) => walker.los(ax, az, bx, bz, y);
+probes.relocate((x, z, y) => walker.blockedAt(x, z, y, 0.3));
 let mode: Mode = 'dag';
 
 // ---------------------------------------------------------------- standpunten per kamer
-const OVERRIDE: Record<string, { pos: number[]; target: number[] }> = {
-  'RDC-Entrée': { pos: [1.82, 2.67, -1.46], target: [0.52, 2.25, 1.05] },
+type View = { pos: number[]; target: number[] };
+const OVERRIDE: Record<string, View & { alt?: View }> = {
+  'RDC-Entrée': { pos: [1.75, 2.65, -2.1], target: [0.55, 2.2, 0.9] },
+  'RDC-Local_Technique': { pos: [10.4, 2.62, -1.75], target: [7.4, 1.85, -4.4], alt: { pos: [7.25, 2.62, -3.05], target: [10.3, 1.95, -3.6] } },
   'R2-Salon_réception': { pos: [-10.3, 6.48, 2.6], target: [-5.3, 6.15, 0.1] },
   'R2-Salle_à_manger': { pos: [-9.5, 6.48, -5.2], target: [-5.5, 6.1, -3.2] },
   'R2-Coin_biblio': { pos: [9.9, 7.93, 3.3], target: [5.9, 7.6, -0.2] },
@@ -166,20 +172,74 @@ function lookFrom(p: V2, c: V2, ey: number) {
     target: [+(c[0] + dx * 0.4).toFixed(2), +(ey - 0.28).toFixed(2), +(c[1] + dz * 0.4).toFixed(2)] as [number, number, number],
   };
 }
+/** hoe open het beeld is vanuit p naar c: vrije afstand over vijf stralen binnen het beeldveld */
+function openness(p: V2, c: V2, y: number) {
+  const base = Math.atan2(c[1] - p[1], c[0] - p[0]);
+  let sum = 0, mn = Infinity;
+  for (const a of [-0.42, -0.21, 0, 0.21, 0.42]) {
+    const t = walker.rayFree(p[0], p[1], Math.cos(base + a), Math.sin(base + a), 7, y);
+    sum += t;
+    mn = Math.min(mn, t);
+  }
+  return sum / 5 + 1.5 * mn;
+}
 function pickView(id: string, from?: V2) {
   for (const strict of [true, false]) {
     const v = viewCandidates(id, strict);
     if (!v) return null;
     if (!v.pts.length) continue;
     const ref = from ?? v.c;
-    let best = v.pts[0], bs = -1;
-    for (const p of v.pts) {
-      const d = Math.hypot(p[0] - ref[0], p[1] - ref[1]);
-      if (d > bs) { bs = d; best = p; }
+    // de verste punten (zicht over de kamer), daaruit het punt met het meest open beeld
+    const far = v.pts
+      .map((p) => ({ p, d: Math.hypot(p[0] - ref[0], p[1] - ref[1]) }))
+      .sort((a, b) => b.d - a.d)
+      .slice(0, from ? 14 : 40);
+    let best = far[0].p, bs = -Infinity;
+    for (const { p, d } of far) {
+      // tegenzicht: echt aan de andere kant van de kamer gaan staan
+      const s = (from ? 3 : 1) * d + openness(p, v.c, v.y + 1.3);
+      if (s > bs) { bs = s; best = p; }
     }
     return lookFrom(best, v.c, v.ey);
   }
   return null;
+}
+/** kleine ruimte: vanuit de deur naar binnen kijken, met een wijdere lens; tweede beeld naar de meest open kant */
+function doorView(id: string) {
+  const z = built.ctx.zoneById.get(id);
+  if (!z || z.level === null) return null;
+  const ring = z.poly as V2[];
+  const c = centroid(ring);
+  const doors: { pos: V2; dir: V2; w: number; placard: boolean }[] = [];
+  for (const o of built.ctx.openings) {
+    if (o.outSign !== 0 || !o.type.startsWith('porte') || !(o.zones ?? []).includes(id)) continue;
+    let d: V2 = [o.n[0], o.n[1]];
+    if (!pip(o.c[0] + d[0] * 0.4, o.c[1] + d[1] * 0.4, ring)) d = [-d[0], -d[1]];
+    if (!pip(o.c[0] + d[0] * 0.4, o.c[1] + d[1] * 0.4, ring)) continue;
+    // net voorbij de dagkant, zodat de camera echt in de ruimte (en haar lichtsonde) staat
+    let t = 0.2;
+    while (t < 0.6 && !built.ctx.zonesAt([o.c[0] + d[0] * t, o.c[1] + d[1] * t]).some((zz) => zz.id === id)) t += 0.05;
+    doors.push({ pos: [o.c[0] + d[0] * t, o.c[1] + d[1] * t], dir: d, w: o.width, placard: o.type === 'porte-placard' });
+  }
+  // gewone deur voor kastdeur, dan de breedste
+  doors.sort((a, b) => +a.placard - +b.placard || b.w - a.w);
+  const best = doors[0];
+  if (!best) return null;
+  const y = z.lo, ey = y + 1.6, p = best.pos;
+  // richting: naar het midden, maar nooit meer dan 50 graden van de deuras
+  const base = Math.atan2(best.dir[1], best.dir[0]);
+  let a = Math.atan2(c[1] - p[1], c[0] - p[0]) - base;
+  a = Math.atan2(Math.sin(a), Math.cos(a));
+  a = Math.max(-0.87, Math.min(0.87, a));
+  const look = (ang: number, dist: number, dy: number) => ({
+    pos: [+p[0].toFixed(2), +ey.toFixed(2), +p[1].toFixed(2)] as [number, number, number],
+    target: [+(p[0] + Math.cos(ang) * dist).toFixed(2), +(ey + dy).toFixed(2), +(p[1] + Math.sin(ang) * dist).toFixed(2)] as [number, number, number],
+  });
+  const main = base + a;
+  const free = (ang: number) => walker.rayFree(p[0], p[1], Math.cos(ang), Math.sin(ang), 6, y + 1.0);
+  const side = free(main + 0.6) > free(main - 0.6) ? 1 : -1;
+  const alt = main + side * 0.6;
+  return { ...look(main, 2, -0.75), fov: 62, alt: { ...look(alt, 2, -0.55), fov: 62 } };
 }
 function computeHotspot(room: RoomInfo) {
   const o = OVERRIDE[room.id];
@@ -187,9 +247,16 @@ function computeHotspot(room: RoomInfo) {
     room.hotspot = { pos: o.pos as [number, number, number], target: o.target as [number, number, number] };
     return;
   }
+  const small = room.area < 4.5 ? doorView(room.id) : null;
+  if (small) {
+    room.hotspot = { pos: small.pos, target: small.target, fov: small.fov };
+    smallAlt.set(room.id, small.alt);
+    return;
+  }
   const v = pickView(room.id);
   if (v) room.hotspot = v;
 }
+const smallAlt = new Map<string, { pos: [number, number, number]; target: [number, number, number]; fov: number }>();
 for (const r of uiData.rooms) computeHotspot(r);
 
 // ---------------------------------------------------------------- toestand
@@ -210,18 +277,35 @@ function zoneAt(p: THREE.Vector3): ZoneX | null {
 }
 
 let envZone: string | null = '__init';
-function updateEnvironment(force = false) {
-  const z = nav === 'wandel' || SHOT ? zoneAt(camera.position) : null;
-  const id = z && !z.exterior && probes.probes.has(z.id) ? z.id : null;
-  if (!force && id === envZone) return;
+let envWait = 0;
+/** hemelslicht binnen: de hemisfeerlamp kent geen muren; binnen grotendeels uit (anders kleurt de paarse schemer de kamers roze) */
+const HEMI_IN: Record<Mode, number> = { dag: 0.6, schemering: 0.12, nacht: 0.12 };
+function applyEnvironment(id: string | null) {
   envZone = id;
+  envWait = 0;
+  atmo.hemi.intensity = MODES[mode].hemiIntensity * (id ? HEMI_IN[mode] : 1);
   if (id) {
     scene.environment = probes.capture(id, mode) ?? atmo.skyEnv;
-    scene.environmentIntensity = 1.0;
+    scene.environmentIntensity = MODES[mode].envInside;
   } else {
     scene.environment = atmo.skyEnv;
     scene.environmentIntensity = MODES[mode].envIntensity;
   }
+  R.setExposure(id ? MODES[mode].exposureIn : MODES[mode].exposure);
+  mirrorBoost.value = 0.92 / Math.max(0.2, scene.environmentIntensity);
+}
+/** kamersonde volgen; een nieuwe opname pas als de lampen van de kamer aan zijn (anders blijft ze donker) */
+function updateEnvironment(force = false, dt = 0) {
+  const z = nav === 'wandel' || SHOT ? zoneAt(camera.position) : null;
+  const id = z && !z.exterior && probes.probes.has(z.id) ? z.id : null;
+  if (force) {
+    lights.settle(camera.position, z);
+    return applyEnvironment(id);
+  }
+  if (id === envZone) return;
+  if (!id || probes.fresh(id, mode)) return applyEnvironment(id);
+  envWait += dt;
+  if (envWait > 0.6) applyEnvironment(id);
 }
 
 function setMode(m: Mode) {
@@ -319,10 +403,17 @@ async function goToRoom(id: string, fromTour = false) {
   floorView = r.floor;
   setSection(null);
   controls.autoRotate = false;
+  setFov(r.hotspot.fov ?? 45);
   await goTo(new THREE.Vector3(...r.hotspot.pos), new THREE.Vector3(...r.hotspot.target), true);
+}
+function setFov(f: number) {
+  if (camera.fov === f) return;
+  camera.fov = f;
+  camera.updateProjectionMatrix();
 }
 
 function exteriorView() {
+  setFov(45);
   nav = 'orbit';
   floorView = 'buiten';
   setSection(null);
@@ -332,6 +423,7 @@ function exteriorView() {
 }
 
 function sectionView(f: FloorId) {
+  setFov(45);
   nav = 'doorsnede';
   floorView = f;
   walker.enabled = false;
@@ -398,6 +490,7 @@ async function useLift(to: 'RDC' | 'R2' | 'R1') {
   await goTo(pos, pos.clone().add(new THREE.Vector3(0, -0.1, 3)), true, true);
 }
 
+let tourHold = 8;
 function setTour(on: boolean) {
   tourOn = on;
   if (!on) {
@@ -415,7 +508,7 @@ function stepTour(dt: number) {
   if (!tourOn || tourIndex === null || tween) return;
   tourT += dt;
   walker.yaw += dt * 0.06;
-  if (tourT > 8) {
+  if (tourT > tourHold) {
     tourT = 0;
     tourIndex++;
     if (tourIndex >= uiData.tour.length) {
@@ -447,14 +540,15 @@ window.addEventListener('resize', resize);
 
 let frames = 0, fps = 60, fpsAcc = 0, fpsN = 0, uiAcc = 0;
 const timer = new THREE.Timer();
+let fixedDt: number | null = null;
 function loop(ts?: number) {
   timer.update(ts);
-  const dt = Math.min(timer.getDelta(), 0.1);
+  const dt = fixedDt ?? Math.min(timer.getDelta(), 0.1);
   if (tween) stepTween(dt);
   else if (nav === 'wandel' && walker.enabled) walker.update(dt);
   else controls.update(dt);
   stepTour(dt);
-  updateEnvironment();
+  updateEnvironment(false, dt);
   const z = zoneAt(camera.position);
   if (nav === 'wandel' && z && z.type !== 'trap' && roomById.get(z.id)?.listed) lastRoom = z.id;
   lights.update(camera.position, nav === 'wandel' || SHOT ? z : null, dt);
@@ -490,7 +584,7 @@ function loop(ts?: number) {
     };
     ui.update(s);
   }
-  requestAnimationFrame(loop);
+  if (!VID) requestAnimationFrame(loop);
 }
 
 // ---------------------------------------------------------------- API voor schermafdrukken en tests
@@ -506,12 +600,11 @@ const api = {
     camera.fov = fov;
     camera.updateProjectionMatrix();
     controls.update();
-    envZone = '__x';
     const z = zoneAt(camera.position);
     const id = z && !z.exterior && probes.probes.has(z.id) ? z.id : null;
-    scene.environment = id ? probes.capture(id, mode) ?? atmo.skyEnv : atmo.skyEnv;
-    scene.environmentIntensity = id ? 1 : MODES[mode].envIntensity;
+    // eerst de lampen van deze plek aan, dan pas de sonde opnemen
     lights.settle(camera.position, z);
+    applyEnvironment(id);
     lights.setOutsideGlow(!z && mode !== 'dag' ? (mode === 'nacht' ? 1 : 0.6) : 0);
   },
   frames: () => frames,
@@ -527,14 +620,17 @@ const api = {
   },
   section: (f: FloorId | null) => setSection(f),
   zone: () => zoneAt(camera.position)?.id ?? null,
+  probe: () => ({ env: envZone, pos: envZone ? probes.probes.get(envZone)?.pos.toArray() : null, fresh: envZone ? probes.fresh(envZone, mode) : null }),
   rooms: () => uiData.rooms.map((r) => ({ id: r.id, floor: r.floor, listed: r.listed, hotspot: r.hotspot })),
   goToRoom: (id: string) => goToRoom(id),
   /** tweede standpunt in een kamer: zo ver mogelijk van het eerste */
   altView(id: string) {
     const r = roomById.get(id);
     if (!r) return null;
-    const v = pickView(id, [r.hotspot.pos[0], r.hotspot.pos[2]]);
+    const o = OVERRIDE[id]?.alt ?? smallAlt.get(id);
+    const v = o ? { pos: o.pos as [number, number, number], target: o.target as [number, number, number] } : pickView(id, [r.hotspot.pos[0], r.hotspot.pos[2]]);
     if (!v) return null;
+    setFov(smallAlt.get(id)?.fov ?? 45);
     walker.placeEye(new THREE.Vector3(...v.pos), new THREE.Vector3(...v.target));
     walker.enabled = true;
     nav = 'wandel';
@@ -551,6 +647,36 @@ const api = {
   testStairs: () => testStairs(walker, spec),
   testDoors: () => testDoors(walker, built.ctx),
   state: () => ({ nav, floorView, lastRoom, tourIndex, fps, photo, started }),
+  /** videomodus: n beelden verder met een vaste tijdstap */
+  step(dt: number, n = 1) {
+    fixedDt = dt;
+    for (let i = 0; i < n; i++) loop();
+    fixedDt = null;
+    return frames;
+  },
+  tour: (on: boolean, hold?: number) => {
+    if (hold) tourHold = hold;
+    setTour(on);
+  },
+  tourInfo: () => uiData.tour.map((t) => t.roomId),
+  orbit(on: boolean, speed = 0.35) {
+    controls.autoRotate = on;
+    controls.autoRotateSpeed = speed;
+  },
+  exterior: () => exteriorView(),
+  /** fijnregeling van belichting tijdens de kwaliteitscontrole */
+  tune(o: { exposure?: number; env?: number; envInside?: number; bloom?: number; lamps?: number; tm?: number; hemi?: number }) {
+    if (o.lamps !== undefined) lights.scale = o.lamps;
+    if (o.tm !== undefined) R.tone.mode = o.tm;
+    if (o.hemi !== undefined) { HEMI_IN[mode] = o.hemi; probes.invalidate(); }
+    const d = MODES[mode];
+    if (o.exposure !== undefined) d.exposureIn = o.exposure;
+    if (o.env !== undefined) d.envIntensity = o.env;
+    if (o.envInside !== undefined) d.envInside = o.envInside;
+    if (o.bloom !== undefined) R.bloom.intensity = o.bloom;
+    updateEnvironment(true);
+    return { exposure: d.exposureIn, env: d.envIntensity, envInside: d.envInside, bloom: R.bloom.intensity, lamps: lights.scale };
+  },
 };
 (window as any).__api = api;
 

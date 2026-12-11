@@ -1,0 +1,12 @@
+[
+  {"name":"buiten-1-zuidwest-dag","mode":"dag","pos":[-24,9,26],"target":[-1,3.5,0],"fov":45},
+  {"name":"buiten-2-zuidoost-dag","pos":[20,8,25],"target":[1,3.5,0],"fov":45},
+  {"name":"buiten-3-noordoost-dag","pos":[8,10,-28],"target":[0,4,-2],"fov":45},
+  {"name":"buiten-4-noordwest-dag","pos":[-27,9,-12],"target":[0,4,0],"fov":45},
+  {"name":"buiten-5-zuidwest-nacht","mode":"nacht","pos":[-24,9,26],"target":[-1,3.5,0],"fov":45},
+  {"name":"buiten-6-zuidoost-nacht","pos":[20,8,25],"target":[1,3.5,0],"fov":45},
+  {"name":"buiten-7-noordoost-nacht","pos":[8,10,-28],"target":[0,4,-2],"fov":45},
+  {"name":"buiten-8-noordwest-nacht","pos":[-27,9,-12],"target":[0,4,0],"fov":45},
+  {"name":"buiten-9-terras-schemering","mode":"schemering","pos":[3,3.2,16],"target":[2,3.5,3],"fov":55},
+  {"name":"buiten-10-voordeur-schemering","pos":[1.5,2.2,-14],"target":[2,2.4,-5],"fov":55}
+]

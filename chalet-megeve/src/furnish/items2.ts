@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import type { Kit } from './kit';
 import { flames, waterMaterial } from './fx';
 
-const WARM = '#ffc78a';
+const WARM = '#ffd8ae';
 
 // ------------------------------------------------------------------ keuken
 export interface RunP { w: number; d?: number; h?: number; front?: string; top?: string; sinkAt?: number; hobAt?: number; uppers?: 'shelves' | 'cabinets' | 'none'; upperFront?: string; ceil?: number; tall?: 'left' | 'right' | 'both'; tallW?: number; steel?: boolean }
@@ -579,14 +579,33 @@ export function lockers(k: Kit, p: { w: number; d?: number; h?: number }) {
 export function coatHooks(k: Kit, p: { w: number; n?: number; seed?: number }) {
   const n = p.n ?? Math.floor(p.w / 0.3);
   k.box('wood-old', p.w, 0.12, 0.03, 0, 1.75, 0.015, { r: 0.006 });
-  const C = ['#2f3d4a', '#8a3a2a', '#d9d2c4', '#3a3a3a', '#5a6a5a', '#c9a46a'];
+  const C = ['#26313d', '#6e3524', '#2e2e2e', '#cfc6b6', '#46553f', '#7a5a3a'];
   for (let i = 0; i < n; i++) {
     const x = -p.w / 2 + (p.w / n) * (i + 0.5);
     k.tube('bronze', [[x, 1.75, 0.03], [x, 1.78, 0.1]], 0.008, { seg: 5 });
+    const kind = (i + (p.seed ?? 0)) % 4;
     if (i % 3 !== 1) {
+      // jas of parka: rechte schouders, losse mouwen langs het lijf, licht uitlopende zoom
       const c = C[(i + (p.seed ?? 0)) % C.length];
-      k.cushion('fab-wool', 0.42, 0.75, 0.16, x, 1.36, 0.12, { puff: 0.3, tint: c, r: 0.06 });
-      k.box('fab-wool', 0.12, 0.55, 0.12, x - 0.22, 1.36, 0.12, { r: 0.05, tint: c });
+      const L = kind === 0 ? 0.66 : 0.88, hw = kind === 0 ? 0.19 : 0.175;
+      const zc = i % 2 ? 0.14 : 0.1;
+      const sh: [number, number][] = [
+        [-0.05, -0.02], [-0.11, -0.045], [-hw, -0.09], [-hw - 0.004, -0.22], [-hw - 0.012, -L * 0.6], [-hw - 0.03, -L],
+        [hw + 0.03, -L], [hw + 0.012, -L * 0.6], [hw + 0.004, -0.22], [hw, -0.09], [0.11, -0.045], [0.05, -0.02],
+      ];
+      k.extrude('fab-wool', sh, 0.12, x, 1.76, zc, { bevel: 0.03, tint: c });
+      for (const sx of [-1, 1]) k.tube('fab-wool', [[x + sx * (hw - 0.02), 1.67, zc + 0.04], [x + sx * (hw + 0.005), 1.4, zc + 0.065], [x + sx * (hw - 0.01), 1.76 - L * 0.66, zc + 0.07]], 0.048, { tint: c, smooth: true, seg: 10 });
+      // kraag en sluiting
+      k.box('fab-wool', 0.15, 0.07, 0.04, x, 1.7, zc + 0.065, { r: 0.015, tint: c });
+      k.box('leather-cognac', 0.012, L - 0.14, 0.005, x, 1.69 - (L - 0.14) / 2, zc + 0.068);
+    } else if (kind % 2 === 0) {
+      // vilten hoed en een lange sjaal over de haak
+      k.push(x, 1.7, 0.1, 0, Math.PI / 2 - 0.25);
+      k.cyl('fab-wool', 0.17, 0.17, 0.012, 0, 0, 0, { seg: 28, tint: '#4a3b30' });
+      k.cyl('fab-wool', 0.085, 0.095, 0.11, 0, 0.06, 0, { seg: 20, tint: '#4a3b30' });
+      k.cyl('leather-cognac', 0.097, 0.097, 0.025, 0, 0.02, 0, { seg: 20 });
+      k.pop();
+      for (const [dx, len] of [[-0.05, 0.62], [0.045, 0.5]] as const) k.box('fab-wool', 0.13, len, 0.016, x + dx, 1.77 - len / 2, 0.05, { r: 0.006, tint: '#b9452f' });
     }
   }
 }

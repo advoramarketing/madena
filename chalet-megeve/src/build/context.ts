@@ -78,6 +78,24 @@ export class Ctx {
     }
     for (const o of this.openings) o.outSign = this.computeOutSign(o);
     this.clearStairWells();
+    this.addMissingWalls();
+  }
+
+  /** muren die de planlezing in het trapgat legde en daardoor wegvallen, op hun juiste plaats teruggezet */
+  private addMissingWalls() {
+    const extra: (WallPiece & { floor: Floor['id'] })[] = [
+      // oostwand van het gasten-wc op R+2, langs het trapgat (op het plan een lijn midden in de trap)
+      { floor: 'R2', zone: 'R2-Wc_invités_étage', base: 6.31, top: 'dak-rechts', poly: [[0.06, -3.62], [0.16, -3.62], [0.17, -5.32], [0.07, -5.32]], holes: [] },
+    ];
+    for (const p of extra) {
+      const px = p as PieceX;
+      px.bb = bboxOf(p.poly);
+      px.roof = typeof p.top === 'string' ? this.roofs.get(p.top) ?? null : null;
+      const roof = px.roof;
+      px.topAt = roof ? (x, z) => this.roofInner(roof, x, z) + 0.2 : () => p.top as number;
+      px.zoneRef = this.zoneById.get(p.zone);
+      this.pieces.push(px);
+    }
   }
 
   /** stukjes muur die in een trapgat uitsteken (naden in de planlezing) wegsnijden: de treden lopen er vrij door */

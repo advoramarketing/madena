@@ -81,10 +81,35 @@ export function matVC(key: string): THREE.Material {
     m = base.clone();
     (m as THREE.MeshStandardMaterial).vertexColors = true;
     m.name = key + '+vc';
+    // glans van stof (sheen) mee laten kleuren met de tint, anders ogen donkere stoffen grijs en flets
+    const pm = m as THREE.MeshPhysicalMaterial;
+    if (pm.isMeshPhysicalMaterial && pm.sheen > 0 && !pm.onBeforeCompile.toString().includes('sheenColor')) {
+      pm.onBeforeCompile = (sh) => {
+        sh.fragmentShader = sh.fragmentShader.replace(
+          '#include <lights_physical_fragment>',
+          '#include <lights_physical_fragment>\n#ifdef USE_SHEEN\n  material.sheenColor *= vColor.rgb;\n#endif',
+        );
+      };
+      pm.customProgramCacheKey = () => 'sheen-vc';
+    }
+    // spiegels: de omgeving binnen wordt gedempt (anders ogen kamers vlak), een spiegel moet ze wel volledig tonen
+    if (key === 'mirror') {
+      const sm = m as THREE.MeshStandardMaterial;
+      sm.onBeforeCompile = (sh) => {
+        sh.uniforms.uMirror = mirrorBoost;
+        sh.fragmentShader = 'uniform float uMirror;\n' + sh.fragmentShader.replace(
+          '#include <lights_fragment_maps>',
+          '#include <lights_fragment_maps>\n#if defined( RE_IndirectSpecular )\n  radiance *= uMirror;\n#endif',
+        );
+      };
+      sm.customProgramCacheKey = () => 'mirror-boost';
+    }
     vcCache.set(key, m);
   }
   return m;
 }
+/** versterking van de weerspiegeling in spiegels (1 / omgevingssterkte) */
+export const mirrorBoost = { value: 1 };
 export function allVCMats() {
   return [...vcCache.values()];
 }

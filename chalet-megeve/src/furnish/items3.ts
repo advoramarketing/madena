@@ -4,7 +4,7 @@
 // Zelfde conventies als items.ts: voorkant naar +z, achterkant tegen de muur op z = 0 waar vermeld.
 import type { Kit } from './kit';
 
-const WARM = '#ffc78a';
+const WARM = '#ffd8ae';
 const LED = '#ffcf8f';
 
 function rnd(seed: number) {
@@ -254,15 +254,29 @@ export function shellStool(k: Kit, p: { h?: number; fab?: string; base?: string 
 /** cocon-fauteuil: ronde zitting met omarmende rug in bouclé of schapenvacht */
 export function cocoonChair(k: Kit, p: { fab?: string; tint?: string; legs?: string; throw?: boolean } = {}) {
   const fab = p.fab ?? 'fab-boucle';
-  k.cylB(p.legs ?? 'wood-walnut', 0.3, 0.32, 0.12, 0, 0, 0, { seg: 28 });
-  k.push(0, 0.12, 0);
-  k.cushion(fab, 0.8, 0.26, 0.74, 0, 0.13, 0.04, { puff: 0.15, r: 0.12, tint: p.tint });
-  k.torus(fab, 0.36, 0.13, 0, 0.32, 0.02, { rx: Math.PI / 2, arc: Math.PI * 1.2, rz: Math.PI * 0.9, seg: 14, tint: p.tint });
-  k.torus(fab, 0.34, 0.12, 0, 0.5, 0.0, { rx: Math.PI / 2 + 0.25, arc: Math.PI * 1.0, rz: Math.PI, seg: 14, tint: p.tint });
-  k.cushion(fab, 0.62, 0.12, 0.5, 0, 0.3, 0.08, { puff: 0.35, r: 0.05, tint: p.tint });
-  if (p.throw) k.box('sheepskin', 0.4, 0.04, 0.5, 0.05, 0.6, -0.2, { rx: -0.9, r: 0.02 });
+  // lage draaivoet in hout
+  k.cylB(p.legs ?? 'wood-walnut', 0.28, 0.3, 0.1, 0, 0, 0, { seg: 28 });
+  // ronde kuip: een omwentelingsschaal die de zit aan de achterkant en zijkanten omsluit, open naar voren
+  const shell: [number, number][] = [
+    [0.3, 0.1], [0.41, 0.11], [0.45, 0.2], [0.46, 0.4], [0.45, 0.58], [0.42, 0.68], [0.37, 0.7],
+    [0.33, 0.66], [0.34, 0.5], [0.35, 0.32], [0.3, 0.26],
+  ];
+  const arc = Math.PI * 1.3;
+  k.lathe(fab, shell, 0, 0, 0, { phi: arc, phiStart: Math.PI - arc / 2, seg: 32, tint: p.tint });
+  // afgeronde voorranden van de kuip
+  for (const ph of [Math.PI - arc / 2, Math.PI + arc / 2]) {
+    const x = Math.sin(ph) * 0.395, z = Math.cos(ph) * 0.395;
+    k.cylB(fab, 0.058, 0.058, 0.5, x, 0.14, z, { seg: 12, tint: p.tint });
+    k.sphere(fab, 0.058, x, 0.64, z, { seg: 12, tint: p.tint });
+  }
+  // dik zitkussen en een rugkussen
+  k.cylB(fab, 0.36, 0.37, 0.16, 0, 0.24, 0.02, { seg: 30, tint: p.tint });
+  k.sphere(fab, 0.36, 0, 0.4, 0.02, { seg: 24, sy: 0.12, tint: p.tint });
+  k.push(0, 0.58, -0.22, 0, -0.25);
+  k.cushion(fab, 0.5, 0.3, 0.12, 0, 0, 0, { puff: 0.35, r: 0.05, tint: p.tint });
   k.pop();
-  k.collide(0.86, 0.82, 0, 0, 0, 0.8, 'fauteuil');
+  if (p.throw) k.box('sheepskin', 0.42, 0.04, 0.5, 0.1, 0.62, -0.18, { rx: -0.9, r: 0.02 });
+  k.collide(0.92, 0.9, 0, 0, 0, 0.75, 'fauteuil');
 }
 
 /** boomstamtafel: schors rondom, gezaagd blad met jaarringen */
