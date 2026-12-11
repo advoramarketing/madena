@@ -98,6 +98,33 @@
   }
 
   /** toont een ruimte; opts.from is het doorklikpunt waar we naartoe lopen */
+  // adres per ruimte: enkel letters, cijfers en koppeltekens, bv. #r2-salon-reception of #r2-cuisine-beeld2
+  const slugOf = (id) => id.replace(/\+/g, 'plus').replace(/_-$/, '_min').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^A-Za-z0-9]+/g, '-').replace(/^-+|-+$/g, '').toLowerCase();
+  const bySlug = new Map(rooms.map((r) => [slugOf(r.id), r.id]));
+  function readHash() {
+    let h = location.hash.slice(1);
+    try { h = decodeURIComponent(h); } catch (e) { /* laat staan */ }
+    const m = /^(.*)-beeld(\d+)$/.exec(h);
+    const id = bySlug.get((m ? m[1] : h).toLowerCase()) || (byId.has(h.split('/')[0]) ? h.split('/')[0] : null);
+    if (!id) return null;
+    const n = m ? +m[2] - 1 : +h.split('/')[1] || 0;
+    return { room: id, view: Math.min(Math.max(0, n), byId.get(id).views.length - 1) };
+  }
+  function writeHash() {
+    if (touring || app.classList.contains('is-intro') || !state.room) return;
+    const h = slugOf(state.room) + (state.view ? '-beeld' + (state.view + 1) : '');
+    if (location.hash.slice(1) === h) return;
+    try { location.hash = h; } catch (e) { /* adres is bijzaak */ }
+  }
+  window.addEventListener('hashchange', () => {
+    const t = readHash();
+    if (!t || (t.room === state.room && t.view === state.view)) return;
+    if (touring) stopTour();
+    app.classList.remove('is-intro');
+    go(t.room, t.view);
+  });
+
   async function go(roomId, viewIdx = 0, opts = {}) {
     const room = byId.get(roomId);
     if (!room) return;
@@ -126,7 +153,7 @@
     if (!sameRoom || opts.text) renderInfo(room, opts.text);
     renderViews(room);
     syncPanel();
-    if (!touring) history.replaceState(null, '', '#' + encodeURIComponent(room.id) + (state.view ? '/' + state.view : ''));
+    writeHash();
     setTimeout(() => {
       if (out.video) { out.video.pause(); out.video.classList.remove('on'); out.video.removeAttribute('src'); }
       out.walk = null; busy = false;
@@ -334,8 +361,8 @@
   layout();
   requestAnimationFrame(frame);
   $('#introNote').textContent = `${rooms.filter((r) => r.floor !== 'buiten').length} ruimtes · ${rooms.reduce((n, r) => n + r.views.length, 0)} beelden · sfeerbeelden op basis van het plan`;
-  const hash = decodeURIComponent(location.hash.slice(1)).split('/');
-  if (byId.has(hash[0])) { app.classList.remove('is-intro'); go(hash[0], +hash[1] || 0); }
+  const first = readHash();
+  if (first) { app.classList.remove('is-intro'); go(first.room, first.view); }
   else go(T.start);
   window.__tour = { go, state: () => state, startTour, stopTour, rooms };
 })();

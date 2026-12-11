@@ -48,7 +48,7 @@ Elk punt is pas afgevinkt na een visuele of geautomatiseerde controle in deze bo
 - [x] Alle 55 beelden een voor een bekeken op overzichtsbladen. Twee afgekeurd en opnieuw gemaakt (wellness a, badkamer 3 a).
 - [x] Geen enkel beeld uit het oude 3D-model in de wandeling: intro, miniaturen en alle standpunten zijn fotorealistische renders.
 - [x] Volledige controle in de browser (headless Chromium): 40 ruimtes, 55 beelden en 55 miniaturen laden op de juiste grootte, 88 verbindingen en 49 klikpunten verwijzen naar bestaande ruimtes, 20 haltes in de rondleiding, geen onbereikbare ruimtes.
-- [x] Met de pijltjestoets door alle 40 ruimtes en terug bij de start, tweede standpunt met pijl omhoog, klik op de plattegrond, klik in de ruimtelijst, adres met `#ruimte`. Geen fouten in de console.
+- [x] Met de pijltjestoets door alle 40 ruimtes en terug bij de start, tweede standpunt met pijl omhoog, klik op de plattegrond, klik in de ruimtelijst, deelbaar adres per ruimte (bv. `#r2-salon-reception`), terug met de browserknop. Geen fouten in de console.
 - [x] Klikpunten nagekeken op 7 controlebladen met raster (`build.py --debug`): elk punt staat op de deur, doorgang of trap waar het naartoe leidt.
 - [x] Desktop (1440 x 900) en mobiel (iPhone 13-emulatie) op schermafdrukken bekeken: intro, ruimte met klikpunten, plattegrond, rondleiding.
 - [x] Geen lange streepjes in de teksten: de bouwstap controleert dit en stopt bij een treffer.
