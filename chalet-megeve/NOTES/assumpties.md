@@ -5,8 +5,8 @@ Elke keuze die niet rechtstreeks uit de plannen volgt, staat hier. De plannen zi
 ## Project en werkwijze
 
 - **Projectmap.** De repository bevat een ander project (een Next.js-website). Het chalet staat volledig in de submap `chalet-megeve/`, zodat niets van de bestaande site verandert.
-- **Geen externe opslag.** Het plan en de afgeleide gegevens blijven in de repository. Er is niets naar externe diensten gestuurd.
-- **Geen beschermde beelden of modellen.** Alle meubels, materialen en texturen zijn procedureel gemaakt. Referenties staan als tekstbronnen in de design bible.
+- **Externe diensten.** Het plan-PDF blijft lokaal en is nergens naartoe gestuurd. Voor de fotorealistische wandeling zijn, op vraag van de opdrachtgever, enkel eigen voorbeelden uit het 3D-model (zonder adres of persoonsgegevens) naar Higgsfield gestuurd, via het account van de opdrachtgever. Dat was nodig voor de opdracht. Die voorbeelden staan ook in `export/bron/` in de repository.
+- **Geen beschermde beelden of modellen.** In het 3D-model zijn alle meubels, materialen en texturen procedureel gemaakt. De fotorealistische beelden zijn gegenereerd uit eigen voorbeelden, zonder foto's van derden als invoer. Referenties staan als tekstbronnen in de design bible.
 
 ## Plannen en geometrie
 
@@ -77,6 +77,16 @@ Elke keuze die niet rechtstreeks uit de plannen volgt, staat hier. De plannen zi
 - Een glanzend vlak vlak bij een lamp gaf soms een piek boven het bereik van de beeldbuffer. Dat maakte het hele beeld zwart. Elke shader begrenst nu zijn uitvoer.
 - Kleine ruimtes (WC's, bergingen) toont de rondleiding eerst van net buiten de deur, door de opening, zoals een vastgoedfoto. Het tweede beeld staat binnen.
 - Marmer en onyx zijn procedureel: lange, vloeiende aders die komen en gaan, geen foto's.
+
+## Fotorealistische wandeling
+
+- De beelden zijn sfeerbeelden: een interpretatie door een beeldmodel, geen exacte weergave. Standpunt, kamervorm, ramen, deuren en meubelopstelling volgen het 3D-model en dus het plan. Afwerking, decoratie, stoffen, kunst, planten en het uitzicht door de ramen zijn door het beeldmodel ingevuld en kunnen van beeld tot beeld licht verschillen, ook tussen twee standpunten van dezelfde ruimte.
+- Elk beeld is nagekeken op grove fouten (verzonnen of verdwenen ramen en deuren, verkeerde ruimte achter een opening). Twee beelden zijn daarom opnieuw gemaakt: wellness (er stond een sauna in de doorgang naar de inkom) en badkamer 3 (een zwart schuin paneel in de douche).
+- De wandeling toont vaste standpunten, geen vrije beweging: 40 ruimtes, waarvan 13 met twee of meer standpunten. De overgang tussen beelden is een zachte overvloeier met een lichte camerabeweging.
+- Klikpunten: 49 in totaal. Ze zijn berekend uit de deurposities in het 3D-model en daarna met de hand nagekeken en bijgestuurd op controlebladen. Waar een deur niet in beeld is, bereik je de ruimte via de pijlen, de plattegrond of de ruimtelijst. Elke ruimte is bereikbaar.
+- Enkele verbindingen zijn bij benadering geplaatst: van buiten naar terras en voordeur, en de trap tussen de verdiepingen (het punt staat op de trap of de doorgang die in beeld is).
+- Kleine ruimtes zonder eigen bruikbaar standpunt in het 3D-model kregen een enkel beeld.
+- Bewegende beelden (korte filmpjes per ruimte) zijn niet gemaakt: dat kost merkbaar meer credits en is aan de opdrachtgever om te beslissen.
 
 ## Te bevestigen door de opdrachtgever
 

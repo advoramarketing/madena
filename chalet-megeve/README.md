@@ -1,8 +1,34 @@
-# Chalet Megève: interactieve 3D-wandeling
+# Chalet Megève: fotorealistische wandeling en 3D-model
+
+Dit project bevat twee versies van hetzelfde chalet:
+
+1. **De fotorealistische wandeling** in `tour/`: 55 fotorealistische beelden van alle 40 ruimtes en de buitenkant. Je klikt van kamer naar kamer, met plattegrond en een begeleide rondleiding. Dit is de versie voor de klant.
+2. **Het 3D-model** in `src/`: de technische basis, opgebouwd uit de plannen. Hieruit komen de camerastandpunten en de indeling van elk beeld.
+
+## Fotorealistische wandeling (`tour/`)
+
+`tour/` is een statische site zonder bouwstap: zet de map op eender welke webserver, of test lokaal met `python3 -m http.server` in `tour/`.
+
+| Actie | Desktop | Mobiel |
+| --- | --- | --- |
+| Naar een andere ruimte | klik op een punt in het beeld, of pijl links en rechts | tik op een punt, of de pijlen onderaan |
+| Ander standpunt in dezelfde ruimte | miniaturen onderaan, of pijl omhoog en omlaag | miniaturen onderaan |
+| Plattegrond en ruimtelijst | knop Plattegrond | knop Plattegrond |
+| Begeleide rondleiding (20 haltes) | knop Rondleiding | knop Rondleiding |
+
+Hoe de beelden gemaakt zijn:
+
+1. `tools/shots/` rendert per ruimte een of twee voorbeelden uit het 3D-model (16:9), in `export/bron/`. Zo kloppen camerastandpunt, kamervorm, ramen, deuren en meubelopstelling met het plan.
+2. Elk voorbeeld gaat als referentie naar een beeldmodel (Higgsfield, Nano Banana 3, 2K), met een vaste opdracht: zelfde standpunt en indeling, maar met echte materialen, echt licht en fijn afgewerkte meubels. De opdracht staat in `NOTES/assets.md`.
+3. `python3 tools/tour/build.py <map met de PNG-renders>` zet de beelden om naar `tour/img` en `tour/thumb`, berekent de klikpunten uit de deurposities (`tools/tour/meta.json`, met handmatige correcties in `tools/tour/hotspots.json`), tekent de plattegronden uit `data/chalet.json` en schrijft `tour/data.js`. Met `--debug <map>` komen er controlebladen met raster en klikpunten.
+
+De teksten, de volgorde en de rondleiding staan bovenaan in `tools/tour/build.py`.
+
+## 3D-model
 
 Een volledig ingericht 3D-model van het chalet "St Paul" in Megève (APD 2, plannen van 26-09-24), opgebouwd uit de plannen in `plan/`. Je wandelt door alle ruimtes, neemt de trappen of de lift, bekijkt elke verdieping in doorsnede en schakelt tussen dag, schemering en nacht. Stijl: warm, luxueus alpien (verweerd hout, natuursteen, onyx, bouclé, schapenvacht, veel indirect LED-licht).
 
-## Starten
+### Starten
 
 ```bash
 npm install
@@ -15,7 +41,7 @@ npm run preview    # dient dist/ op http://localhost:5181
 
 URL-opties: `?q=laag|midden|hoog` (beeldkwaliteit), `?shot=1` (zonder interface, voor schermafdrukken), `?vid=1` (beeld per beeld, voor de video).
 
-## Bediening
+### Bediening
 
 | Actie | Desktop | Mobiel |
 | --- | --- | --- |
@@ -43,6 +69,9 @@ src/ui/                 interface: intro, ruimtelijst, minimap, verdiepingen, li
 tools/analysis/         plananalyse (Python, PyMuPDF)
 tools/shots/            schermafdrukken per kamer, vaste camerapunten, video
 tools/debug/            tests zonder browser (trappen, deuren, inrichting)
+tools/tour/             bouwt de fotorealistische wandeling (build.py, meta.json, hotspots.json)
+tour/                   de fotorealistische wandeling (statische site)
+export/bron/            voorbeelden uit het 3D-model, de basis voor de fotorealistische beelden
 NOTES/                  design bible, plananalyse, assumpties, ruimtefiches, referenties, assets, checklist
 export/stills/          stilstaande beelden
 export/rondleiding.mp4  videorondleiding
