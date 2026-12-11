@@ -58,11 +58,32 @@
       L.tx = x; L.ty = y; L.s = s;
       L.stage.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) scale(${s.toFixed(5)})`;
     }
+    if (++cullTick % 12 === 0) cullHots();
     if (touring) {
       const k = Math.min(1, (now - tourStart) / TOUR_HOLD);
       $('#tourbar i').style.width = ((tourIdx + k) / T.route.length) * 100 + '%';
     }
     requestAnimationFrame(frame);
+  }
+
+  // een klikpunt dat onder de titel, de tekst, de miniaturen of een pijl valt, verdwijnt: die ruimte staat ook bij de knoppen onder de tekst
+  let cullTick = 0;
+  function cullHots() {
+    const L = layers[cur];
+    if (!L || !L.hots.children.length || L.walk || L.arrive || touring) return;
+    const zones = [];
+    for (const sel of ['#infoFloor', '#infoTitle', '#infoText', '#infoLinks', '#views', '#btnPrev', '#btnNext']) {
+      const e = $(sel);
+      const r = e && e.getBoundingClientRect();
+      if (r && r.width && r.height) zones.push(r);
+    }
+    const v = viewer.getBoundingClientRect(), pad = 24;
+    for (const b of L.hots.children) {
+      const x = v.left + L.tx + (parseFloat(b.style.left) / 100) * dw * L.s;
+      const y = v.top + L.ty + (parseFloat(b.style.top) / 100) * dh * L.s;
+      const hit = zones.some((r) => x > r.left - pad && x < r.right + pad && y > r.top - pad && y < r.bottom + pad);
+      if (b.classList.contains('under') !== hit) { b.classList.toggle('under', hit); b.tabIndex = hit ? -1 : 0; }
+    }
   }
 
   const preloaded = new Map();
