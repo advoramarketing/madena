@@ -52,5 +52,9 @@ Elk punt is pas afgevinkt na een visuele of geautomatiseerde controle in deze bo
 - [x] Klikpunten nagekeken op 7 controlebladen met raster (`build.py --debug`): elk punt staat op de deur, doorgang of trap waar het naartoe leidt.
 - [x] Desktop (1440 x 900) en mobiel (iPhone 13-emulatie) op schermafdrukken bekeken: intro, ruimte met klikpunten, plattegrond, rondleiding.
 - [x] Geen lange streepjes in de teksten: de bouwstap controleert dit en stopt bij een treffer.
-- [x] Online gezet als private artifact, op dezelfde link als de vorige versie.
+- [x] Online gezet als artifact, op dezelfde link als de vorige versie.
+- [x] Bovenaanzicht per verdieping toegevoegd (3 beelden, 58 in totaal). De drie renders bekeken naast hun bron uit het 3D-model: indeling en ruimtes komen overeen. De 37 klikpunten nagekeken op controlebladen: elk punt ligt in de juiste ruimte.
+- [x] Volledige controle herhaald met de bovenaanzichten: 43 pagina's (40 ruimtes en 3 bovenaanzichten), 58 beelden, 134 verbindingen, 86 klikpunten, 23 haltes, geen onbereikbare ruimtes, met de pijltjestoets door alle 43 en terug bij de start. Geen fouten in de console.
+- [x] Bovenaanzichten getest op 1200 x 610, 1440 x 900 en telefoon (390 x 664 en 390 x 844): alle klikpunten zichtbaar, geen overlap met titel of knoppen.
+- [x] Liggend beeld op telefoon getest (iPhone 13-emulatie): startscherm, starten, knop Bovenaanzicht, tik op een ruimte, plattegrond en ruimtelijst, omschakelen naar staand en terug. Geen scrollen van de pagina, geen fouten. Niet getest op een echt toestel.
 - [ ] Bewegende beelden per ruimte: bewust niet gemaakt, wacht op een beslissing van de opdrachtgever.

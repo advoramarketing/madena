@@ -1,29 +1,203 @@
 {
-  "buiten-5": {"X-terras": [0.63, 0.58], "X-voordeur": [0.29, 0.7]},
-  "buiten-1": {"X-terras": [0.66, 0.6]},
-  "buiten-2": {"X-terras": [0.5, 0.66]},
-  "buiten-3": {"X-voordeur": [0.47, 0.65]},
-  "buiten-10": {"RDC-Entrée": [0.51, 0.63]},
-  "buiten-9": {"RDC-Salle_de_sport": [0.56, 0.48], "RDC-Espace_wellness": [0.88, 0.5]},
-  "RDC-Entr_e_b": {"R1-Dgt_3": [0.37, 0.42]},
-  "RDC-Espace_wellness_a": {"X-terras": [0.31, 0.44]},
-  "RDC-Espace_wellness_b": {"X-terras": [0.88, 0.52]},
-  "RDC-Salle_de_sport_a": {"X-terras": [0.55, 0.6]},
-  "RDC-Salle_de_sport_b": {"RDC-Entrée": [0.82, 0.56]},
-  "RDC-Dgt_1_a": {"RDC-Entrée": [0.5, 0.42]},
-  "RDC-WC_invit_s_rdc_a": {"RDC-Dgt_1": null},
-  "RDC-Local_Technique_a": {"RDC-Espace_wellness": null},
-  "R1-Chambre_5_master_b": {"R1-Sdb_5": [0.27, 0.56], "R1-WC_5": [0.38, 0.44]},
-  "R1-WC_1_a": {"R1-Chambre_1": [0.85, 0.74]},
-  "R1-WC_3_a": {"R1-Chambre_3": null},
-  "R1-Dgt_2_b": {"R1-Chambre_2": [0.5, 0.42], "R1-Dgt_3": [0.8, 0.52]},
-  "R1-Dgt_3_b": {"R2-Salon_réception": [0.22, 0.3], "RDC-Entrée": [0.14, 0.82]},
-  "R2-Salon_r_ception_a": {"R2-Salle_à_manger": [0.1, 0.58], "R2-Circulation": [0.44, 0.47], "R1-Dgt_3": [0.34, 0.46]},
-  "R2-Salle___manger_a": {"R2-Salon_réception": [0.86, 0.62], "R2-Circulation": [0.5, 0.5]},
-  "R2-Cuisine_b": {"R2-Coin_biblio": [0.39, 0.52]},
-  "R2-Coin_biblio_a": {"R2-Cuisine": [0.66, 0.5]},
-  "R2-Coin_biblio_b": {"R2-Cuisine": [0.08, 0.72]},
-  "R2-Logia_a": {"R2-Circulation": [0.19, 0.55]},
-  "R2-Circulation_a": {"R2-Coin_biblio": [0.36, 0.5], "R2-Logia": [0.93, 0.6]},
-  "R2-Wc_invit_s__tage_a": {"R2-Circulation": [0.92, 0.74]}
+ "buiten-5": {
+  "X-terras": [
+   0.63,
+   0.58
+  ],
+  "X-voordeur": [
+   0.29,
+   0.7
+  ]
+ },
+ "buiten-1": {
+  "X-terras": [
+   0.66,
+   0.6
+  ]
+ },
+ "buiten-2": {
+  "X-terras": [
+   0.5,
+   0.66
+  ]
+ },
+ "buiten-3": {
+  "X-voordeur": [
+   0.47,
+   0.65
+  ]
+ },
+ "buiten-10": {
+  "RDC-Entrée": [
+   0.51,
+   0.63
+  ]
+ },
+ "buiten-9": {
+  "RDC-Salle_de_sport": [
+   0.56,
+   0.48
+  ],
+  "RDC-Espace_wellness": [
+   0.88,
+   0.5
+  ]
+ },
+ "RDC-Entr_e_b": {
+  "R1-Dgt_3": [
+   0.37,
+   0.42
+  ]
+ },
+ "RDC-Espace_wellness_a": {
+  "X-terras": [
+   0.31,
+   0.44
+  ]
+ },
+ "RDC-Espace_wellness_b": {
+  "X-terras": [
+   0.88,
+   0.52
+  ]
+ },
+ "RDC-Salle_de_sport_a": {
+  "X-terras": [
+   0.55,
+   0.6
+  ]
+ },
+ "RDC-Salle_de_sport_b": {
+  "RDC-Entrée": [
+   0.82,
+   0.56
+  ]
+ },
+ "RDC-Dgt_1_a": {
+  "RDC-Entrée": [
+   0.5,
+   0.42
+  ]
+ },
+ "RDC-WC_invit_s_rdc_a": {
+  "RDC-Dgt_1": null
+ },
+ "RDC-Local_Technique_a": {
+  "RDC-Espace_wellness": null
+ },
+ "R1-Chambre_5_master_b": {
+  "R1-Sdb_5": [
+   0.27,
+   0.56
+  ],
+  "R1-WC_5": [
+   0.38,
+   0.44
+  ]
+ },
+ "R1-WC_1_a": {
+  "R1-Chambre_1": [
+   0.85,
+   0.74
+  ]
+ },
+ "R1-WC_3_a": {
+  "R1-Chambre_3": null
+ },
+ "R1-Dgt_2_b": {
+  "R1-Chambre_2": [
+   0.5,
+   0.42
+  ],
+  "R1-Dgt_3": [
+   0.8,
+   0.52
+  ]
+ },
+ "R1-Dgt_3_b": {
+  "R2-Salon_réception": [
+   0.22,
+   0.3
+  ],
+  "RDC-Entrée": [
+   0.14,
+   0.82
+  ]
+ },
+ "R2-Salon_r_ception_a": {
+  "R2-Salle_à_manger": [
+   0.1,
+   0.58
+  ],
+  "R2-Circulation": [
+   0.44,
+   0.47
+  ],
+  "R1-Dgt_3": [
+   0.34,
+   0.46
+  ]
+ },
+ "R2-Salle___manger_a": {
+  "R2-Salon_réception": [
+   0.86,
+   0.62
+  ],
+  "R2-Circulation": [
+   0.5,
+   0.5
+  ]
+ },
+ "R2-Cuisine_b": {
+  "R2-Coin_biblio": [
+   0.39,
+   0.52
+  ]
+ },
+ "R2-Coin_biblio_a": {
+  "R2-Cuisine": [
+   0.66,
+   0.5
+  ]
+ },
+ "R2-Coin_biblio_b": {
+  "R2-Cuisine": [
+   0.08,
+   0.72
+  ]
+ },
+ "R2-Logia_a": {
+  "R2-Circulation": [
+   0.19,
+   0.55
+  ]
+ },
+ "R2-Circulation_a": {
+  "R2-Coin_biblio": [
+   0.36,
+   0.5
+  ],
+  "R2-Logia": [
+   0.93,
+   0.6
+  ]
+ },
+ "R2-Wc_invit_s__tage_a": {
+  "R2-Circulation": [
+   0.92,
+   0.74
+  ]
+ },
+ "boven-RDC": {
+  "RDC-Espace_wellness": [
+   0.61,
+   0.665
+  ]
+ },
+ "boven-R1": {
+  "R1-Chambre_5_master": [
+   0.79,
+   0.645
+  ]
+ }
 }

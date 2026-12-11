@@ -21,7 +21,21 @@
   let touring = false, tourIdx = 0, tourStart = 0, tourTimer = 0;
 
   // ---------------------------------------------------------------- beeldopbouw
+  // Een staande telefoon toont van een liggend beeld maar een kwart van de breedte. Daarom draait de hele wandeling
+  // daar een kwartslag: je kantelt het toestel en ziet het volledige beeld. Met de knop kan je terug naar staand.
+  let rotPref = true;
+  const small = () => W < 720 || app.classList.contains('rot');
+  function applyRot() {
+    const w = window.innerWidth, h = window.innerHeight;
+    const phone = w < 620 && w / h < 0.72;
+    const on = phone && rotPref;
+    app.classList.toggle('can-rot', phone);
+    app.classList.toggle('rot', on);
+    app.style.width = on ? h + 'px' : '';
+    app.style.height = on ? w + 'px' : '';
+  }
   function layout() {
+    applyRot();
     W = viewer.clientWidth; H = viewer.clientHeight;
     if (W / H >= AR) { dw = W; dh = W / AR; } else { dh = H; dw = H * AR; }
     for (const L of layers) { L.stage.style.width = dw + 'px'; L.stage.style.height = dh + 'px'; }
@@ -33,7 +47,7 @@
       if (!L.view) continue;
       const age = (now - L.born) / 1000;
       // trage zoom en lichte beweging, zodat het beeld leeft
-      let s = calm ? 1.02 : 1.035 + 0.03 * Math.sin(age / 7 + L.phase);
+      let s = L.view.top ? 1 : calm ? 1.02 : 1.025 + 0.02 * Math.sin(age / 7 + L.phase);
       const slackX = (dw * s - W) / 2, slackY = (dh * s - H) / 2;
       let tx, ty;
       if (L === layers[cur] && !L.walk) {
@@ -70,17 +84,17 @@
   let cullTick = 0;
   function cullHots() {
     const L = layers[cur];
-    if (!L || !L.hots.children.length || L.walk || L.arrive || touring) return;
+    if (!L || !L.hots.children.length || L.walk || L.arrive) return;
     const zones = [];
     for (const sel of ['#infoFloor', '#infoTitle', '#infoText', '#infoLinks', '#views', '#btnPrev', '#btnNext']) {
       const e = $(sel);
       const r = e && e.getBoundingClientRect();
       if (r && r.width && r.height) zones.push(r);
     }
-    const v = viewer.getBoundingClientRect(), pad = 24;
+    const pad = L.view.top ? 12 : 24;
     for (const b of L.hots.children) {
-      const x = v.left + L.tx + (parseFloat(b.style.left) / 100) * dw * L.s;
-      const y = v.top + L.ty + (parseFloat(b.style.top) / 100) * dh * L.s;
+      const d = b.firstElementChild.getBoundingClientRect();
+      const x = d.left + d.width / 2, y = d.top + d.height / 2;
       const hit = zones.some((r) => x > r.left - pad && x < r.right + pad && y > r.top - pad && y < r.bottom + pad);
       if (b.classList.contains('under') !== hit) { b.classList.toggle('under', hit); b.tabIndex = hit ? -1 : 0; }
     }
@@ -106,7 +120,7 @@
       if (!to) continue;
       // naam links van het punt als het punt rechts in beeld staat of als er vlak rechts ervan nog een punt ligt
       const crowded = view.hot.some((g) => g !== h && g.x > h.x && g.x - h.x < 0.24 && Math.abs(g.y - h.y) < 0.08);
-      const b = el('button', 'hot' + (h.x > 0.72 || (crowded && h.x > 0.2) ? ' left' : ''), `<span class="hot-dot"></span><span class="hot-lbl">${to.name}</span>`);
+      const b = el('button', view.top ? 'hot mini' : 'hot' + (h.x > 0.72 || (crowded && h.x > 0.2) ? ' left' : ''), `<span class="hot-dot"></span><span class="hot-lbl">${h.label || to.name}</span>`);
       b.style.left = h.x * 100 + '%'; b.style.top = h.y * 100 + '%';
       b.title = 'Naar ' + to.name;
       b.addEventListener('click', (e) => { e.stopPropagation(); stopTour(); go(h.to, 0, { from: h }); });
@@ -160,7 +174,7 @@
     const now = performance.now();
     const out = layers[cur], inn = layers[1 - cur];
     inn.img.src = view.img;
-    inn.view = view; inn.born = now; inn.phase = Math.random() * 6.28; inn.cx = 0; inn.cy = 0; inn.px = 0; inn.py = 0; inn.walk = null;
+    inn.view = view; inn.born = now; inn.phase = view.top ? 0 : Math.random() * 6.28; inn.cx = 0; inn.cy = 0; inn.px = 0; inn.py = 0; inn.walk = null;
     inn.arrive = { t0: now };
     buildHots(inn, room, view);
     setVideo(inn, view);
@@ -171,6 +185,8 @@
     cur = 1 - cur;
     const sameRoom = state.room === room.id;
     state = { room: room.id, view: room.views.indexOf(view) };
+    app.classList.toggle('is-top', !!view.top);
+    $('#btnTop').classList.toggle('on', !!view.top);
     if (!sameRoom || opts.text) renderInfo(room, opts.text);
     renderViews(room);
     syncPanel();
@@ -200,15 +216,17 @@
     info.classList.add('swap');
     setTimeout(() => {
       const area = room.area ? ' · ' + String(room.area).replace('.', ',') + ' m²' : '';
-      $('#infoFloor').textContent = (floorName.get(room.floor) || '') + area;
+      $('#infoFloor').textContent = room.kicker || (floorName.get(room.floor) || '') + area;
       $('#infoTitle').textContent = room.name;
       $('#infoText').textContent = text || room.text || '';
       const links = $('#infoLinks');
       links.innerHTML = '';
+      if (room.top) links.appendChild(el('span', 'chip chip-here', room.name));
       for (const id of room.links || []) {
         const r = byId.get(id);
         if (!r) continue;
-        const c = el('button', 'chip', r.name);
+        const c = el('button', 'chip', r.top && r.floor === room.floor ? 'Bovenaanzicht' : r.name);
+        c.dataset.to = id;
         c.addEventListener('click', () => { stopTour(); const h = (layers[cur].view.hot || []).find((x) => x.to === id); go(id, 0, h ? { from: h } : {}); });
         links.appendChild(c);
       }
@@ -257,7 +275,7 @@
         path.dataset.id = r.id;
         if (has) {
           const t = document.createElementNS(ns, 'title'); t.textContent = byId.get(r.id).name; path.appendChild(t);
-          path.addEventListener('click', () => { stopTour(); go(r.id); if (W < 720) togglePanel(false); });
+          path.addEventListener('click', () => { stopTour(); go(r.id); if (small()) togglePanel(false); });
         }
         svg.appendChild(path);
       }
@@ -266,10 +284,10 @@
     const list = $('#list');
     list.innerHTML = '';
     for (const r of rooms.filter((x) => x.floor === tab)) {
-      const area = r.area ? String(r.area).replace('.', ',') + ' m²' : (r.views.length > 1 ? r.views.length + ' beelden' : '');
-      const b = el('button', 'item' + (r.id === state.room ? ' on' : ''), `<i style="background-image:url('${r.views[0].thumb}')"></i><span><b>${r.name}</b><small>${area}</small></span>`);
+      const area = r.top ? 'Alle ruimtes van deze verdieping' : r.area ? String(r.area).replace('.', ',') + ' m²' : (r.views.length > 1 ? r.views.length + ' beelden' : '');
+      const b = el('button', 'item' + (r.id === state.room ? ' on' : ''), `<i style="background-image:url('${r.views[0].thumb}')"></i><span><b>${r.top ? 'Bovenaanzicht' : r.name}</b><small>${area}</small></span>`);
       b.dataset.id = r.id;
-      b.addEventListener('click', () => { stopTour(); go(r.id); if (W < 720) togglePanel(false); });
+      b.addEventListener('click', () => { stopTour(); go(r.id); if (small()) togglePanel(false); });
       list.appendChild(b);
     }
   }
@@ -324,14 +342,14 @@
     if (withTour) startTour();
     else {
       const hint = $('#hint');
-      hint.textContent = W < 720 ? 'Sleep om rond te kijken, tik op een punt om verder te lopen' : 'Klik op een punt in het beeld om verder te lopen';
+      hint.textContent = app.classList.contains('rot') ? 'Tik op een punt in het beeld om verder te lopen' : W < 720 ? 'Sleep om rond te kijken, tik op een punt om verder te lopen' : 'Klik op een punt in het beeld om verder te lopen';
       setTimeout(() => hint.classList.add('on'), 900);
       setTimeout(() => hint.classList.remove('on'), 7500);
     }
   }
 
   viewer.addEventListener('pointerdown', (e) => {
-    if (e.target.closest('.hot')) return;
+    if (e.target.closest('.hot') || app.classList.contains('rot')) return;
     const L = layers[cur];
     drag = { x: e.clientX, y: e.clientY, cx: L.cx, cy: L.cy, moved: false };
     viewer.setPointerCapture(e.pointerId);
@@ -359,6 +377,14 @@
   $('#btnHome').addEventListener('click', () => { stopTour(); togglePanel(false); go(T.start); app.classList.add('is-intro'); });
   $('#btnTour').addEventListener('click', () => (touring ? stopTour() : startTour()));
   $('#btnPlan').addEventListener('click', () => togglePanel());
+  for (const id of ['#btnRot', '#btnUpright']) $(id).addEventListener('click', () => { rotPref = !rotPref; togglePanel(false); layout(); });
+  $('#btnTop').addEventListener('click', () => {
+    const here = byId.get(state.room);
+    const tops = rooms.filter((r) => r.top);
+    if (!tops.length) return;
+    const t = here && here.top ? tops[(tops.indexOf(here) + 1) % tops.length] : tops.find((r) => here && r.floor === here.floor) || tops[0];
+    stopTour(); togglePanel(false); go(t.id);
+  });
   $('#btnClose').addEventListener('click', () => togglePanel(false));
   $('#btnPrev').addEventListener('click', () => { stopTour(); go(nextId(-1)); });
   $('#btnNext').addEventListener('click', () => { stopTour(); go(nextId(1)); });
@@ -381,7 +407,7 @@
   // ---------------------------------------------------------------- start
   layout();
   requestAnimationFrame(frame);
-  $('#introNote').textContent = `${rooms.filter((r) => r.floor !== 'buiten').length} ruimtes · ${rooms.reduce((n, r) => n + r.views.length, 0)} beelden · sfeerbeelden op basis van het plan`;
+  $('#introNote').textContent = `${rooms.filter((r) => r.floor !== 'buiten' && !r.top).length} ruimtes · ${rooms.reduce((n, r) => n + r.views.length, 0)} beelden · sfeerbeelden op basis van het plan`;
   const first = readHash();
   if (first) { app.classList.remove('is-intro'); go(first.room, first.view); }
   else go(T.start);

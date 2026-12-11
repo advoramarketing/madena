@@ -45,6 +45,13 @@ button:focus-visible { outline: 2px solid var(--bronze); outline-offset: 3px; }
 .layer.on .hot { opacity: 1; }
 .is-intro .hot, .is-touring .hot { opacity: 0 !important; pointer-events: none; }
 .hot.under { opacity: 0 !important; pointer-events: none; transition: opacity 0.35s ease; }
+/* bovenaanzicht: een klein punt per ruimte, met de naam eronder */
+.hot.mini { flex-direction: column; gap: 5px; transform: translate(-50%, -14px); }
+.hot.mini .hot-dot { width: 28px; height: 28px; background: rgba(20, 17, 14, 0.55); }
+.hot.mini .hot-dot::before { width: 7px; height: 7px; border: 0; border-radius: 50%; background: var(--ink); transform: none; }
+.hot.mini .hot-lbl { display: block; opacity: 1; transform: none; font-size: 11.5px; letter-spacing: 0.02em; text-transform: none; padding: 3px 8px; background: rgba(20, 17, 14, 0.66); }
+.hot.mini:hover .hot-lbl, .hot.mini:focus-visible .hot-lbl { background: rgba(205, 167, 118, 0.92); color: #14110e; border-color: var(--bronze); }
+.is-touring .layer.on .hot.mini { opacity: 1 !important; }
 .hot-dot { position: relative; width: 44px; height: 44px; border-radius: 50%; background: rgba(20, 17, 14, 0.38); border: 1px solid rgba(246, 241, 233, 0.7); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); display: grid; place-items: center; transition: transform 0.35s var(--ease), background 0.35s ease, border-color 0.35s ease; }
 .hot-dot::before { content: ''; width: 9px; height: 9px; border-top: 1.5px solid var(--ink); border-right: 1.5px solid var(--ink); transform: translateY(2px) rotate(-45deg); }
 .hot-dot::after { content: ''; position: absolute; inset: -1px; border-radius: 50%; border: 1px solid rgba(246, 241, 233, 0.55); animation: ping 2.8s ease-out infinite; }
@@ -67,6 +74,8 @@ button:focus-visible { outline: 2px solid var(--bronze); outline-offset: 3px; }
 .ico { width: 16px; height: 16px; display: inline-block; background: currentColor; }
 .ico-play { clip-path: polygon(18% 6%, 92% 50%, 18% 94%); }
 .pill.on .ico-play { clip-path: polygon(12% 8%, 40% 8%, 40% 92%, 12% 92%, 12% 8%, 60% 8%, 88% 8%, 88% 92%, 60% 92%, 60% 8%); }
+.ico-rot { clip-path: polygon(0 28%, 100% 28%, 100% 72%, 0 72%, 0 28%, 10% 38%, 10% 62%, 78% 62%, 78% 38%, 10% 38%, 86% 44%, 94% 44%, 94% 56%, 86% 56%, 86% 44%, 10% 38%); clip-rule: evenodd; }
+.ico-top { clip-path: polygon(50% 0, 100% 30%, 50% 60%, 0 30%, 50% 0, 0 52%, 50% 82%, 100% 52%, 100% 68%, 50% 98%, 0 68%, 0 52%); }
 .ico-plan { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 0 0, 12% 12%, 12% 88%, 44% 88%, 44% 12%, 12% 12%, 56% 12%, 56% 44%, 88% 44%, 88% 12%, 56% 12%, 56% 56%, 56% 88%, 88% 88%, 88% 56%, 56% 56%); clip-rule: evenodd; }
 .ico-full { clip-path: polygon(0 0, 38% 0, 38% 12%, 12% 12%, 12% 38%, 0 38%, 0 0, 62% 0, 100% 0, 100% 38%, 88% 38%, 88% 12%, 62% 12%, 62% 0, 100% 62%, 100% 100%, 62% 100%, 62% 88%, 88% 88%, 88% 62%, 100% 62%, 38% 100%, 0 100%, 0 62%, 12% 62%, 12% 88%, 38% 88%, 38% 100%); }
 
@@ -184,3 +193,47 @@ button:focus-visible { outline: 2px solid var(--bronze); outline-offset: 3px; }
   .layer { transition-duration: 0.2s; }
   .hot-dot::after, .loader i, .intro-inner { animation: none; }
 }
+
+/* bovenaanzicht: kleinere titel, zodat de plattegrond vrij blijft */
+.is-top .info-title { font-size: clamp(28px, 3.4vw, 44px); }
+
+/* staande telefoon: de wandeling ligt een kwartslag gedraaid (zie applyRot in tour.js) */
+#btnRot, .intro-turn { display: none; }
+.can-rot #btnRot { display: inline-flex; }
+.can-rot:not(.rot) #btnFull { display: none; }
+.linkish { font: inherit; color: var(--bronze); text-decoration: underline; text-underline-offset: 3px; padding: 6px 2px; }
+#app.rot { right: auto; bottom: auto; left: 0; top: 0; transform-origin: 0 0; transform: rotate(90deg) translateY(-100%); }
+.rot .intro-turn { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px 10px; margin: 14px 0 0; font-size: 13px; color: var(--ink-soft); }
+.rot .intro-turn .ico { width: 20px; height: 20px; background: var(--bronze); display: inline-block; }
+.rot .intro { padding: 12px 24px; }
+.rot .intro h1 { font-size: 48px; }
+.rot .intro-sub { margin-top: 8px; font-size: 14px; }
+.rot .intro-actions { margin-top: 14px; }
+.rot .info { bottom: calc(70px + var(--sab)); width: min(460px, 60%); }
+.rot .info-title { font-size: 30px; }
+.rot .info-text { display: none; }
+.rot.is-touring .info-text { display: block; font-size: 16px; }
+.rot .info-links { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-top: 10px; }
+.rot .info-links::-webkit-scrollbar { display: none; }
+.rot .chip { flex: none; }
+.rot .panel { width: min(430px, 100%); border-left: 1px solid var(--line); }
+.rot .hot:not(.mini) { transform: translate(-18px, -50%); gap: 7px; }
+.rot .hot.left:not(.mini) { transform: translate(calc(-100% + 18px), -50%); }
+.rot .hot:not(.mini) .hot-dot { width: 36px; height: 36px; }
+.rot .hot:not(.mini) .hot-lbl { font-size: 10.5px; padding: 5px 9px; }
+.rot .hot.mini { gap: 3px; transform: translate(-50%, -11px); }
+.rot .hot.mini .hot-dot { width: 22px; height: 22px; }
+.rot .hot.mini .hot-dot::before { width: 5px; height: 5px; }
+.rot .hot.mini .hot-lbl { font-size: 10px; padding: 2px 6px; }
+.chip-here { display: none; background: rgba(205, 167, 118, 0.92); border-color: var(--bronze); color: #1b150e; }
+.rot.is-top .chip-here { display: inline-flex; }
+.rot.is-top .info-floor, .rot.is-top .info-title, .rot.is-top .info-text { display: none; }
+.rot.is-top.is-touring .info-text { display: block; }
+.rot.is-top .chip { height: 28px; font-size: 11px; padding: 0 9px; gap: 4px; }
+.rot.is-top .chip[data-to^="X-"] { display: none; }
+.rot.is-top .info { bottom: calc(16px + var(--sab)); }
+.rot.is-top .info-links { margin-top: 8px; }
+.rot .plan { display: none !important; }
+.rot .panel-head h2 { font-size: 22px; }
+.rot .panel { padding-top: 12px; }
+.can-rot:not(.rot) .brand-name { display: none; }

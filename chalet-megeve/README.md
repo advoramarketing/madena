@@ -2,7 +2,7 @@
 
 Dit project bevat twee versies van hetzelfde chalet:
 
-1. **De fotorealistische wandeling** in `tour/`: 55 fotorealistische beelden van alle 40 ruimtes en de buitenkant. Je klikt van kamer naar kamer, met plattegrond en een begeleide rondleiding. Dit is de versie voor de klant.
+1. **De fotorealistische wandeling** in `tour/`: 58 fotorealistische beelden van alle 40 ruimtes en de buitenkant, met een bovenaanzicht per verdieping. Je klikt van kamer naar kamer, met plattegrond en een begeleide rondleiding. Dit is de versie voor de klant.
 2. **Het 3D-model** in `src/`: de technische basis, opgebouwd uit de plannen. Hieruit komen de camerastandpunten en de indeling van elk beeld.
 
 ## Fotorealistische wandeling (`tour/`)
@@ -13,12 +13,16 @@ Dit project bevat twee versies van hetzelfde chalet:
 | --- | --- | --- |
 | Naar een andere ruimte | klik op een punt in het beeld, of pijl links en rechts | tik op een punt, of de pijlen onderaan |
 | Ander standpunt in dezelfde ruimte | miniaturen onderaan, of pijl omhoog en omlaag | miniaturen onderaan |
+| Bovenaanzicht van de verdieping | knop Bovenaanzicht, daarna klik op een ruimte | knop met de lagen, daarna tik op een ruimte |
 | Plattegrond en ruimtelijst | knop Plattegrond | knop Plattegrond |
-| Begeleide rondleiding (20 haltes) | knop Rondleiding | knop Rondleiding |
+| Begeleide rondleiding (23 haltes) | knop Rondleiding | knop Rondleiding |
+| Staand of liggend beeld | niet van toepassing | knop met het toestel, of de link op het startscherm |
+
+Op een telefoon die rechtop gehouden wordt, toont de wandeling zich een kwartslag gedraaid, zodat het volledige beeld zichtbaar is. Je kantelt het toestel. Wie liever staand kijkt, schakelt om met de knop rechtsboven: dan is het beeld bijgesneden en sleep je opzij.
 
 Hoe de beelden gemaakt zijn:
 
-1. `tools/shots/` rendert per ruimte een of twee voorbeelden uit het 3D-model (16:9), in `export/bron/`. Zo kloppen camerastandpunt, kamervorm, ramen, deuren en meubelopstelling met het plan.
+1. `tools/shots/` rendert per ruimte een of twee voorbeelden uit het 3D-model (16:9), in `export/bron/`. Zo kloppen camerastandpunt, kamervorm, ramen, deuren en meubelopstelling met het plan. `tools/shots/top.mjs` maakt per verdieping een bovenaanzicht van het opengesneden model en schrijft de positie van elke ruimte in dat beeld naar `tools/tour/top-meta.json`.
 2. Elk voorbeeld gaat als referentie naar een beeldmodel (Higgsfield, Nano Banana 3, 2K), met een vaste opdracht: zelfde standpunt en indeling, maar met echte materialen, echt licht en fijn afgewerkte meubels. De opdracht staat in `NOTES/assets.md`.
 3. `python3 tools/tour/build.py <map met de PNG-renders>` zet de beelden om naar `tour/img` en `tour/thumb`, berekent de klikpunten uit de deurposities (`tools/tour/meta.json`, met handmatige correcties in `tools/tour/hotspots.json`), tekent de plattegronden uit `data/chalet.json` en schrijft `tour/data.js`. Met `--debug <map>` komen er controlebladen met raster en klikpunten.
 
@@ -69,7 +73,7 @@ src/ui/                 interface: intro, ruimtelijst, minimap, verdiepingen, li
 tools/analysis/         plananalyse (Python, PyMuPDF)
 tools/shots/            schermafdrukken per kamer, vaste camerapunten, video
 tools/debug/            tests zonder browser (trappen, deuren, inrichting)
-tools/tour/             bouwt de fotorealistische wandeling (build.py, meta.json, hotspots.json)
+tools/tour/             bouwt de fotorealistische wandeling (build.py, meta.json, top-meta.json, hotspots.json)
 tour/                   de fotorealistische wandeling (statische site)
 export/bron/            voorbeelden uit het 3D-model, de basis voor de fotorealistische beelden
 NOTES/                  design bible, plananalyse, assumpties, ruimtefiches, referenties, assets, checklist

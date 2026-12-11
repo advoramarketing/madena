@@ -114,16 +114,17 @@ for n, dgt in (('1', 'R1-Dgt_2'), ('2', 'R1-Dgt_2'), ('3', 'R1-Dgt_3'), ('4', 'R
     LINKS['R1-Sdb_' + n] = [ch]
     LINKS['R1-WC_' + n] = [ch]
 
-ORDER = ['X-chalet', 'X-voordeur', 'RDC-Entrée', 'RDC-Espace_wellness', 'RDC-Local_Technique', 'RDC-Salle_de_sport', 'RDC-Dgt_1',
+ORDER = ['X-chalet', 'X-voordeur', 'T-RDC', 'RDC-Entrée', 'RDC-Espace_wellness', 'RDC-Local_Technique', 'RDC-Salle_de_sport', 'RDC-Dgt_1',
          'RDC-Ski_room', 'RDC-Massage', 'RDC-Buanderie', 'RDC-WC_invités_rdc',
-         'R1-Dgt_3', 'R1-Chambre_5_master', 'R1-Sdb_5', 'R1-WC_5', 'R1-Chambre_4', 'R1-Sdb_4', 'R1-WC_4', 'R1-Chambre_3', 'R1-Sdb_3', 'R1-WC_3', 'R1-Rgt',
+         'T-R1', 'R1-Dgt_3', 'R1-Chambre_5_master', 'R1-Sdb_5', 'R1-WC_5', 'R1-Chambre_4', 'R1-Sdb_4', 'R1-WC_4', 'R1-Chambre_3', 'R1-Sdb_3', 'R1-WC_3', 'R1-Rgt',
          'R1-Dgt_2', 'R1-Chambre_1', 'R1-Sdb_1', 'R1-WC_1', 'R1-Chambre_2', 'R1-Sdb_2', 'R1-WC_2',
-         'R2-Salon_réception', 'R2-Salle_à_manger', 'R2-Circulation', 'R2-Cuisine', 'R2-Arrière_cuisine', 'R2-Ch_+', 'R2-Ch_-',
+         'T-R2', 'R2-Salon_réception', 'R2-Salle_à_manger', 'R2-Circulation', 'R2-Cuisine', 'R2-Arrière_cuisine', 'R2-Ch_+', 'R2-Ch_-',
          'R2-Coin_biblio', 'R2-Logia', 'R2-Wc_invités_étage', 'X-terras']
 
 ROUTE = [
     ('X-chalet', 0, 'Welkom in Megève. Twee volumes in oud hout en natuursteen, verlicht in de sneeuw.'),
     ('X-voordeur', 0, 'We komen aan bij de voordeur, in een gevel van natuursteen onder oud lariks.'),
+    ('T-RDC', 0, 'Eerst het overzicht van de benedenverdieping: de inkom, de fitness en de wellness met het zwembad, met skiroom, massage en wasruimte in het andere volume.'),
     ('RDC-Entrée', 0, 'De inkom: oud hout, cognac leer en zacht licht. Het sas tussen de sneeuw en de warmte van het huis.'),
     ('RDC-Espace_wellness', 0, 'Naast de inkom ligt de wellness, met een binnenzwembad in natuursteen en de sauna aan het water.'),
     ('RDC-Espace_wellness', 1, 'Aan de andere kant van het bad staan de ligbedden, met kaarslicht en zicht naar buiten.'),
@@ -131,10 +132,12 @@ ROUTE = [
     ('RDC-Ski_room', 0, 'De skiroom: maatkasten in eik, verwarmde schoenendrogers en een eigen deur naar buiten.'),
     ('RDC-Massage', 0, 'Op hetzelfde peil de massageruimte, gedempt en warm, voor na een lange dag op de latten.'),
     ('R1-Dgt_3', 0, 'De trap in eik en staal brengt ons naar de slaapverdieping.'),
+    ('T-R1', 0, 'De slaapverdieping van boven: vijf slaapkamers, elk met een eigen badkamer en toilet.'),
     ('R1-Chambre_5_master', 0, 'De mastersuite, met een eigen balkon en zicht op het dorp in de vallei.'),
     ('R1-Sdb_5', 0, 'In de masterbadkamer staat een vrijstaand bad uit één blok steen bij het raam.'),
     ('R1-Chambre_3', 0, 'De gastenkamers zijn gelijkwaardig ingericht. Deze heeft een eigen balkon.'),
     ('R1-Chambre_1', 0, 'Elke kamer heeft een eigen badkamer en een eigen kleuraccent in wol.'),
+    ('T-R2', 0, 'Helemaal boven ligt de leefverdieping: salon en eetkamer onder de nok, met de keuken, de bibliotheek en de loggia ernaast.'),
     ('R2-Salon_réception', 0, 'Bovenaan het huis de salon, tot onder de nok, rond een haard in ruwe steen.'),
     ('R2-Salon_réception', 1, 'Diepe zetels in bouclé, poefs in cognac leer en een salontafel van oud eiken.'),
     ('R2-Salle_à_manger', 0, 'De eetkamer: een lange tafel in oud eiken onder een wolk van geblazen glas.'),
@@ -143,6 +146,20 @@ ROUTE = [
     ('R2-Logia', 0, 'De loggia onder het dak, met zicht op de besneeuwde sparren.'),
     ('X-terras', 0, 'We eindigen buiten op het terras, bij het vuur. Bedankt voor het bezoek.'),
 ]
+
+# bovenaanzicht per verdieping: (id, verdieping, naam, tekst). Het beeld heet boven-<verdieping>.png,
+# de punten per ruimte komen uit top-meta.json (tools/shots/top.mjs) en zijn bij te sturen in hotspots.json
+TOPS = [
+    ('T-RDC', 'RDC', 'Benedenverdieping', 'Klik op een ruimte om binnen te gaan.'),
+    ('T-R1', 'R1', 'Slaapverdieping', 'Klik op een ruimte om binnen te gaan.'),
+    ('T-R2', 'R2', 'Leefverdieping', 'Klik op een ruimte om binnen te gaan.'),
+]
+SHORT = {'R1-Dgt_2': 'Overloop', 'R1-Dgt_3': 'Overloop', 'RDC-Dgt_1': 'Gang', 'R2-Circulation': 'Overloop', 'RDC-Espace_wellness': 'Wellness en zwembad',
+         'R1-Chambre_5_master': 'Mastersuite', 'R1-Sdb_5': 'Masterbad', 'R2-Coin_biblio': 'Bibliotheek', 'RDC-Local_Technique': 'Techniek',
+         'R2-Ch_-': 'Diepvries', 'R2-Ch_+': 'Koelcel', 'R1-Rgt': 'Linnen'}
+for n in '1234':
+    SHORT['R1-Chambre_' + n] = 'Kamer ' + n
+    SHORT['R1-Sdb_' + n] = 'Bad ' + n
 
 # doorklikpunten: automatisch uit de deurposities, hier per beeld bij te sturen (None = geen punt)
 VIA = {('RDC-Entrée', 'RDC-Salle_de_sport'): 'RDC-esc-sport', ('RDC-Entrée', 'X-voordeur'): 'RDC-porche'}
@@ -218,6 +235,34 @@ for rid, letters in VIEWS.items():
         continue
     rooms.append({'id': rid, 'floor': rid.split('-')[0], 'name': NAMES.get(rid, z['name_nl']), 'area': z.get('area_plan'),
                   'text': TEXT[rid], 'links': LINKS[rid], 'views': vs})
+# bovenaanzichten: een punt per ruimte van die verdieping
+TOPMETA = json.load(open(os.path.join(HERE, 'top-meta.json'), encoding='utf-8')) if os.path.exists(os.path.join(HERE, 'top-meta.json')) else {}
+tops = []
+for tid, fl, name, text in TOPS:
+    k = 'boven-' + fl
+    if not convert(k):
+        continue
+    ov = OVERRIDE.get(k, {})
+    pts = {q['id']: q for q in TOPMETA.get(k, {}).get('pts', [])}
+    hot = []
+    for r in rooms:
+        if r['floor'] != fl:
+            continue
+        xy = ov[r['id']] if r['id'] in ov else ([pts[r['id']]['x'], pts[r['id']]['y']] if r['id'] in pts else None)
+        if xy:
+            label = 'WC' if zones[r['id']].get('type') == 'wc' else SHORT.get(r['id'], r['name'])
+            hot.append({'to': r['id'], 'x': round(xy[0], 3), 'y': round(xy[1], 3), 'label': label})
+    tops.append({'id': tid, 'floor': fl, 'name': name, 'kicker': 'Bovenaanzicht', 'top': True, 'area': None, 'text': text, 'links': [],
+                 'views': [{'img': f'./img/{k}.jpg', 'thumb': f'./thumb/{k}.jpg', 'hot': hot, 'key': k, 'top': True}]})
+for t in tops:
+    t['links'] = [o['id'] for o in tops if o is not t] + ['X-chalet']
+    for r in rooms:
+        if r['floor'] == t['floor']:
+            r['links'] = r['links'] + [t['id']]
+# per verdieping eerst het bovenaanzicht, dan de ruimtes
+rooms = [r for r in rooms if r['floor'] == 'buiten'] + [x for fl in ('RDC', 'R1', 'R2') for x in [t for t in tops if t['floor'] == fl] + [r for r in rooms if r['floor'] == fl]]
+top_ids = {t['id'] for t in tops}
+
 have = {r['id'] for r in rooms}
 for r in rooms:
     r['links'] = [t for t in r['links'] if t in have]
@@ -259,7 +304,7 @@ missing = [o for o in have if o not in ORDER]
 print('ruimtes', len(rooms), 'beelden', sum(len(r['views']) for r in rooms), 'punten', sum(len(v['hot']) for r in rooms for v in r['views']), 'niet in volgorde', missing)
 for r in rooms:
     for v in r['views']:
-        miss = [t for t in r['links'] if t not in [h['to'] for h in v['hot']]]
+        miss = [t for t in r['links'] if t not in [h['to'] for h in v['hot']] and t not in top_ids]
         print(f"  {v['key']:28s} punten: {[h['to'].split('-', 1)[1] for h in v['hot']]}  zonder: {[t.split('-', 1)[1] for t in miss]}")
 
 # ------------------------------------------------------------------ controlebladen met de doorklikpunten
