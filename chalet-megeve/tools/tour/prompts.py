@@ -19,7 +19,7 @@ HEAD = ('Turn this reference into a photorealistic 360 degree equirectangular pa
 STYLE = ('Materials throughout the house, in two timber finishes and one stone. Timber finish one: light grey washed oak and pale silver grey brushed old wood with fine grain, '
          'a cool pale grey that never turns beige, yellow, honey or orange, on floors, wall cladding and ceilings. Timber finish two: dark grey stained oak, matt anthracite grey '
          'with visible grain, on fitted joinery, cabinet fronts and door frames. Stone: white Italian marble with flowing green veining, a bright white ground with clearly visible '
-         'soft sage to deep green veins on every marble surface, floors included. Walls in off white lime plaster. '
+         'soft sage to deep green veins on every marble surface, floors included. Stone floors are smooth honed slabs without dots, pits or holes. Walls in off white lime plaster. '
          'Furniture and textiles stay strictly neutral and calm: off white boucle, ivory linen, sand, greige, taupe and warm grey wool, a few pieces in soft cognac leather. '
          'No green furniture at all: no green chairs, no green sofas, no green cushions, no green rugs, no green curtains. The only green is the veining in the marble '
          'and a few natural plants. Fittings in brushed dark bronze. The lighting is exclusively indirect: hidden warm white LED coves along the ceiling '
@@ -30,7 +30,7 @@ ONE_LAMP = 'Clean ceilings: no spotlights, no recessed downlights, no bare bulbs
 CHANDELIER = ('R2-Salon_réception', 'R2-Salle_à_manger')
 assert NO_LAMPS in STYLE
 TAIL = ('Professional high end interior photography for an architecture magazine, natural materials with fine grain and texture, soft realistic shadows, high dynamic range, '
-        'sharp everywhere. No people, no text, no watermark, no fisheye black corners.')
+        'sharp everywhere. No people, no text, no logos or brand names on appliances and objects, no watermark, no fisheye black corners.')
 TAIL_EXT = ('Professional architecture photography, natural materials with fine grain and texture, crisp snow, soft realistic light, high dynamic range, sharp everywhere. '
             'No people, no cars, no text, no watermark, no fisheye black corners.')
 
