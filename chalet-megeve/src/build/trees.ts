@@ -88,7 +88,7 @@ export function buildTrees(houseFootprint: [number, number][], avoid: [number, n
     insts[Math.floor(R() * 3)].push(m);
   };
   // vaste bomen: tuin, overkant van de steeg, bij het pleintje aan de kopgevel
-  for (const [x, z, sc] of [[13.4, 6.2, 5.5], [-0.6, 13.2, 6.5], [8.4, 16.8, 7.5], [22.5, 8.5, 8], [-5.5, -16.5, 11], [1.5, -15.2, 9], [9.5, -17.5, 12], [16.5, -15.5, 10], [24, -3.5, 7], [-9, 15.5, 8]] as number[][]) add(x, z, sc);
+  for (const [x, z, sc] of [[13.4, 6.2, 5.5], [-0.6, 13.2, 6.5], [3.0, 17.6, 7.0], [22.5, 8.5, 8], [-5.5, -16.5, 11], [1.5, -15.2, 9], [9.5, -17.5, 12], [16.5, -15.5, 10], [24, -3.5, 7], [-9, 15.5, 8]] as number[][]) add(x, z, sc);
   let tries = 0;
   while (placed.length < count && tries < count * 40) {
     tries++;

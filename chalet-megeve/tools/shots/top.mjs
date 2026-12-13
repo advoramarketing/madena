@@ -42,7 +42,7 @@ for (const fl of spec.floors) {
   for (const z of zones) { if (seen.has(z.id)) continue; seen.add(z.id); const [x, zz] = labelPoint(z.poly); pts.push({ id: z.id, type: z.type, p: [x, z.level + 0.9, zz] }); }
   await page.evaluate(([f, pos, target, fov]) => { window.__api.view(pos, target, fov); window.__api.section(f); }, [fl.id, [cx, base + H, cz + 0.02], [cx, base, cz], FOV]);
   await settle(14);
-  await page.screenshot({ path: `${outDir}/boven-${fl.id}.png` });
+  await page.screenshot({ path: `${outDir}/boven-${fl.id}.png`, timeout: 300000 });
   meta[`boven-${fl.id}`] = await page.evaluate((pts) => {
     const cam = window.__api.camera; cam.updateMatrixWorld();
     return { floor: null, pos: cam.position.toArray().map((v) => +v.toFixed(3)), fov: cam.fov, pts: pts.map((q) => { const v = cam.position.clone().set(q.p[0], q.p[1], q.p[2]).project(cam); return { id: q.id, type: q.type, x: +((v.x + 1) / 2).toFixed(4), y: +((1 - v.y) / 2).toFixed(4) }; }) };

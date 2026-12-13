@@ -142,3 +142,33 @@ for p in POINTS:
     out.append({'key': key, 'prompt': prompt})
 json.dump(out, open(os.path.join(HERE, 'pano-prompts.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print(len(out), 'opdrachten', 'langste', max(len(o['prompt']) for o in out), 'tekens')
+
+
+# ------------------------------------------------------------------ bovenaanzichten (een per verdieping)
+TOP_HEAD = ('Photorealistic top-down architectural cutaway render, seen from directly above like a furnished dollhouse floor plan with the roof and ceilings removed, '
+            'of the {floor} of an ultra luxury chalet in the village centre of Megeve, built from this rough 3D preview. Keep exactly the same overhead camera, '
+            'the same building outline and rotation, the same wall layout, room shapes, door openings, stairs and furniture positions. '
+            'Do not move, add or remove walls, rooms or furniture. ')
+TOP_STYLE = ('Finishes: timber floors in light grey washed oak planks, a cool pale grey that never turns beige, yellow or orange; stone floors and all bathrooms in ' + MARBLE +
+             ', smooth honed slabs without dots; fitted joinery, wardrobes and kitchen fronts in dark grey stained oak; walls in off white lime plaster. '
+             'Furniture and textiles strictly neutral: off white boucle, ivory linen, sand, greige, taupe and warm grey wool, a few pieces in soft cognac leather. '
+             'No green furniture, no green rugs, no green cushions. Soft warm indirect light glowing in every room, no visible lamps on the walls. '
+             'Fresh snow on the ground around the building. ')
+TOP_TAIL = 'Architectural visualisation for a real estate brochure, crisp detail, soft shadows. No people, no text, no labels, no dimensions, no watermark.'
+TOP = {
+    'RDC': ('ground floor', 'This floor holds the entrance hall, the wellness with a long indoor swimming pool with clear turquoise water, a sauna, a hammam and loungers, '
+            'a massage room with two massage tables, a gym with a treadmill and a bench, the ski room with ski racks and boot warmers, a laundry and a technical room. '),
+    'R1': ('first floor, the bedroom floor', 'This floor holds five bedrooms, each with a large bed in off white linen, its own marble bathroom and its own toilet, '
+           'a linen room, two landings and the stairs, with timber balconies along the long garden side. '),
+    'R2': ('top floor, the living floor under the roof', 'This floor holds the large salon with a marble fireplace, a long corner sofa and a coffee table, '
+           'the dining room with a long dark grey table and many chairs, the open kitchen with a curved island with a white marble top and a back kitchen, '
+           'a library corner with bookshelves, a curved sofa and armchairs, a guest toilet, a pantry and a cold room. On the garden side the facade steps back: '
+           'there lies a covered roof terrace with a carved timber balustrade, outdoor sofas, a dining table and a fire bowl, reached through a wide sliding glass wall from the library. '),
+}
+tops = []
+for fl, (name, text) in TOP.items():
+    prompt = TOP_HEAD.format(floor=name) + text + TOP_STYLE + TOP_TAIL
+    assert '—' not in prompt and '–' not in prompt
+    tops.append({'key': 'boven-' + fl, 'prompt': prompt})
+json.dump(tops, open(os.path.join(HERE, 'top-prompts.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+print(len(tops), 'bovenaanzichten', 'langste', max(len(o['prompt']) for o in tops), 'tekens')

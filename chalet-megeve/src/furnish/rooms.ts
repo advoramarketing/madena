@@ -393,7 +393,7 @@ export function furnish(ctx: Ctx): Furnished {
   P.put(-2.6, 1.68, 270, (k) => L.woodWall(k, { w: 4.0, h: Math.min(3.4, P.ceil(-2.15, 1.68) - 0.1), seed: 41, vertical: true, light: 9 }), { wall: 0 });
   P.put(-2.8, 1.68, 270, (k) => I.fireplace(k, { w: 2.3, d: 0.7, h: 2.4, ceil: P.ceil(-2.8, 1.68), stone: 'marble' }), { wall: 0.7, gap: 0.05 });
   P.put(-3.6, 0.0, 300, (k) => I.logBasket(k));
-  for (const a of [-7.85, -7.1, -6.35, -5.6]) P.put(a, 3.25, 0, (k) => I.pouf(k, { r: 0.28, h: 0.42, fab: 'fab-wool', tint: a < -7 ? '#a9b09b' : '#8c7b6b' }));
+  for (const a of [-7.85, -7.1, -6.35, -5.6]) P.put(a, 3.25, 0, (k) => I.pouf(k, { r: 0.28, h: 0.42, fab: 'fab-wool', tint: a < -7 ? '#a39a8c' : '#8c7b6b' }));
   P.put(-5.6, -0.55, 0, (k) => { I.sideTable(k, { r: 0.2, h: 0.52 }); k.push(0, 0.52, 0); I.tableLamp(k, { h: 0.55 }); k.pop(); });
   P.put(-10.2, 3.55, 0, (k) => { I.sideTable(k, { r: 0.2, h: 0.52 }); k.push(0, 0.52, 0); I.tableLamp(k, { h: 0.55 }); k.pop(); });
   P.put(-10.8, 1.75, 90, (k) => I.art(k, { w: 2.1, h: 1.35, seed: 81, y: 1.85, photo: true }), { wall: 0 });

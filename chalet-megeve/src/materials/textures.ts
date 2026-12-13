@@ -269,13 +269,14 @@ export function rubbleStone(seed = 5, size = 1024, tileM = 2.0, tones = ['#9a938
 }
 
 /** Grote natuursteentegels (kalksteen, travertijn) met fijne voeg. */
-export function stoneTiles(o: { seed?: number; tone?: string; tileW?: number; tileH?: number; tileM?: number; rough?: number; veins?: number; pores?: number; size?: number } = {}): TexSet {
+export function stoneTiles(o: { seed?: number; tone?: string; tileW?: number; tileH?: number; tileM?: number; rough?: number; veins?: number; pores?: number; veinTone?: string; size?: number } = {}): TexSet {
   return cached('tiles' + JSON.stringify(o), () => {
     const seed = o.seed ?? 9, tone = hex(o.tone ?? '#cdbfa6'), tw = o.tileW ?? 0.9, th = o.tileH ?? 0.6, tileM = o.tileM ?? 1.8;
     const nx = Math.round(tileM / tw), ny = Math.round(tileM / th);
     const r = rng(seed);
     const tvar = Array.from({ length: nx * ny * 2 }, () => jit(tone, r, 0.1));
     const fb = makeFbm(seed, 6, 6), pores = makeWorley(seed + 3, 48, 1), vein = makeFbm(seed + 5, 3, 5);
+    const vt: RGB | null = o.veinTone ? hex(o.veinTone) : null;
     const gen: Gen = (u, v) => {
       const row = Math.floor(v * ny);
       const off = row % 2 ? 0.5 / nx : 0;
@@ -286,9 +287,9 @@ export function stoneTiles(o: { seed?: number; tone?: string; tileW?: number; ti
       const vv = vein(u * 0.7 + n * 0.3, v * 0.7);
       const vm = (o.veins ?? 0.3) * smooth(0.02, 0.0, Math.abs(vv - 0.5));
       const p = pores(u, v);
-      const pore = p.d1 < 0.12 && p.id > 1 - 0.3 * (o.pores ?? 1) ? 1 : 0;
+      const pore = p.d1 < 0.12 && p.id > 1 - 0.3 * (o.pores ?? 0) ? 1 : 0;
       let c: RGB = mixc(t, [t[0] * 0.86, t[1] * 0.84, t[2] * 0.8], n * 0.8);
-      c = mixc(c, [t[0] * 0.7, t[1] * 0.66, t[2] * 0.6], vm);
+      c = mixc(c, vt ?? [t[0] * 0.7, t[1] * 0.66, t[2] * 0.6], vm * (vt ? 1.5 : 1));
       c = mixc(c, [t[0] * 0.75, t[1] * 0.72, t[2] * 0.68], pore * 0.6);
       const ex = Math.min(fx, 1 - fx) * tw, ey = Math.min(fy, 1 - fy) * th;
       const e = Math.min(ex, ey);

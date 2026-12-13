@@ -123,7 +123,7 @@ export function waterMaterial(color = '#3d7f80', tile = 2.2) {
 const PALETTES = [
   ['#e9e1d2', '#b9a98f', '#6f6457', '#3e3a36', '#a97c54'],
   ['#ece6da', '#9aa3a0', '#5d6a6c', '#2f3638', '#c2a77f'],
-  ['#e6dccb', '#c9b38f', '#8f6f4f', '#4a3a2e', '#7e8a7a'],
+  ['#e6dccb', '#c9b38f', '#8f6f4f', '#4a3a2e', '#8a8278'],
   ['#efe8dc', '#d2c2a6', '#a38b6c', '#6b5a49', '#2c2a28'],
 ];
 export function paintingTexture(seed: number, wPx = 512, hPx = 384): THREE.Texture | null {

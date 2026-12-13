@@ -3,6 +3,7 @@
 // leggers, bouclé-fauteuils, boomstamtafels, een bubbelkroonluchter, verlichte steenwanden voor de spa.
 // Zelfde conventies als items.ts: voorkant naar +z, achterkant tegen de muur op z = 0 waar vermeld.
 import type { Kit } from './kit';
+import { INDIRECT } from './items';
 
 const WARM = '#ffe4c8';
 const LED = '#ffdcae';
@@ -229,6 +230,7 @@ export function bubbleChandelier(k: Kit, p: { ceilY: number; y: number; w: numbe
 /** kegelvormige hanglamp in mat zwart met messing binnenkant */
 export function conePendant(k: Kit, p: { ceilY: number; y: number; r?: number }) {
   const r = p.r ?? 0.17;
+  if (INDIRECT) { k.light(0, p.y - 0.05, 0, WARM, 16, 5); return; }
   k.cylB('black-matte', 0.035, 0.035, 0.02, 0, p.ceilY - 0.02, 0, { seg: 12 });
   k.cylB('black-matte', 0.002, 0.002, p.ceilY - p.y - 0.28, 0, p.y + 0.28, 0, { seg: 4 });
   k.lathe('black-matte', [[0.012, 0.3], [0.03, 0.28], [r, 0.0], [r - 0.004, 0.0]], 0, p.y, 0, { seg: 32 });

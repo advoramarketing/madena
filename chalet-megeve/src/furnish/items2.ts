@@ -447,7 +447,7 @@ export function weightBench(k: Kit) {
 
 export function yogaMats(k: Kit) {
   k.boxB('rubber', 0.62, 0.006, 1.85, 0, 0.003, 0, { tint: '#6c6358' });
-  for (let i = 0; i < 3; i++) k.cyl('rubber', 0.07, 0.07, 0.62, 0.9, 0.07, -0.6 + i * 0.16, { rz: Math.PI / 2, seg: 14, tint: ['#6c6358', '#3e4a44', '#8a7c68'][i] });
+  for (let i = 0; i < 3; i++) k.cyl('rubber', 0.07, 0.07, 0.62, 0.9, 0.07, -0.6 + i * 0.16, { rz: Math.PI / 2, seg: 14, tint: ['#6c6358', '#45423f', '#8a7c68'][i] });
   k.sphere('rubber', 0.32, -0.9, 0.32, -0.5, { seg: 18, tint: '#7a6e60' });
 }
 
@@ -552,7 +552,7 @@ export function skiRack(k: Kit, p: { w: number; n?: number }) {
   const n = p.n ?? Math.floor(p.w / 0.12);
   k.box('wood-old', p.w, 0.12, 0.08, 0, 1.55, 0.04, { r: 0.01 });
   k.box('wood-old', p.w, 0.06, 0.25, 0, 0.05, 0.12, { r: 0.01 });
-  const C = ['#2b2b2b', '#c8beb0', '#8a3a2a', '#3e4a5c', '#d9d2c4', '#5a6a5a'];
+  const C = ['#2b2b2b', '#c8beb0', '#8a3a2a', '#3e4a5c', '#d9d2c4', '#6a655d'];
   for (let i = 0; i < n; i++) {
     const x = -p.w / 2 + (p.w / n) * (i + 0.5);
     const c = C[i % C.length];
