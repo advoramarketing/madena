@@ -1,36 +1,119 @@
 {
- "X-steeg_p": 175,
- "X-kop_p": 215,
- "X-tuin_p": 5,
- "RDC-Entr_e_p": 165,
- "RDC-Salle_de_sport_p": 290,
+ "X-steeg_p": [
+  175,
+  14
+ ],
+ "X-kop_p": [
+  232,
+  12
+ ],
+ "X-tuin_p": [
+  355,
+  10
+ ],
+ "RDC-Entr_e_p": [
+  150,
+  -10
+ ],
+ "RDC-Salle_de_sport_p": [
+  50,
+  -12
+ ],
  "RDC-Buanderie_p": 275,
- "RDC-WC_invit_s_rdc_p": 320,
+ "RDC-WC_invit_s_rdc_p": [
+  335,
+  -14
+ ],
  "RDC-Ski_room_p": 75,
- "RDC-Dgt_1_p": 135,
- "R1-Sdb_5_p": 285,
- "R1-WC_5_p": 200,
- "R1-Chambre_5_master_p": 120,
- "R1-Chambre_4_p": 55,
- "R1-WC_3_p": 160,
- "R1-Chambre_3_p": 280,
+ "RDC-Dgt_1_p": [
+  170,
+  -10
+ ],
+ "R1-Sdb_5_p": [
+  335,
+  -16
+ ],
+ "R1-WC_5_p": [
+  215,
+  -16
+ ],
+ "R1-Chambre_5_master_p": [
+  150,
+  -12
+ ],
+ "R1-Chambre_4_p": [
+  40,
+  -14
+ ],
+ "R1-WC_3_p": [
+  165,
+  -14
+ ],
+ "R1-Chambre_3_p": [
+  125,
+  -8
+ ],
  "R1-Rgt_p": 0,
  "R1-Dgt_3_p": 315,
- "R1-Sdb_4_p": 275,
- "R1-Sdb_3_p": 75,
- "R1-Chambre_1_p": 190,
- "R1-WC_2_p": 5,
- "R1-Chambre_2_p": 110,
- "R1-WC_1_p": 75,
- "R1-Sdb_1_p": 175,
+ "R1-Sdb_4_p": [
+  275,
+  -14
+ ],
+ "R1-Sdb_3_p": [
+  90,
+  -14
+ ],
+ "R1-Chambre_1_p": [
+  0,
+  -8
+ ],
+ "R1-WC_2_p": [
+  20,
+  -14
+ ],
+ "R1-Chambre_2_p": [
+  140,
+  -8
+ ],
+ "R1-WC_1_p": [
+  110,
+  -14
+ ],
+ "R1-Sdb_1_p": [
+  185,
+  -16
+ ],
  "R1-Sdb_2_p": 160,
- "R2-Arri_re_cuisine_p": 195,
- "R2-Coin_biblio_p": 180,
+ "R2-Arri_re_cuisine_p": [
+  35,
+  -14
+ ],
+ "R2-Coin_biblio_p": [
+  180,
+  -8
+ ],
  "R2-Circulation_p": 185,
- "R2-Wc_invit_s__tage_p": 70,
+ "R2-Wc_invit_s__tage_p": [
+  30,
+  -16
+ ],
  "R2-Ch___p": 265,
- "R2-Cuisine_p": 150,
- "R2-Salon_r_ception_p": 105,
+ "R2-Cuisine_p": [
+  150,
+  -8
+ ],
+ "R2-Salon_r_ception_p": [
+  105,
+  -6
+ ],
  "R2-Logia_p": 165,
- "R2-Logia_q": 190
+ "R2-Logia_q": 190,
+ "R1-WC_4_p": [
+  185,
+  -12
+ ],
+ "R2-Salle___manger_p": [
+  110,
+  -8
+ ]
 }

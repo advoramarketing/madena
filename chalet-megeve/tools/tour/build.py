@@ -32,7 +32,7 @@ stairs = {s['id']: s for s in spec['stairs']}
 openings = [o for f in spec['floors'] for o in f['openings']]
 
 # ------------------------------------------------------------------ ruimtes, namen en teksten
-OUTSIDE = [('X-steeg', 'Chemin du Maz'), ('X-kop', 'Kopgevel'), ('X-tuin', 'Tuinzijde')]
+OUTSIDE = [('X-tuin', 'Tuinzijde'), ('X-kop', 'Kopgevel'), ('X-steeg', 'Chemin du Maz')]
 EYE = {'X': 1.6}
 
 NAMES = {'R1-Dgt_2': 'Overloop links', 'R1-Dgt_3': 'Overloop hoofdtrap', 'RDC-Dgt_1': 'Gang beneden',
@@ -109,7 +109,7 @@ for n, dgt in (('1', 'R1-Dgt_2'), ('2', 'R1-Dgt_2'), ('3', 'R1-Dgt_3'), ('4', 'R
     LINKS['R1-Sdb_' + n] = [ch]
     LINKS['R1-WC_' + n] = [ch]
 
-ORDER = ['X-steeg', 'X-kop', 'X-tuin', 'T-RDC', 'RDC-Entrée', 'RDC-Espace_wellness', 'RDC-Local_Technique', 'RDC-Salle_de_sport', 'RDC-Dgt_1',
+ORDER = ['X-tuin', 'X-kop', 'X-steeg', 'T-RDC', 'RDC-Entrée', 'RDC-Espace_wellness', 'RDC-Local_Technique', 'RDC-Salle_de_sport', 'RDC-Dgt_1',
          'RDC-Ski_room', 'RDC-Massage', 'RDC-Buanderie', 'RDC-WC_invités_rdc',
          'T-R1', 'R1-Dgt_3', 'R1-Chambre_5_master', 'R1-Sdb_5', 'R1-WC_5', 'R1-Chambre_4', 'R1-Sdb_4', 'R1-WC_4', 'R1-Chambre_3', 'R1-Sdb_3', 'R1-WC_3', 'R1-Rgt',
          'R1-Dgt_2', 'R1-Chambre_1', 'R1-Sdb_1', 'R1-WC_1', 'R1-Chambre_2', 'R1-Sdb_2', 'R1-WC_2',
@@ -118,8 +118,9 @@ ORDER = ['X-steeg', 'X-kop', 'X-tuin', 'T-RDC', 'RDC-Entrée', 'RDC-Espace_welln
 
 # rondleiding: (ruimte, standpunt, kijkrichting bij aankomst of None, tekst)
 ROUTE = [
-    ('X-steeg', 0, None, 'Welkom in Megève. Het chalet staat midden in het dorp, aan de Chemin du Maz, en blijft aan de buitenkant zoals het is.'),
-    ('X-tuin', 0, None, 'Aan de tuinzijde kijken de balkons uit op het zuidwesten, over de daken naar de kerktoren.'),
+    ('X-tuin', 0, None, 'Welkom in Megève. Het chalet staat midden in het dorp en blijft aan de buitenkant zoals het is: breuksteen, kalkpleister en donker hout met gesneden balustrades.'),
+    ('X-kop', 0, None, 'Om de hoek, aan de kopgevel, kijk je over de daken naar de klokkentoren van de kerk.'),
+    ('X-steeg', 0, None, 'Aan de Chemin du Maz ligt de voordeur, een paar treden boven de steeg.'),
     ('T-RDC', 0, None, 'Eerst het overzicht van de benedenverdieping: de inkom, de fitness en de wellness met het zwembad, met skiroom, massage en wasruimte in het andere volume.'),
     ('RDC-Entrée', 0, None, 'De inkom: lichtgrijs eiken, wit marmer met groene adering en licht dat alleen uit verborgen lijnen komt.'),
     ('RDC-Espace_wellness', 1, None, 'Naast de inkom ligt de wellness, met een binnenzwembad in wit marmer met groene adering.'),
@@ -306,7 +307,13 @@ def auto_yaw(p):
     return float(max(range(len(sm)), key=lambda i: sm[i]) * 5)
 
 def yaw0_of(p):
-    return YAW0.get(p['key'], auto_yaw(p))
+    """startkijkrichting: uit yaw0.json (een getal, of [richting, hoogte]) of anders de open kant van de ruimte"""
+    y = YAW0.get(p['key'])
+    return auto_yaw(p) if y is None else float(y[0] if isinstance(y, list) else y)
+
+def pitch0_of(p):
+    y = YAW0.get(p['key'])
+    return float(y[1]) if isinstance(y, list) else None
 
 def arrive_yaw(q, walk):
     """kijkrichting bij aankomst in standpunt q als je in richting walk binnenloopt: de looprichting als daar ruimte is,
@@ -360,7 +367,9 @@ def persp(a, yaw, pitch, hfov, w, h):
     v = np.clip(0.5 - np.arcsin(d[..., 1]) / math.radians(BAND), 0, 1)
     return a[np.clip((v * H).astype(int), 0, H - 1), np.clip((u * W).astype(int), 0, W - 1)]
 
-def convert_pano(key, yaw0):
+COVER = 'X-tuin_p'
+
+def convert_pano(key, yaw0, pitch0=None):
     src = find_src(key)
     big = os.path.join(OUT, 'pano', key + '.jpg')
     hd = os.path.join(OUT, 'pano', key + '.hd.jpg')
@@ -372,7 +381,8 @@ def convert_pano(key, yaw0):
             return True
         print('ONTBREEKT', key)
         return False
-    if not os.path.exists(big) or os.path.getmtime(big) < os.path.getmtime(src) or not os.path.exists(small):
+    cover = os.path.join(OUT, 'cover.jpg') if key == COVER else None
+    if not os.path.exists(big) or os.path.getmtime(big) < os.path.getmtime(src) or not os.path.exists(small) or (cover and not os.path.exists(cover)):
         im = Image.open(src).convert('RGB')
         im = Image.fromarray(heal_seam(np.asarray(im)))
         if im.width >= 5000:
@@ -381,7 +391,10 @@ def convert_pano(key, yaw0):
             os.remove(hd)
         mid = im.resize((4096, 1756), Image.LANCZOS)
         mid.save(big, quality=82, optimize=True, progressive=True)
-        Image.fromarray(persp(np.asarray(mid), yaw0, -4, 92, 800, 450)).resize((400, 225), Image.LANCZOS).save(small, quality=78, optimize=True)
+        Image.fromarray(persp(np.asarray(mid), yaw0, -4 if pitch0 is None else pitch0, 92, 800, 450)).resize((400, 225), Image.LANCZOS).save(small, quality=78, optimize=True)
+        if cover:
+            # voorbeeldbeeld voor de gedeelde link: de openingsblik van de wandeling
+            Image.fromarray(persp(np.asarray(im), yaw0, -4 if pitch0 is None else pitch0, 92, 1200, 630)).save(cover, quality=86, optimize=True)
     return True
 
 def convert_flat(key):
@@ -390,7 +403,7 @@ def convert_flat(key):
     small = os.path.join(OUT, 'thumb', key + '.jpg')
     if not src:
         return os.path.exists(big)
-    if not os.path.exists(big) or os.path.getmtime(big) < os.path.getmtime(src):
+    if not os.path.exists(big) or os.path.getmtime(big) < os.path.getmtime(src) or not os.path.exists(small):
         im = Image.open(src).convert('RGB')
         im.resize((2560, 1440), Image.LANCZOS).save(big, quality=84, optimize=True, progressive=True)
         im.resize((400, 225), Image.LANCZOS).save(small, quality=76, optimize=True)
@@ -404,12 +417,12 @@ for rid in order_rooms:
         continue
     vs = []
     for p in views[rid]:
-        yaw0 = yaw0_of(p)
-        if not convert_pano(p['key'], yaw0):
+        yaw0, pitch0 = yaw0_of(p), pitch0_of(p)
+        if not convert_pano(p['key'], yaw0, pitch0):
             continue
         hdp = os.path.join(OUT, 'pano', p['key'] + '.hd.jpg')
         v = {'key': p['key'], 'img': f"./pano/{p['key']}.jpg", 'thumb': f"./thumb/{p['key']}.jpg", 'pos': [round(p['pos'][0], 2), round(p['pos'][2], 2)],
-             'yaw': round(yaw0, 1), 'hot': hots(p)}
+             'yaw': round(yaw0, 1), 'pitch': pitch0, 'hot': hots(p)}
         if os.path.exists(hdp):
             v['hd'] = f"./pano/{p['key']}.hd.jpg"
         if p['key'] in VIEW_LABEL:
@@ -481,7 +494,7 @@ if ext_pts:
     plans['buiten'] = {'vb': [round(min(xs) - m, 2), round(min(ys) - m, 2), round(max(xs) - min(xs) + 2 * m, 2), round(max(ys) - min(ys) + 2 * m, 2)],
                        'outline': path(fp), 'rooms': [], 'dots': [{'id': i, 'name': n, 'x': p[0], 'y': p[1]} for i, n, p in ext_pts]}
 
-start = 'X-steeg' if 'X-steeg' in have else rooms[0]['id']
+start = 'X-tuin' if 'X-tuin' in have else rooms[0]['id']
 data = {
     'band': BAND,
     'floors': [{'id': 'buiten', 'name': 'Buiten'}, {'id': 'RDC', 'name': 'Benedenverdieping'}, {'id': 'R1', 'name': 'Slaapverdieping'}, {'id': 'R2', 'name': 'Leefverdieping'}],

@@ -60,6 +60,23 @@ Elke keuze die niet rechtstreeks uit de plannen volgt, staat hier. De plannen zi
 - Bijkeuken: eiken fronten met een blad in marmer in plaats van rvs, met een tweede plafondspot. Het professionele fornuis blijft.
 - Houten oppervlakken: fijne, bijna evenwijdige jaarringen met een zachte vlam (vroeger een golvend patroon dat op multiplex leek).
 
+## Huisstijl van de opdrachtgever (laatste ronde)
+
+De opdrachtgever gaf deze afwerking op. Ze geldt voor alle beelden van de wandeling en staat boven de design bible waar die twee elkaar tegenspreken.
+
+- Hout binnen in lichtgrijze tinten (vloeren, wanden, plafonds), met donkergrijs hout als tweede afwerking op vast meubilair: kasten, keukenfronten, deuren, wandpanelen.
+- Wit Italiaans marmer met een groene adering ("groen gevlamd wit") voor steenvloeren, badkamers, wellness, haard en werkbladen. In het 3D-model zijn de steentexturen daarop aangepast: geen stippen meer, wel lange groene aders. Het woord "Algarve" uit het bericht is gelezen als de naam of de tint van die steen; welke steen het precies wordt, staat bij de punten ter bevestiging.
+- Geen groene meubels, kussens of tapijten. Groen zit alleen in de afwerking (de adering van het marmer) en in planten. Meubels en stoffen blijven in de stijl van de eerdere referenties: gebroken wit bouclé, linnen, zand, taupe, warmgrijze wol en enkele stukken in cognac leer.
+- Overal indirect licht: lichtlijnen in koven, achter panelen, onder meubels en in nissen. De kegellampen boven het keukeneiland zijn daarom geschrapt. Twee lusters zijn bewust gebleven (salon en eetkamer), omdat een bubbelluster in de referenties van de opdrachtgever zat. In slaapkamers en bibliotheek tekent het beeldmodel hier en daar een tafellamp met kap.
+- Domotica: KNX met bedieningen van Basalte. In de beelden is dat te zien als kleine vlakke toetsen naast de deuren, zonder leesbaar merk.
+
+## Ligging en buitenkant (laatste ronde)
+
+- Het chalet is een bestaand huis in het centrum van Megève, aan de Chemin du Maz. De buitenkant blijft zoals ze is: sokkel in breuksteen, crèmekleurige pleister, daarboven donker hout met luiken en gesneden balustrades. Er komen geen terrassen bij.
+- Op R+2 schuift de zuidwestgevel ter hoogte van de bibliotheek naar binnen. Zo ontstaat een groter, overdekt dakterras binnen de bestaande omtrek, bereikbaar via een schuifraam vanuit de bibliotheek. De diepte van die inspringing is op 2,0 m gezet: dat is een eigen aanname, geen maat van de opdrachtgever.
+- De kerk van Megève (toren met uivormige spits) staat in het model op ongeveer 100 m van het huis, aan de tuinzijde, in zuidzuidwestelijke richting. Richting en afstand zijn geschat op basis van de luchtfoto en de foto van het kerkplein die de opdrachtgever doorstuurde, niet opgemeten. De toren is te zien vanaf het dakterras, uit de ramen aan de tuinzijde en vanuit de tuin. Een spar in de tuin is verplaatst omdat hij de toren afdekte.
+- De luchtfoto, de foto van het kerkplein en de video's van de opdrachtgever zijn enkel bekeken. Ze zijn niet geüpload naar een beelddienst en staan niet in de repository.
+
 ## Technische ingrepen in het plan
 
 - In de traphallen staan op het plan dunne muurstukken die in de trapopening vallen (tekenresten rond de doorgang bij Fe-19). Die worden binnen de trapopening weggesneden, anders kan je de trap niet op.
@@ -80,14 +97,17 @@ Elke keuze die niet rechtstreeks uit de plannen volgt, staat hier. De plannen zi
 
 ## Fotorealistische wandeling
 
-- De beelden zijn sfeerbeelden: een interpretatie door een beeldmodel, geen exacte weergave. Standpunt, kamervorm, ramen, deuren en meubelopstelling volgen het 3D-model en dus het plan. Afwerking, decoratie, stoffen, kunst, planten en het uitzicht door de ramen zijn door het beeldmodel ingevuld en kunnen van beeld tot beeld licht verschillen, ook tussen twee standpunten van dezelfde ruimte.
-- Elk beeld is nagekeken op grove fouten (verzonnen of verdwenen ramen en deuren, verkeerde ruimte achter een opening). Twee beelden zijn daarom opnieuw gemaakt: wellness (er stond een sauna in de doorgang naar de inkom) en badkamer 3 (een zwart schuin paneel in de douche).
-- De wandeling toont vaste standpunten, geen vrije beweging: 40 ruimtes, waarvan 13 met twee of meer standpunten. De overgang tussen beelden is een zachte overvloeier met een lichte camerabeweging. Die beweging is na de opmerking dat alles te dichtbij aanvoelde kleiner gemaakt, zodat er minder van het beeld wegvalt.
-- Bovenaanzicht per verdieping: drie extra beelden waarin de verdieping zonder dak en plafond van recht boven te zien is. Ze zijn gemaakt uit een doorsnede van het 3D-model, dus de indeling volgt het plan; de afwerking is door het beeldmodel ingevuld. Elke ruimte heeft er een klikpunt met een korte naam (bijvoorbeeld Kamer 3, Bad 3, Overloop). De posities zijn berekend uit de plattegrond en twee zijn met de hand verlegd (zwembad en bed van de mastersuite). De dakverdieping en de buitenaanleg rond het gebouw in deze beelden zijn sfeer, geen ontwerp.
-- Telefoon rechtop: het beeld is liggend (16:9). Rechtop zou maar ongeveer een kwart van elk beeld zichtbaar zijn, wat het gevoel van te dichtbij versterkt. Daarom toont de wandeling zich op een telefoon standaard een kwartslag gedraaid en kantelt de kijker het toestel. Dit is een eigen keuze, niet gevraagd door de opdrachtgever; ze is met een knop om te schakelen naar staand.
-- Klikpunten: 49 in de ruimtes en 37 in de bovenaanzichten. Ze zijn berekend uit de deurposities in het 3D-model en daarna met de hand nagekeken en bijgestuurd op controlebladen. Waar een deur niet in beeld is, bereik je de ruimte via de pijlen, de plattegrond of de ruimtelijst. Een klikpunt dat op een smal of laag scherm onder de titel, de tekst of de miniaturen zou vallen, wordt verborgen: dezelfde ruimte staat dan bij de knoppen onder de tekst. Elke ruimte is bereikbaar.
-- Enkele verbindingen zijn bij benadering geplaatst: van buiten naar terras en voordeur, en de trap tussen de verdiepingen (het punt staat op de trap of de doorgang die in beeld is).
-- Kleine ruimtes zonder eigen bruikbaar standpunt in het 3D-model kregen een enkel beeld.
+- De beelden zijn sfeerbeelden: een interpretatie door een beeldmodel, geen exacte weergave. Standpunt, kamervorm, ramen, deuren en meubelopstelling volgen het 3D-model en dus het plan. Afwerking, decoratie, stoffen, kunst, planten en het uitzicht door de ramen zijn door het beeldmodel ingevuld en kunnen van ruimte tot ruimte licht verschillen.
+- Elke ruimte is een rondkijkbeeld: 360 graden in de breedte en 154 graden in de hoogte. Recht omhoog en recht omlaag zijn afgesneden, omdat het beeldmodel een volledige bol niet betrouwbaar tekent. Je kijkt rond door te slepen en loopt naar een andere ruimte via een punt bij een deur, een trap of op de vloer. Vrij rondlopen tussen de standpunten kan niet: daarvoor is een echt 3D-model met die afwerking nodig.
+- 42 standpunten: 3 buiten (steeg, kopgevel, tuin), 10 op RDC, 18 op R+1 en 11 op R+2. De wellness en het dakterras hebben er elk twee.
+- Elk beeld is nagekeken op grove fouten (verzonnen of verdwenen ramen en deuren, verkeerde ruimte achter een opening, groene meubels, leesbare merknamen). De wellness (twee standpunten) en het gastentoilet op RDC zijn een tweede keer gemaakt, nadat de steen in het 3D-model was aangepast: in de eerste versie had de vloer stippen en was de adering grijs in plaats van groen. De keuken is ook een tweede keer gemaakt: in de eerste versie lag er achter het schuifraam een tuin op de begane grond, terwijl daar het overdekte dakterras van R+2 ligt.
+- In de wasruimte tekende het beeldmodel een bestaande merknaam op de twee wasmachines. Die is met `tools/tour/retouch.py` weggewerkt. Het opschrift op de ski's en op het toestel in de technische ruimte is onleesbaar en is zo gebleven.
+- De naad waar de linker- en de rechterrand van een rondkijkbeeld elkaar raken, is bij het omzetten bijgewerkt. Bij enkele ruimtes blijft daar een lichte overgang zichtbaar.
+- Startkijkrichting: per standpunt met de hand gekozen op de controlebladen (`tools/tour/yaw0.json`), zodat je bij het binnenkomen het mooiste deel van de ruimte ziet en niet een muur. Waar dat helpt, kantelt de blik bij het binnenkomen licht omlaag (binnen, zodat vloer en meubels in beeld komen) of omhoog (buiten, zodat de hele gevel in beeld komt). In kleine kamers blijft een deel van de ruimte dichtbij: het standpunt ligt daar noodgedwongen dicht bij bed of wand.
+- De wandeling begint buiten aan de tuinzijde, met de gevel en de balkons in beeld, en gaat dan langs de kopgevel (met de kerktoren) naar de voordeur aan de Chemin du Maz.
+- Bovenaanzicht per verdieping: drie beelden waarin de verdieping zonder dak en plafond van recht boven te zien is, opnieuw gemaakt in de nieuwe afwerking en met het ingesprongen dakterras op R+2. Ze komen uit een doorsnede van het 3D-model, dus de indeling volgt het plan. Elke ruimte heeft er een klikpunt met een korte naam. In het bovenaanzicht van R+2 neigden een fauteuil en de zetel van de bibliotheek naar olijfgroen: die tint is in het beeld bijgestuurd naar taupe.
+- Telefoon: de wandeling werkt staand en liggend. De gedraaide weergave van de vroegere vlakke beelden is niet meer nodig, omdat je nu zelf rondkijkt.
+- Looppunten: berekend uit de deur- en trapposities in het 3D-model en daarna nagekeken op controlebladen. Enkele verbindingen zijn bij benadering geplaatst: van buiten naar terras en voordeur, en de trap tussen de verdiepingen (het punt staat op de trap of de doorgang die in beeld is). Waar een deur niet in beeld is, bereik je de ruimte via de pijlen, de plattegrond of de ruimtelijst. Elke ruimte is bereikbaar.
 - Bewegende beelden (korte filmpjes per ruimte) zijn niet gemaakt: dat kost merkbaar meer credits en is aan de opdrachtgever om te beslissen.
 
 ## Te bevestigen door de opdrachtgever
@@ -97,3 +117,8 @@ Elke keuze die niet rechtstreeks uit de plannen volgt, staat hier. De plannen zi
 3. Terreinpeilen rondom (NE op ±0,00, terras SO op +1,05) en de inplanting op het perceel.
 4. Gevelmaterialen: hoogte van de stenen sokkel en de soort gevelhout.
 5. Diepte van het zwembad en de inrichting van de wellness (sauna met infrarood, hammam, douche).
+6. Diepte van de inspringing bij de bibliotheek op R+2 (nu 2,0 m) en de breedte van het schuifraam naar het dakterras.
+7. De steen: wit Italiaans marmer met groene adering is zo gelezen uit het bericht. Welke steen het precies is (en wat "Algarve" daarin betekent) bepaalt de tint en de tekening van de aders.
+8. Plaats van de kerktoren ten opzichte van het huis (nu geschat op ongeveer 100 m, in zuidzuidwestelijke richting).
+9. De twee lusters (salon en eetkamer) en de tafellampen in de slaapkamers: houden, of ook daar alleen indirect licht.
+10. Of beelden uit de eigen video's van de opdrachtgever als referentie naar de beelddienst mogen. Tot nu toe is dat niet gebeurd.

@@ -1,6 +1,7 @@
 # Het originele plan-PDF bevat adres- en contactgegevens en blijft lokaal (repo is publiek).
 plan/*.pdf
 tools/analysis/__pycache__/
+tools/tour/__pycache__/
 node_modules/
 dist/
 export/shots/

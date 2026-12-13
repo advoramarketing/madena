@@ -2,7 +2,7 @@
 
 Dit project bevat twee versies van hetzelfde chalet:
 
-1. **De fotorealistische wandeling** in `tour/`: 58 fotorealistische beelden van alle 40 ruimtes en de buitenkant, met een bovenaanzicht per verdieping. Je klikt van kamer naar kamer, met plattegrond en een begeleide rondleiding. Dit is de versie voor de klant.
+1. **De fotorealistische wandeling** in `tour/`: 42 rondkijkbeelden (360 graden) van alle ruimtes, het dakterras en de buitenkant, met een bovenaanzicht per verdieping. Je kijkt in elke ruimte vrij rond en loopt via deuren en trappen naar de volgende, met plattegrond en een begeleide rondleiding. Dit is de versie voor de klant.
 2. **Het 3D-model** in `src/`: de technische basis, opgebouwd uit de plannen. Hieruit komen de camerastandpunten en de indeling van elk beeld.
 
 ## Fotorealistische wandeling (`tour/`)
@@ -11,20 +11,26 @@ Dit project bevat twee versies van hetzelfde chalet:
 
 | Actie | Desktop | Mobiel |
 | --- | --- | --- |
-| Naar een andere ruimte | klik op een punt in het beeld, of pijl links en rechts | tik op een punt, of de pijlen onderaan |
-| Ander standpunt in dezelfde ruimte | miniaturen onderaan, of pijl omhoog en omlaag | miniaturen onderaan |
+| Rondkijken | slepen, of pijl links en rechts | vegen |
+| In- en uitzoomen | muiswiel | knijpen met twee vingers |
+| Naar een andere ruimte lopen | klik op een punt bij een deur, een trap of op de vloer; pijl omhoog loopt naar het punt recht voor je | tik op een punt |
+| Vorige of volgende ruimte | pijlen links en rechts in beeld, of PageUp en PageDown | pijlen onderaan |
+| Tekst tonen of verbergen | klik op de titel | tik op de titel |
 | Bovenaanzicht van de verdieping | knop Bovenaanzicht, daarna klik op een ruimte | knop met de lagen, daarna tik op een ruimte |
-| Plattegrond en ruimtelijst | knop Plattegrond | knop Plattegrond |
-| Begeleide rondleiding (23 haltes) | knop Rondleiding | knop Rondleiding |
-| Staand of liggend beeld | niet van toepassing | knop met het toestel, of de link op het startscherm |
+| Plattegrond en ruimtelijst | knop Plattegrond, of de kleine kaart rechtsboven | knop Plattegrond |
+| Begeleide rondleiding | knop Rondleiding, of spatie | knop Rondleiding |
 
-Op een telefoon die rechtop gehouden wordt, toont de wandeling zich een kwartslag gedraaid, zodat het volledige beeld zichtbaar is. Je kantelt het toestel. Wie liever staand kijkt, schakelt om met de knop rechtsboven: dan is het beeld bijgesneden en sleep je opzij.
+Elke ruimte is een rondkijkbeeld: 360 graden in de breedte en 154 graden in de hoogte (recht omhoog en recht omlaag zijn afgesneden). Op de plattegrond zie je waar je staat en in welke richting je kijkt. Zonder WebGL toont de wandeling hetzelfde beeld als een vlakke strook die je opzij sleept.
+
+Huisstijl van de beelden, zoals de opdrachtgever die opgaf: hout in lichtgrijze tinten met donkergrijs hout als tweede afwerking, wit Italiaans marmer met groene adering, meubels en stoffen in neutrale tinten (geen groene meubels), overal indirect licht en bediening met KNX-toetsen van Basalte.
 
 Hoe de beelden gemaakt zijn:
 
-1. `tools/shots/` rendert per ruimte een of twee voorbeelden uit het 3D-model (16:9), in `export/bron/`. Zo kloppen camerastandpunt, kamervorm, ramen, deuren en meubelopstelling met het plan. `tools/shots/top.mjs` maakt per verdieping een bovenaanzicht van het opengesneden model en schrijft de positie van elke ruimte in dat beeld naar `tools/tour/top-meta.json`.
-2. Elk voorbeeld gaat als referentie naar een beeldmodel (Higgsfield, Nano Banana 3, 2K), met een vaste opdracht: zelfde standpunt en indeling, maar met echte materialen, echt licht en fijn afgewerkte meubels. De opdracht staat in `NOTES/assets.md`.
-3. `python3 tools/tour/build.py <map met de PNG-renders>` zet de beelden om naar `tour/img` en `tour/thumb`, berekent de klikpunten uit de deurposities (`tools/tour/meta.json`, met handmatige correcties in `tools/tour/hotspots.json`), tekent de plattegronden uit `data/chalet.json` en schrijft `tour/data.js`. Met `--debug <map>` komen er controlebladen met raster en klikpunten.
+1. `tools/shots/pano.mjs` neemt per standpunt (`tools/tour/pano-points.json`) zes kubusvlakken op uit het 3D-model. `tools/tour/equirect.py` zet die om naar een rondkijkband van 21:9 en `tools/tour/grade.py` haalt de warme zweem van de schemeropname eruit, zodat hout grijs leest en marmer wit. De banden staan in `export/bron/pano/`. Zo kloppen standpunt, kamervorm, ramen, deuren en meubelopstelling met het plan. `tools/shots/top.mjs` maakt per verdieping een bovenaanzicht van het opengesneden model (`export/bron/boven-*.jpg`, met de ligging van elke ruimte in `tools/tour/top-meta.json`).
+2. Elke band gaat als referentie naar een beeldmodel (Higgsfield, Nano Banana 3, 21:9 op 4K; de bovenaanzichten 16:9 op 2K), met een vaste opdracht: zelfde projectie en indeling, maar met echte materialen en echt licht. `python3 tools/tour/prompts.py` schrijft de opdracht per standpunt naar `tools/tour/pano-prompts.json` en per bovenaanzicht naar `tools/tour/top-prompts.json`.
+3. `python3 tools/tour/build.py <map met de renders>` zet de beelden om naar `tour/pano`, `tour/img` en `tour/thumb`, werkt de naad tussen linker- en rechterrand bij, berekent de looppunten uit de deur- en trapposities in `data/chalet.json` (met handmatige correcties in `tools/tour/hotspots.json` en de startkijkrichting per standpunt in `tools/tour/yaw0.json`), tekent de plattegronden en schrijft `tour/data.js`. Met `--debug <map>` komen er controlebladen met raster en looppunten.
+
+Twee hulpjes voor de nacontrole: `tools/tour/persp.py` maakt uit een band een gewoon controlebeeld in een gekozen kijkrichting, en `tools/tour/retouch.py` vult een aangeduid vlakje in de band met de omliggende kleur (gebruikt om een merknaam weg te halen die het beeldmodel zelf op de wasmachines had getekend).
 
 De teksten, de volgorde en de rondleiding staan bovenaan in `tools/tour/build.py`.
 
@@ -73,9 +79,9 @@ src/ui/                 interface: intro, ruimtelijst, minimap, verdiepingen, li
 tools/analysis/         plananalyse (Python, PyMuPDF)
 tools/shots/            schermafdrukken per kamer, vaste camerapunten, video
 tools/debug/            tests zonder browser (trappen, deuren, inrichting)
-tools/tour/             bouwt de fotorealistische wandeling (build.py, meta.json, top-meta.json, hotspots.json)
+tools/tour/             bouwt de fotorealistische wandeling (build.py, prompts.py, equirect.py, pano-points.json, hotspots.json)
 tour/                   de fotorealistische wandeling (statische site)
-export/bron/            voorbeelden uit het 3D-model, de basis voor de fotorealistische beelden
+export/bron/            rondkijkbanden en bovenaanzichten uit het 3D-model, de basis voor de fotorealistische beelden
 NOTES/                  design bible, plananalyse, assumpties, ruimtefiches, referenties, assets, checklist
 export/stills/          stilstaande beelden
 export/rondleiding.mp4  videorondleiding

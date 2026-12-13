@@ -1,156 +1,347 @@
-// Fotorealistische wandeling: toont per ruimte een of meer renders, met doorklikpunten, plattegrond en rondleiding.
+// Wandeling met rondkijkbeelden: per standpunt een band van 360 graden, met looppunten, plattegrond en rondleiding.
 (() => {
   const T = window.TOUR;
   const $ = (s, r = document) => r.querySelector(s);
   const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
-  const app = $('#app'), viewer = $('#viewer'), loader = $('#loader');
-  const layers = [$('#layerA'), $('#layerB')].map((root) => ({
-    root, stage: $('.stage', root), img: $('img', root), video: $('video', root), hots: $('.hots', root),
-    px: 0, py: 0, walk: null, arrive: null, born: 0, view: null,
-  }));
+  const app = $('#app'), viewer = $('#viewer'), loader = $('#loader'), canvas = $('#gl'), hotBox = $('#hots');
+  const flat = { root: $('#flat'), stage: $('#flat .flat-stage'), img: $('#flat img'), hots: $('#flat .flat-hots'), x: 0, dw: 1, dh: 1 };
+  const strips = [$('#stripA'), $('#stripB')];
   const rooms = T.rooms, byId = new Map(rooms.map((r) => [r.id, r]));
   const floorName = new Map(T.floors.map((f) => [f.id, f.name]));
   const order = T.order.filter((id) => byId.has(id));
-  const AR = T.aspect || 16 / 9;
+  const RAD = Math.PI / 180;
+  const BAND = (T.band || 360 * 9 / 21) * RAD;
   const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const TOUR_HOLD = 9000;
+  const TOUR_HOLD = 10000;
+  const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
+  const ease = (t) => (t <= 0 ? 0 : t >= 1 ? 1 : 1 - Math.pow(1 - t, 3));
+  const smooth = (t) => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t));
+  const wrap = (d) => ((((d + 180) % 360) + 360) % 360) - 180;
 
-  let cur = 0, state = { room: null, view: 0 }, busy = false, queued = null;
-  let W = 1, H = 1, dw = 1, dh = 1;
-  let pointer = { x: 0.5, y: 0.5, active: false }, drag = null, userPanned = false;
+  let W = 1, H = 1, dpr = 1;
+  let state = { room: null, view: 0 };
+  let cur = null; // { room, view, entry }
+  let fade = null; // overgang tussen twee beelden
+  let busy = false, queued = null;
+  const cam = { yaw: 0, pitch: -3, fov: 98 }; // graden; fov langs de lange zijde van het scherm
+  let vel = { yaw: 0, pitch: 0 }, camAnim = null, touched = false, lastMove = 0;
   let touring = false, tourIdx = 0, tourStart = 0, tourTimer = 0;
+  let dirty = true;
 
-  // ---------------------------------------------------------------- beeldopbouw
-  // Een staande telefoon toont van een liggend beeld maar een kwart van de breedte. Daarom draait de hele wandeling
-  // daar een kwartslag: je kantelt het toestel en ziet het volledige beeld. Met de knop kan je terug naar staand.
-  let rotPref = true;
-  const small = () => W < 720 || app.classList.contains('rot');
-  function applyRot() {
-    const w = window.innerWidth, h = window.innerHeight;
-    const phone = w < 620 && w / h < 0.72;
-    const on = phone && rotPref;
-    app.classList.toggle('can-rot', phone);
-    app.classList.toggle('rot', on);
-    app.style.width = on ? h + 'px' : '';
-    app.style.height = on ? w + 'px' : '';
+  // ---------------------------------------------------------------- tekenen met WebGL
+  function initGL() {
+    const opts = { antialias: false, alpha: false, depth: false, stencil: false, powerPreference: 'high-performance' };
+    let gl = null, v2 = false;
+    try {
+      gl = canvas.getContext('webgl2', opts); v2 = !!gl;
+      if (!gl) gl = canvas.getContext('webgl', opts) || canvas.getContext('experimental-webgl', opts);
+    } catch (e) { gl = null; }
+    if (!gl) return null;
+    const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null; };
+    const vs = sh(gl.VERTEX_SHADER, 'attribute vec2 p; varying vec2 v; void main(){ v = p; gl_Position = vec4(p, 0.0, 1.0); }');
+    const fs = sh(gl.FRAGMENT_SHADER, [
+      '#ifdef GL_FRAGMENT_PRECISION_HIGH', 'precision highp float;', '#else', 'precision mediump float;', '#endif',
+      'varying vec2 v; uniform sampler2D t; uniform vec3 r, u, f; uniform float band, alpha;',
+      'void main(){',
+      '  vec3 d = normalize(f + v.x * r + v.y * u);',
+      '  float uu = fract(atan(d.x, -d.z) / 6.28318530718);',
+      '  float vv = clamp(0.5 - asin(clamp(d.y, -1.0, 1.0)) / band, 0.002, 0.998);',
+      '  gl_FragColor = vec4(texture2D(t, vec2(uu, vv)).rgb, alpha);',
+      '}'].join('\n'));
+    if (!vs || !fs) return null;
+    const prog = gl.createProgram();
+    gl.attachShader(prog, vs); gl.attachShader(prog, fs); gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return null;
+    gl.useProgram(prog);
+    const buf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(prog, 'p');
+    gl.enableVertexAttribArray(loc);
+    gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    gl.enable(gl.BLEND);
+    gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+    const U = {};
+    for (const n of ['t', 'r', 'u', 'f', 'band', 'alpha']) U[n] = gl.getUniformLocation(prog, n);
+    gl.uniform1i(U.t, 0);
+    gl.uniform1f(U.band, BAND);
+    return { gl, v2, U, max: gl.getParameter(gl.MAX_TEXTURE_SIZE) };
   }
+  let G = initGL();
+  if (!G) app.classList.add('no-gl');
+  const mem = navigator.deviceMemory || 8;
+  const phone = Math.min(window.screen.width, window.screen.height) < 700;
+  const canHd = () => !!G && G.max >= 8192 && mem >= 4;
+  const budget = () => (phone ? 3.3 : 6.5); // hoeveel beelden in het geheugen blijven (scherp beeld telt dubbel)
+
+  function basis(yaw, pitch) {
+    const y = yaw * RAD, p = pitch * RAD;
+    const f = [Math.sin(y) * Math.cos(p), Math.sin(p), -Math.cos(y) * Math.cos(p)];
+    const r = [Math.cos(y), 0, Math.sin(y)];
+    const u = [r[1] * f[2] - r[2] * f[1], r[2] * f[0] - r[0] * f[2], r[0] * f[1] - r[1] * f[0]];
+    return { f, r, u };
+  }
+  /** halve beeldhoeken (tangens) horizontaal en verticaal bij een fov langs de lange zijde */
+  function tans(fov) {
+    const t = Math.tan((fov * RAD) / 2);
+    return W >= H ? [t, (t * H) / W] : [(t * W) / H, t];
+  }
+  const fovRange = () => (W >= H ? [48, 112] : [58, 118]);
+  function limitCam() {
+    const [lo, hi] = fovRange();
+    cam.fov = clamp(cam.fov, lo, hi);
+    const maxP = Math.max(0, (BAND / 2 - Math.atan(tans(cam.fov)[1])) / RAD - 1.2);
+    cam.pitch = clamp(cam.pitch, -maxP, maxP);
+    cam.yaw = ((cam.yaw % 360) + 360) % 360;
+  }
+  function drawPano(entry, yaw, pitch, fov, alpha) {
+    const { gl, U } = G;
+    const b = basis(yaw, pitch), [th, tv] = tans(fov);
+    gl.bindTexture(gl.TEXTURE_2D, entry.tex);
+    gl.uniform3f(U.r, b.r[0] * th, b.r[1] * th, b.r[2] * th);
+    gl.uniform3f(U.u, b.u[0] * tv, b.u[1] * tv, b.u[2] * tv);
+    gl.uniform3f(U.f, b.f[0], b.f[1], b.f[2]);
+    gl.uniform1f(U.alpha, alpha);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  }
+  /** schermpositie van een kijkrichting; null als het punt achter de kijker ligt */
+  function project(yaw, pitch) {
+    if (!G) {
+      const k = stripScale();
+      return { x: W / 2 + wrap(yaw - cam.yaw) * k, y: H / 2 - (pitch - cam.pitch) * k, z: 1 };
+    }
+    const b = basis(cam.yaw, cam.pitch), [th, tv] = tans(viewFov());
+    const y = yaw * RAD, p = pitch * RAD;
+    const d = [Math.sin(y) * Math.cos(p), Math.sin(p), -Math.cos(y) * Math.cos(p)];
+    const z = d[0] * b.f[0] + d[1] * b.f[1] + d[2] * b.f[2];
+    if (z < 0.12) return null;
+    const x = (d[0] * b.r[0] + d[1] * b.r[1] + d[2] * b.r[2]) / z / th, yy = (d[0] * b.u[0] + d[1] * b.u[1] + d[2] * b.u[2]) / z / tv;
+    return { x: (W / 2) * (1 + x), y: (H / 2) * (1 - yy), z };
+  }
+  /** de fov waarmee nu getekend wordt (tijdens het lopen even wijder) */
+  function viewFov() {
+    if (fade && fade.walk) return cam.fov * (1 + 0.32 * (1 - ease((performance.now() - fade.t0) / fade.dur)));
+    return cam.fov;
+  }
+
+  // ---------------------------------------------------------------- beelden laden
+  const imgCache = new Map();
+  function loadImg(src) {
+    if (!imgCache.has(src)) {
+      imgCache.set(src, new Promise((res, rej) => {
+        const im = new Image();
+        im.decoding = 'async';
+        im.onload = () => (im.decode ? im.decode().then(() => res(im), () => res(im)) : res(im));
+        im.onerror = () => { imgCache.delete(src); rej(new Error('beeld laadt niet: ' + src)); };
+        im.src = src;
+      }));
+      if (imgCache.size > 14) imgCache.delete(imgCache.keys().next().value);
+    }
+    return imgCache.get(src);
+  }
+  const texCache = new Map(); // src van het gewone beeld -> { tex, hd, used, src }
+  function upload(im) {
+    const { gl, v2, max } = G;
+    let source = im;
+    if (im.naturalWidth > max) { // te groot voor dit toestel: verkleinen
+      const c = document.createElement('canvas');
+      c.width = max; c.height = Math.round((im.naturalHeight * max) / im.naturalWidth);
+      c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+      source = c;
+    }
+    const tex = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, source);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, v2 ? gl.REPEAT : gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    return tex;
+  }
+  function trimCache() {
+    let weight = 0;
+    for (const e of texCache.values()) weight += e.hd ? 2.2 : 1;
+    const keep = new Set([cur && cur.entry, fade && fade.from && fade.from.entry]);
+    const old = [...texCache.values()].filter((e) => !keep.has(e)).sort((a, b) => a.used - b.used);
+    while (weight > budget() && old.length) {
+      const e = old.shift();
+      if (G && e.tex) G.gl.deleteTexture(e.tex);
+      texCache.delete(e.src);
+      weight -= e.hd ? 2.2 : 1;
+    }
+  }
+  async function entryFor(view) {
+    let e = texCache.get(view.img);
+    if (!e) {
+      const im = await loadImg(view.img);
+      e = texCache.get(view.img);
+      if (!e) {
+        e = { src: view.img, tex: G ? upload(im) : null, hd: false, used: 0 };
+        texCache.set(view.img, e);
+      }
+    }
+    e.used = performance.now();
+    return e;
+  }
+  /** vervangt het beeld van het huidige standpunt door de scherpe versie, als het toestel dat aankan */
+  let hdTimer = 0;
+  function sharpen() {
+    clearTimeout(hdTimer);
+    if (!cur || cur.view.top || !cur.view.hd || !canHd() || cur.entry.hd) return;
+    const mine = cur;
+    hdTimer = setTimeout(async () => {
+      try {
+        const im = await loadImg(mine.view.hd);
+        if (cur !== mine || !G || mine.entry.hd) return;
+        const tex = upload(im);
+        G.gl.deleteTexture(mine.entry.tex);
+        mine.entry.tex = tex; mine.entry.hd = true;
+        imgCache.delete(mine.view.hd);
+        trimCache();
+        dirty = true;
+      } catch (e) { /* het gewone beeld blijft staan */ }
+    }, 700);
+  }
+  canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); });
+  canvas.addEventListener('webglcontextrestored', async () => {
+    texCache.clear();
+    G = initGL();
+    if (cur && !cur.view.top && G) { cur.entry = await entryFor(cur.view); dirty = true; sharpen(); }
+  });
+
+  // ---------------------------------------------------------------- noodoplossing zonder WebGL: de band als schuivend beeld
+  let stripCur = 0;
+  const stripScale = () => (H * 1.9) / (BAND / RAD); // pixels per graad
+  function drawStrip() {
+    const k = stripScale(), ih = H * 1.9, iw = ih * (21 / 9);
+    const s = strips[stripCur];
+    s.style.backgroundSize = `${iw}px ${ih}px`;
+    s.style.backgroundPosition = `${W / 2 - (cam.yaw / 360) * iw}px ${H / 2 - ih / 2 + cam.pitch * k}px`;
+  }
+
+  // ---------------------------------------------------------------- opbouw en lus
   function layout() {
-    applyRot();
-    W = viewer.clientWidth; H = viewer.clientHeight;
-    if (W / H >= AR) { dw = W; dh = W / AR; } else { dh = H; dw = H * AR; }
-    for (const L of layers) { L.stage.style.width = dw + 'px'; L.stage.style.height = dh + 'px'; }
+    W = viewer.clientWidth || 1; H = viewer.clientHeight || 1;
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    if (G) {
+      canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+      G.gl.viewport(0, 0, canvas.width, canvas.height);
+    }
+    // bovenaanzicht: volledig in beeld, op een staand scherm hoog genoeg om te lezen en dan opzij te slepen
+    const ar = 16 / 9;
+    let dh = Math.min(H, W / ar);
+    if (W < H) dh = Math.max(dh, H * 0.6);
+    flat.dh = dh; flat.dw = dh * ar;
+    flat.stage.style.width = flat.dw + 'px'; flat.stage.style.height = flat.dh + 'px';
+    placeFlat();
+    limitCam();
+    dirty = true;
   }
-  const ease = (t) => (t < 0 ? 0 : t > 1 ? 1 : 1 - Math.pow(1 - t, 3));
+  function placeFlat() {
+    const slack = Math.max(0, (flat.dw - W) / 2);
+    flat.x = clamp(flat.x, -slack, slack);
+    flat.stage.style.transform = `translate3d(${((W - flat.dw) / 2 + flat.x).toFixed(1)}px, ${((H - flat.dh) / 2).toFixed(1)}px, 0)`;
+  }
 
+  let lastT = performance.now(), drawn = '';
   function frame(now) {
-    for (const L of layers) {
-      if (!L.view) continue;
-      const age = (now - L.born) / 1000;
-      // trage zoom en lichte beweging, zodat het beeld leeft
-      let s = L.view.top ? 1 : calm ? 1.02 : 1.025 + 0.02 * Math.sin(age / 7 + L.phase);
-      const slackX = (dw * s - W) / 2, slackY = (dh * s - H) / 2;
-      let tx, ty;
-      if (L === layers[cur] && !L.walk) {
-        if (drag || userPanned) { tx = L.px; ty = L.py; }
-        else if (slackX > 80) { tx = calm ? 0 : 0.55 * Math.sin(age / 11 + L.phase); ty = 0; L.px = tx; L.py = ty; }
-        else { tx = pointer.active ? (0.5 - pointer.x) * 1.6 : 0; ty = pointer.active ? (0.5 - pointer.y) * 1.6 : 0; }
-        L.cx += (Math.max(-1, Math.min(1, tx)) - L.cx) * 0.06;
-        L.cy += (Math.max(-1, Math.min(1, ty)) - L.cy) * 0.06;
+    const dt = Math.min(64, now - lastT); lastT = now;
+    const isPano = cur && !cur.view.top;
+    if (isPano) {
+      if (camAnim) {
+        const k = ease((now - camAnim.t0) / camAnim.dur);
+        cam.yaw = camAnim.y0 + camAnim.dy * k;
+        cam.pitch = camAnim.p0 + (camAnim.p1 - camAnim.p0) * k;
+        if (k >= 1) { const done = camAnim.done; camAnim = null; if (done) done(); }
+      } else if (!drag) {
+        if (Math.abs(vel.yaw) > 0.0004 || Math.abs(vel.pitch) > 0.0004) { // uitlopen na het slepen
+          cam.yaw += vel.yaw * dt; cam.pitch += vel.pitch * dt;
+          const damp = Math.exp(-dt / 260);
+          vel.yaw *= damp; vel.pitch *= damp;
+        } else if (!calm && !fade && !app.classList.contains('panel-open')) {
+          // rustig meedraaien: tijdens de rondleiding, en bij aankomst zolang er niets is aangeraakt
+          if (touring) cam.yaw += dt * 0.0042;
+          else if (!touched && now - lastMove > 2600) cam.yaw += dt * 0.0016;
+        }
       }
-      let x = (W - dw * s) / 2 + L.cx * slackX, y = (H - dh * s) / 2 + L.cy * slackY;
-      if (L.arrive) {
-        const k = ease((now - L.arrive.t0) / 1500);
-        const z = 1 + 0.09 * (1 - k);
-        x = W / 2 + z * (x - W / 2); y = H / 2 + z * (y - H / 2); s *= z;
-        if (k >= 1) L.arrive = null;
-      }
-      if (L.walk) {
-        const k = ease((now - L.walk.t0) / 1100);
-        const z = 1 + 0.55 * k;
-        x = L.walk.qx + z * (x - L.walk.qx); y = L.walk.qy + z * (y - L.walk.qy); s *= z;
-      }
-      L.tx = x; L.ty = y; L.s = s;
-      L.stage.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) scale(${s.toFixed(5)})`;
+      limitCam();
     }
-    if (++cullTick % 12 === 0) cullHots();
-    if (touring) {
-      const k = Math.min(1, (now - tourStart) / TOUR_HOLD);
-      $('#tourbar i').style.width = ((tourIdx + k) / T.route.length) * 100 + '%';
+    if (fade && now - fade.t0 >= fade.dur) { fade = null; dirty = true; }
+    const sig = isPano ? `${cam.yaw.toFixed(3)},${cam.pitch.toFixed(3)},${cam.fov.toFixed(2)}` : 'top';
+    if (dirty || fade || sig !== drawn) {
+      drawn = sig; dirty = false;
+      if (G && isPano) {
+        const { gl } = G;
+        if (fade && fade.from) {
+          const k = ease((now - fade.t0) / fade.dur);
+          drawPano(fade.from.entry, fade.from.yaw, fade.from.pitch, fade.from.fov * (fade.walk ? 1 - 0.38 * k : 1), 1);
+          drawPano(cur.entry, cam.yaw, cam.pitch, viewFov(), smooth(k * 1.15));
+        } else {
+          drawPano(cur.entry, cam.yaw, cam.pitch, viewFov(), 1);
+        }
+        gl.flush();
+      } else if (isPano) drawStrip();
+      placeHots();
+      turnCone();
     }
+    if (touring) $('#tourbar i').style.width = ((tourIdx + Math.min(1, (now - tourStart) / TOUR_HOLD)) / T.route.length) * 100 + '%';
     requestAnimationFrame(frame);
   }
 
-  // een klikpunt dat onder de titel, de tekst, de miniaturen of een pijl valt, verdwijnt: die ruimte staat ook bij de knoppen onder de tekst
-  let cullTick = 0;
-  function cullHots() {
-    const L = layers[cur];
-    if (!L || !L.hots.children.length || L.walk || L.arrive) return;
-    const zones = [];
-    for (const sel of ['#infoFloor', '#infoTitle', '#infoText', '#infoLinks', '#views', '#btnPrev', '#btnNext']) {
-      const e = $(sel);
-      const r = e && e.getBoundingClientRect();
-      if (r && r.width && r.height) zones.push(r);
-    }
-    const pad = L.view.top ? 12 : 24;
-    for (const b of L.hots.children) {
-      const d = b.firstElementChild.getBoundingClientRect();
-      const x = d.left + d.width / 2, y = d.top + d.height / 2;
-      const hit = zones.some((r) => x > r.left - pad && x < r.right + pad && y > r.top - pad && y < r.bottom + pad);
-      if (b.classList.contains('under') !== hit) { b.classList.toggle('under', hit); b.tabIndex = hit ? -1 : 0; }
-    }
-  }
-
-  const preloaded = new Map();
-  function preload(src) {
-    if (!preloaded.has(src)) {
-      preloaded.set(src, new Promise((res) => {
-        const im = new Image();
-        im.onload = () => (im.decode ? im.decode().then(() => res(src), () => res(src)) : res(src));
-        im.onerror = () => res(src);
-        im.src = src;
-      }));
-    }
-    return preloaded.get(src);
-  }
-
-  function buildHots(L, room, view) {
-    L.hots.innerHTML = '';
+  // ---------------------------------------------------------------- looppunten
+  let hotEls = [];
+  const ICON = { up: 'hot-up', down: 'hot-down', walk: 'hot-walk', out: 'hot-out', door: '' };
+  function buildHots(room, view) {
+    hotBox.innerHTML = ''; hotEls = [];
+    flat.hots.innerHTML = '';
     for (const h of view.hot || []) {
       const to = byId.get(h.to);
       if (!to) continue;
-      // naam links van het punt als het punt rechts in beeld staat of als er vlak rechts ervan nog een punt ligt
-      const crowded = view.hot.some((g) => g !== h && g.x > h.x && g.x - h.x < 0.24 && Math.abs(g.y - h.y) < 0.08);
-      const b = el('button', view.top ? 'hot mini' : 'hot' + (h.x > 0.72 || (crowded && h.x > 0.2) ? ' left' : ''), `<span class="hot-dot"></span><span class="hot-lbl">${h.label || to.name}</span>`);
-      b.style.left = h.x * 100 + '%'; b.style.top = h.y * 100 + '%';
-      b.title = 'Naar ' + to.name;
-      b.addEventListener('click', (e) => { e.stopPropagation(); stopTour(); go(h.to, 0, { from: h }); });
-      L.hots.appendChild(b);
+      const name = h.label || (h.to === room.id ? 'Verder' : to.name);
+      if (view.top) {
+        const b = el('button', 'hot pin', `<span class="hot-dot"></span><span class="hot-lbl">${name}</span>`);
+        b.style.left = h.x * 100 + '%'; b.style.top = h.y * 100 + '%';
+        b.title = 'Naar ' + to.name;
+        b.addEventListener('click', (e) => { e.stopPropagation(); stopTour(); go(h.to, 0); });
+        flat.hots.appendChild(b);
+        continue;
+      }
+      const b = el('button', 'hot ' + (ICON[h.kind] || ''), `<span class="hot-dot"></span><span class="hot-lbl">${name}</span>`);
+      b.title = 'Naar ' + (h.label || to.name);
+      b.addEventListener('click', (e) => { e.stopPropagation(); stopTour(); go(h.to, h.view || 0, { from: h }); });
+      hotBox.appendChild(b);
+      hotEls.push({ b, h });
     }
-    // namen even tonen bij aankomst, daarna alleen bij aanwijzen
-    const box = L.hots;
-    setTimeout(() => { for (const e of box.children) e.classList.add('show'); }, 1300);
-    setTimeout(() => { for (const e of box.children) e.classList.remove('show'); }, 5200);
+    hotBox.classList.remove('on');
+    setTimeout(() => hotBox.classList.add('on'), 700);
+  }
+  function placeHots() {
+    if (!hotEls.length) return;
+    for (const { b, h } of hotEls) {
+      const p = project(h.yaw, h.pitch);
+      const vis = !!p && p.x > -40 && p.x < W + 40 && p.y > -40 && p.y < H + 40;
+      if (vis) b.style.transform = `translate3d(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px, 0)`;
+      if (b.classList.contains('off') === vis) { b.classList.toggle('off', !vis); b.tabIndex = vis ? 0 : -1; }
+    }
   }
 
-  /** toont een ruimte; opts.from is het doorklikpunt waar we naartoe lopen */
-  // adres per ruimte: enkel letters, cijfers en koppeltekens, bv. #r2-salon-reception of #r2-cuisine-beeld2
-  const slugOf = (id) => id.replace(/\+/g, 'plus').replace(/_-$/, '_min').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+  // ---------------------------------------------------------------- adres per ruimte, bv. #r2-salon-reception of #r2-logia-beeld2
+  const slugOf = (id) => id.replace(/\+/g, 'plus').replace(/_-$/, '_min').normalize('NFD').replace(/[̀-ͯ]/g, '')
     .replace(/[^A-Za-z0-9]+/g, '-').replace(/^-+|-+$/g, '').toLowerCase();
   const bySlug = new Map(rooms.map((r) => [slugOf(r.id), r.id]));
   function readHash() {
     let h = location.hash.slice(1);
     try { h = decodeURIComponent(h); } catch (e) { /* laat staan */ }
     const m = /^(.*)-beeld(\d+)$/.exec(h);
-    const id = bySlug.get((m ? m[1] : h).toLowerCase()) || (byId.has(h.split('/')[0]) ? h.split('/')[0] : null);
+    const id = bySlug.get((m ? m[1] : h).toLowerCase()) || (byId.has(h) ? h : null);
     if (!id) return null;
-    const n = m ? +m[2] - 1 : +h.split('/')[1] || 0;
-    return { room: id, view: Math.min(Math.max(0, n), byId.get(id).views.length - 1) };
+    return { room: id, view: clamp(m ? +m[2] - 1 : 0, 0, byId.get(id).views.length - 1) };
   }
   function writeHash() {
     if (touring || app.classList.contains('is-intro') || !state.room) return;
     const h = slugOf(state.room) + (state.view ? '-beeld' + (state.view + 1) : '');
     if (location.hash.slice(1) === h) return;
-    try { location.hash = h; } catch (e) { /* adres is bijzaak */ }
+    try { history.replaceState(null, '', '#' + h); } catch (e) { /* adres is bijzaak */ }
   }
   window.addEventListener('hashchange', () => {
     const t = readHash();
@@ -160,29 +351,59 @@
     go(t.room, t.view);
   });
 
+  // ---------------------------------------------------------------- van ruimte naar ruimte
+  function turnTo(yaw, pitch, dur) {
+    return new Promise((res) => {
+      vel = { yaw: 0, pitch: 0 };
+      camAnim = { t0: performance.now(), dur, y0: cam.yaw, dy: wrap(yaw - cam.yaw), p0: cam.pitch, p1: pitch, done: res };
+    });
+  }
+
+  /** toont een standpunt; opts.from is het looppunt waar we naartoe lopen, opts.yaw de kijkrichting bij aankomst */
   async function go(roomId, viewIdx = 0, opts = {}) {
     const room = byId.get(roomId);
     if (!room) return;
     if (busy) { queued = [roomId, viewIdx, opts]; return; }
-    const view = room.views[Math.max(0, Math.min(room.views.length - 1, viewIdx))];
-    if (state.room === room.id && layers[cur].view === view) return;
+    const view = room.views[clamp(viewIdx, 0, room.views.length - 1)];
+    if (cur && cur.view === view) { if (opts.text) renderInfo(room, opts.text); return; }
     busy = true;
     const slow = setTimeout(() => loader.classList.add('on'), 250);
-    await preload(view.img);
+    const wasPano = cur && !cur.view.top;
+    const walk = !!opts.from && wasPano && !view.top && !calm;
+    const turning = walk ? turnTo(opts.from.yaw, opts.from.pitch * 0.55, 480) : null;
+    let entry = null;
+    try {
+      if (view.top) await loadImg(view.img); else entry = await entryFor(view);
+      if (turning) await turning;
+    } catch (e) {
+      clearTimeout(slow); loader.classList.remove('on'); busy = false;
+      return;
+    }
     clearTimeout(slow); loader.classList.remove('on');
 
     const now = performance.now();
-    const out = layers[cur], inn = layers[1 - cur];
-    inn.img.src = view.img;
-    inn.view = view; inn.born = now; inn.phase = view.top ? 0 : Math.random() * 6.28; inn.cx = 0; inn.cy = 0; inn.px = 0; inn.py = 0; inn.walk = null;
-    inn.arrive = { t0: now };
-    buildHots(inn, room, view);
-    setVideo(inn, view);
-    if (opts.from && out.view) out.walk = { t0: now, qx: out.tx + opts.from.x * dw * out.s, qy: out.ty + opts.from.y * dh * out.s };
-    userPanned = false;
-    inn.root.classList.add('on'); out.root.classList.remove('on');
-    inn.root.style.zIndex = 2; out.root.style.zIndex = 1;
-    cur = 1 - cur;
+    camAnim = null; vel = { yaw: 0, pitch: 0 };
+    if (view.top) {
+      flat.img.src = view.img; flat.x = 0; placeFlat();
+      flat.root.classList.add('on');
+      fade = null;
+      cur = { room, view, entry: null };
+    } else {
+      const from = wasPano ? { entry: cur.entry, yaw: cam.yaw, pitch: cam.pitch, fov: cam.fov } : null;
+      cur = { room, view, entry };
+      cam.yaw = opts.yaw != null ? opts.yaw : walk ? opts.from.ayaw : view.yaw;
+      cam.pitch = walk ? cam.pitch * 0.35 : view.pitch != null ? view.pitch : -3;
+      limitCam();
+      fade = from && G ? { t0: now, dur: walk ? 950 : 1100, from, walk } : null;
+      if (!G) { // zonder WebGL: twee lagen die in elkaar overvloeien
+        stripCur = 1 - stripCur;
+        strips[stripCur].style.backgroundImage = `url("${view.img}")`;
+        strips[stripCur].classList.add('on'); strips[1 - stripCur].classList.remove('on');
+      }
+      flat.root.classList.remove('on');
+      touched = false; lastMove = now;
+    }
+    buildHots(room, view);
     const sameRoom = state.room === room.id;
     state = { room: room.id, view: room.views.indexOf(view) };
     app.classList.toggle('is-top', !!view.top);
@@ -190,30 +411,28 @@
     if (!sameRoom || opts.text) renderInfo(room, opts.text);
     renderViews(room);
     syncPanel();
+    renderMini();
     writeHash();
+    dirty = true;
     setTimeout(() => {
-      if (out.video) { out.video.pause(); out.video.classList.remove('on'); out.video.removeAttribute('src'); }
-      out.walk = null; busy = false;
-      // buren alvast laden
-      for (const id of [...(room.links || []), nextId(1)]) { const r = byId.get(id); if (r) preload(r.views[0].img); }
-      for (const v of room.views) preload(v.img);
+      busy = false;
+      trimCache();
+      sharpen();
+      // buren alvast ophalen, zodat de volgende stap meteen klaarstaat
+      const next = new Set();
+      for (const h of view.hot || []) { const r = byId.get(h.to); if (r && next.size < 4) next.add(r.views[h.view || 0].img); }
+      const n = byId.get(nextId(1)); if (n) next.add(n.views[0].img);
+      for (const src of next) loadImg(src).catch(() => {});
       if (queued) { const q = queued; queued = null; go(...q); }
-    }, 1150);
-  }
-
-  function setVideo(L, view) {
-    const v = L.video;
-    v.classList.remove('on');
-    if (!view.video) { v.removeAttribute('src'); return; }
-    v.src = view.video;
-    v.onplaying = () => v.classList.add('on');
-    v.play().catch(() => {});
+    }, (fade ? fade.dur : 500) + 60);
   }
 
   // ---------------------------------------------------------------- tekst en knoppen
+  let quietTimer = 0;
   function renderInfo(room, text) {
     const info = $('#info');
     info.classList.add('swap');
+    clearTimeout(quietTimer);
     setTimeout(() => {
       const area = room.area ? ' · ' + String(room.area).replace('.', ',') + ' m²' : '';
       $('#infoFloor').textContent = room.kicker || (floorName.get(room.floor) || '') + area;
@@ -221,18 +440,23 @@
       $('#infoText').textContent = text || room.text || '';
       const links = $('#infoLinks');
       links.innerHTML = '';
-      if (room.top) links.appendChild(el('span', 'chip chip-here', room.name));
       for (const id of room.links || []) {
         const r = byId.get(id);
         if (!r) continue;
-        const c = el('button', 'chip', r.top && r.floor === room.floor ? 'Bovenaanzicht' : r.name);
+        const c = el('button', 'chip', r.name);
         c.dataset.to = id;
-        c.addEventListener('click', () => { stopTour(); const h = (layers[cur].view.hot || []).find((x) => x.to === id); go(id, 0, h ? { from: h } : {}); });
+        c.addEventListener('click', () => { stopTour(); const h = (cur.view.hot || []).find((x) => x.to === id); go(id, h ? h.view || 0 : 0, h && !cur.view.top ? { from: h } : {}); });
         links.appendChild(c);
       }
-      info.classList.remove('swap');
+      info.classList.remove('swap', 'quiet');
     }, 380);
   }
+  /** na de eerste beweging maakt de tekst plaats voor het beeld; een tik op de titel haalt hem terug */
+  function quiet() {
+    if (touring || (cur && cur.view.top)) return;
+    $('#info').classList.add('quiet');
+  }
+  $('#infoTitle').addEventListener('click', () => $('#info').classList.toggle('quiet'));
 
   function renderViews(room) {
     const box = $('#views');
@@ -242,14 +466,67 @@
       const b = el('button', 'view-btn' + (i === state.view ? ' on' : ''), v.label ? `<em>${v.label}</em>` : '');
       b.style.backgroundImage = `url("${v.thumb}")`;
       b.title = v.label || 'Standpunt ' + (i + 1);
-      b.addEventListener('click', () => { stopTour(); go(room.id, i); });
+      b.addEventListener('click', () => { stopTour(); const h = (cur.view.hot || []).find((x) => x.to === room.id && x.view === i); go(room.id, i, h ? { from: h } : {}); });
       box.appendChild(b);
     });
   }
 
   const nextId = (d) => order[(order.indexOf(state.room) + d + order.length) % order.length];
 
-  // ---------------------------------------------------------------- paneel met plattegrond
+  // ---------------------------------------------------------------- plattegrond: paneel en klein kaartje met kijkrichting
+  const NS = 'http://www.w3.org/2000/svg';
+  const svgEl = (tag, attrs) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); return e; };
+  let cones = [];
+  function planSvg(floorId, clickable) {
+    const p = T.plans[floorId];
+    if (!p) return null;
+    const svg = svgEl('svg', { viewBox: p.vb.join(' ') });
+    svg.appendChild(svgEl('path', { d: p.outline, class: 'outline' }));
+    for (const r of p.rooms) {
+      const has = byId.has(r.id);
+      const path = svgEl('path', { d: r.d, class: 'room' + (has ? '' : ' off') + (r.id === state.room ? ' on' : '') });
+      path.dataset.id = r.id;
+      if (has && clickable) {
+        const t = svgEl('title', {}); t.textContent = byId.get(r.id).name; path.appendChild(t);
+        path.addEventListener('click', () => { stopTour(); go(r.id); if (W < 720) togglePanel(false); });
+      }
+      svg.appendChild(path);
+    }
+    for (const d of p.dots || []) {
+      const c = svgEl('circle', { cx: d.x, cy: d.y, r: clickable ? 0.9 : 1.1, class: 'dot' + (d.id === state.room ? ' on' : '') });
+      c.dataset.id = d.id;
+      if (clickable) {
+        const t = svgEl('title', {}); t.textContent = d.name; c.appendChild(t);
+        c.addEventListener('click', () => { stopTour(); go(d.id); if (W < 720) togglePanel(false); });
+      }
+      svg.appendChild(c);
+    }
+    // waar je staat en waarheen je kijkt
+    const room = byId.get(state.room);
+    if (room && room.floor === floorId && cur && cur.view.pos) {
+      const s = Math.max(p.vb[2], p.vb[3]) / 26;
+      const g = svgEl('g', { class: 'here', transform: `translate(${cur.view.pos[0]} ${cur.view.pos[1]})` });
+      const cone = svgEl('path', { d: `M0 0L${-1.9 * s} ${-3.4 * s}A${3.9 * s} ${3.9 * s} 0 0 1 ${1.9 * s} ${-3.4 * s}Z`, class: 'cone' });
+      g.appendChild(cone);
+      g.appendChild(svgEl('circle', { r: 0.42 * s, class: 'me' }));
+      svg.appendChild(g);
+      cones.push(cone);
+    }
+    return svg;
+  }
+  function turnCone() {
+    for (const c of cones) c.setAttribute('transform', `rotate(${cam.yaw.toFixed(1)})`);
+  }
+  function renderMini() {
+    const mini = $('#mini');
+    cones = cones.filter((c) => c.isConnected && !mini.contains(c));
+    mini.innerHTML = '';
+    const room = byId.get(state.room);
+    const svg = room && !room.top ? planSvg(room.floor, false) : null;
+    mini.classList.toggle('on', !!svg);
+    if (svg) mini.appendChild(svg);
+    turnCone();
+  }
   let tab = null;
   function renderPanel(floorId) {
     tab = floorId;
@@ -260,48 +537,34 @@
       b.addEventListener('click', () => renderPanel(f.id));
       tabs.appendChild(b);
     }
-    const plan = $('#plan'), p = T.plans[tab];
-    plan.style.display = p ? '' : 'none';
-    if (p) {
-      const ns = 'http://www.w3.org/2000/svg';
-      const svg = document.createElementNS(ns, 'svg');
-      svg.setAttribute('viewBox', p.vb.join(' '));
-      const o = document.createElementNS(ns, 'path'); o.setAttribute('d', p.outline); o.setAttribute('class', 'outline'); svg.appendChild(o);
-      for (const r of p.rooms) {
-        const path = document.createElementNS(ns, 'path');
-        const has = byId.has(r.id);
-        path.setAttribute('d', r.d);
-        path.setAttribute('class', 'room' + (has ? '' : ' off') + (r.id === state.room ? ' on' : ''));
-        path.dataset.id = r.id;
-        if (has) {
-          const t = document.createElementNS(ns, 'title'); t.textContent = byId.get(r.id).name; path.appendChild(t);
-          path.addEventListener('click', () => { stopTour(); go(r.id); if (small()) togglePanel(false); });
-        }
-        svg.appendChild(path);
-      }
-      plan.innerHTML = ''; plan.appendChild(svg);
-    }
+    const plan = $('#plan');
+    cones = cones.filter((c) => c.isConnected && !plan.contains(c));
+    plan.innerHTML = '';
+    const svg = planSvg(tab, true);
+    plan.style.display = svg ? '' : 'none';
+    if (svg) plan.appendChild(svg);
+    turnCone();
     const list = $('#list');
     list.innerHTML = '';
     for (const r of rooms.filter((x) => x.floor === tab)) {
-      const area = r.top ? 'Alle ruimtes van deze verdieping' : r.area ? String(r.area).replace('.', ',') + ' m²' : (r.views.length > 1 ? r.views.length + ' beelden' : '');
+      const area = r.top ? 'Alle ruimtes van deze verdieping' : r.area ? String(r.area).replace('.', ',') + ' m²' : (r.views.length > 1 ? r.views.length + ' standpunten' : 'Rondkijkbeeld');
       const b = el('button', 'item' + (r.id === state.room ? ' on' : ''), `<i style="background-image:url('${r.views[0].thumb}')"></i><span><b>${r.top ? 'Bovenaanzicht' : r.name}</b><small>${area}</small></span>`);
       b.dataset.id = r.id;
-      b.addEventListener('click', () => { stopTour(); go(r.id); if (small()) togglePanel(false); });
+      b.addEventListener('click', () => { stopTour(); go(r.id); if (W < 720) togglePanel(false); });
       list.appendChild(b);
     }
   }
   function syncPanel() {
     const room = byId.get(state.room);
     if (!room) return;
-    if ($('#panel').classList.contains('on') && room.floor !== tab) renderPanel(room.floor);
-    else for (const e of document.querySelectorAll('#panel [data-id]')) e.classList.toggle('on', e.dataset.id === state.room);
+    if ($('#panel').classList.contains('on')) renderPanel(room.floor);
   }
   function togglePanel(on) {
     const p = $('#panel');
     const open = on ?? !p.classList.contains('on');
     if (open) renderPanel(byId.get(state.room)?.floor || T.floors[0].id);
     p.classList.toggle('on', open);
+    app.classList.toggle('panel-open', open);
     if (!open && p.contains(document.activeElement)) document.activeElement.blur();
     p.setAttribute('aria-hidden', String(!open));
     $('#btnPlan').classList.toggle('on', open);
@@ -312,7 +575,7 @@
     const s = T.route[tourIdx];
     if (!s) return stopTour(true);
     tourStart = performance.now();
-    go(s.room, s.view || 0, { text: s.text });
+    go(s.room, s.view || 0, { text: s.text, yaw: s.yaw });
     clearTimeout(tourTimer);
     tourTimer = setTimeout(() => { tourIdx++; tourStep(); }, TOUR_HOLD);
   }
@@ -333,6 +596,7 @@
     $('#btnTour .lbl').textContent = 'Rondleiding';
     const room = byId.get(state.room);
     if (room) renderInfo(room);
+    writeHash();
     if (done) go(T.start);
   }
 
@@ -342,42 +606,80 @@
     if (withTour) startTour();
     else {
       const hint = $('#hint');
-      hint.textContent = app.classList.contains('rot') ? 'Tik op een punt in het beeld om verder te lopen' : W < 720 ? 'Sleep om rond te kijken, tik op een punt om verder te lopen' : 'Klik op een punt in het beeld om verder te lopen';
+      hint.textContent = window.matchMedia('(pointer: coarse)').matches ? 'Veeg om rond te kijken, tik op een punt om verder te lopen' : 'Sleep om rond te kijken, klik op een punt om verder te lopen';
       setTimeout(() => hint.classList.add('on'), 900);
-      setTimeout(() => hint.classList.remove('on'), 7500);
+      setTimeout(() => hint.classList.remove('on'), 8000);
+      writeHash();
     }
   }
 
+  let drag = null;
+  const pts = new Map();
+  let pinch = null;
   viewer.addEventListener('pointerdown', (e) => {
-    if (e.target.closest('.hot') || app.classList.contains('rot')) return;
-    const L = layers[cur];
-    drag = { x: e.clientX, y: e.clientY, cx: L.cx, cy: L.cy, moved: false };
-    viewer.setPointerCapture(e.pointerId);
+    if (e.target.closest('.hot')) return;
+    pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    try { viewer.setPointerCapture(e.pointerId); } catch (err) { /* niet erg */ }
+    if (pts.size === 2) {
+      const [a, b] = [...pts.values()];
+      pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), fov: cam.fov };
+      drag = null;
+      return;
+    }
+    stopTour();
+    camAnim = null; vel = { yaw: 0, pitch: 0 };
+    drag = { x: e.clientX, y: e.clientY, t: performance.now(), moved: 0, fx: flat.x };
     viewer.classList.add('dragging');
   });
   viewer.addEventListener('pointermove', (e) => {
-    pointer = { x: e.clientX / W, y: e.clientY / H, active: e.pointerType === 'mouse' };
+    if (!pts.has(e.pointerId)) return;
+    pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pinch && pts.size === 2) {
+      const [a, b] = [...pts.values()];
+      cam.fov = pinch.fov * (pinch.d / Math.max(20, Math.hypot(a.x - b.x, a.y - b.y)));
+      limitCam(); touched = true;
+      return;
+    }
     if (!drag) return;
-    const L = layers[cur];
-    const slackX = Math.max(1, (dw * L.s - W) / 2), slackY = Math.max(1, (dh * L.s - H) / 2);
-    const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
-    if (Math.abs(dx) + Math.abs(dy) > 4) drag.moved = true;
-    L.px = Math.max(-1, Math.min(1, drag.cx + dx / slackX));
-    L.py = Math.max(-1, Math.min(1, drag.cy + dy / slackY));
-    L.cx = L.px; L.cy = L.py;
-    userPanned = true;
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y, now = performance.now();
+    drag.moved += Math.abs(dx) + Math.abs(dy);
+    if (cur && cur.view.top) { flat.x += dx; placeFlat(); }
+    else {
+      const [th, tv] = G ? tans(cam.fov) : [0, 0];
+      const kx = G ? (2 * Math.atan(th)) / RAD / W : 1 / stripScale(), ky = G ? (2 * Math.atan(tv)) / RAD / H : 1 / stripScale();
+      const dyaw = -dx * kx, dpitch = dy * ky, dt = Math.max(8, now - drag.t);
+      cam.yaw += dyaw; cam.pitch += dpitch;
+      vel = { yaw: 0.6 * vel.yaw + 0.4 * (dyaw / dt), pitch: 0.6 * vel.pitch + 0.4 * (dpitch / dt) };
+      limitCam();
+      if (drag.moved > 24) { touched = true; quiet(); }
+    }
+    drag.x = e.clientX; drag.y = e.clientY; drag.t = now;
+    lastMove = now;
   });
-  const endDrag = () => { drag = null; viewer.classList.remove('dragging'); if ((dw - W) / 2 <= 80) userPanned = false; };
+  const endDrag = (e) => {
+    pts.delete(e.pointerId);
+    if (pts.size < 2) pinch = null;
+    if (!drag) return;
+    if (performance.now() - drag.t > 90) vel = { yaw: 0, pitch: 0 };
+    vel.pitch *= 0.5;
+    drag = null;
+    viewer.classList.remove('dragging');
+  };
   viewer.addEventListener('pointerup', endDrag);
   viewer.addEventListener('pointercancel', endDrag);
-  viewer.addEventListener('pointerleave', () => { pointer.active = false; });
+  viewer.addEventListener('wheel', (e) => {
+    if (!cur || cur.view.top) return;
+    e.preventDefault();
+    cam.fov *= Math.exp(clamp(e.deltaY, -120, 120) * 0.0012);
+    limitCam(); touched = true; lastMove = performance.now();
+  }, { passive: false });
 
   $('#btnStart').addEventListener('click', () => begin(false));
   $('#btnStartTour').addEventListener('click', () => begin(true));
   $('#btnHome').addEventListener('click', () => { stopTour(); togglePanel(false); go(T.start); app.classList.add('is-intro'); });
   $('#btnTour').addEventListener('click', () => (touring ? stopTour() : startTour()));
   $('#btnPlan').addEventListener('click', () => togglePanel());
-  for (const id of ['#btnRot', '#btnUpright']) $(id).addEventListener('click', () => { rotPref = !rotPref; togglePanel(false); layout(); });
+  $('#mini').addEventListener('click', () => togglePanel(true));
   $('#btnTop').addEventListener('click', () => {
     const here = byId.get(state.room);
     const tops = rooms.filter((r) => r.top);
@@ -392,24 +694,42 @@
   if (!document.fullscreenEnabled) full.style.display = 'none';
   full.addEventListener('click', () => { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().catch(() => {}); });
 
+  /** loopt naar het looppunt dat het dichtst bij het midden van het beeld ligt */
+  function walkAhead() {
+    let best = null, bd = 1e9;
+    for (const { h } of hotEls) {
+      const p = project(h.yaw, h.pitch);
+      if (!p) continue;
+      const d = Math.hypot(p.x - W / 2, p.y - H / 2);
+      if (d < bd) { bd = d; best = h; }
+    }
+    if (best && bd < Math.max(W, H) * 0.45) { stopTour(); go(best.to, best.view || 0, { from: best }); }
+  }
   window.addEventListener('keydown', (e) => {
+    if (e.target.closest && e.target.closest('input, textarea')) return;
     if (app.classList.contains('is-intro')) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); begin(false); } return; }
-    const room = byId.get(state.room);
-    if (e.key === 'ArrowRight') { stopTour(); go(nextId(1)); }
-    else if (e.key === 'ArrowLeft') { stopTour(); go(nextId(-1)); }
-    else if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { e.preventDefault(); if (room && room.views.length > 1) { stopTour(); go(room.id, (state.view + (e.key === 'ArrowUp' ? 1 : room.views.length - 1)) % room.views.length); } }
-    else if (e.key === ' ') { e.preventDefault(); touring ? stopTour() : startTour(); }
+    const pano = cur && !cur.view.top;
+    const turn = (dy, dp) => { stopTour(); touched = true; quiet(); turnTo(cam.yaw + dy, clamp(cam.pitch + dp, -60, 60), 320); };
+    if (e.key === 'ArrowRight' && pano) { e.preventDefault(); turn(28, 0); }
+    else if (e.key === 'ArrowLeft' && pano) { e.preventDefault(); turn(-28, 0); }
+    else if (e.key === 'ArrowUp' && pano) { e.preventDefault(); if (e.shiftKey) turn(0, 12); else walkAhead(); }
+    else if (e.key === 'ArrowDown' && pano) { e.preventDefault(); if (e.shiftKey) turn(0, -12); else turn(180, 0); }
+    else if (e.key === 'PageDown' || e.key === 'n' || e.key === 'N') { e.preventDefault(); stopTour(); go(nextId(1)); }
+    else if (e.key === 'PageUp' || e.key === 'b' || e.key === 'B') { e.preventDefault(); stopTour(); go(nextId(-1)); }
+    else if (e.key === ' ') { if (document.activeElement && document.activeElement.tagName === 'BUTTON') return; e.preventDefault(); touring ? stopTour() : startTour(); }
     else if (e.key === 'p' || e.key === 'P' || e.key === 'm' || e.key === 'M') togglePanel();
     else if (e.key === 'Escape') { togglePanel(false); stopTour(); }
   });
   window.addEventListener('resize', layout);
+  if (window.ResizeObserver) new ResizeObserver(layout).observe(viewer);
 
   // ---------------------------------------------------------------- start
   layout();
   requestAnimationFrame(frame);
-  $('#introNote').textContent = `${rooms.filter((r) => r.floor !== 'buiten' && !r.top).length} ruimtes · ${rooms.reduce((n, r) => n + r.views.length, 0)} beelden · sfeerbeelden op basis van het plan`;
+  const nPano = rooms.reduce((n, r) => n + r.views.filter((v) => !v.top).length, 0);
+  $('#introNote').textContent = `${rooms.filter((r) => r.floor !== 'buiten' && !r.top).length} ruimtes · ${nPano} rondkijkbeelden · sfeerbeelden op basis van het plan`;
   const first = readHash();
   if (first) { app.classList.remove('is-intro'); go(first.room, first.view); }
   else go(T.start);
-  window.__tour = { go, state: () => state, startTour, stopTour, rooms };
+  window.__tour = { go, state: () => state, startTour, stopTour, rooms, cam, project, gl: () => !!G, busy: () => busy, cur: () => cur };
 })();

@@ -45,16 +45,18 @@ Elk punt is pas afgevinkt na een visuele of geautomatiseerde controle in deze bo
 
 ## Fotorealistische wandeling (`tour/`)
 
-- [x] Alle 55 beelden een voor een bekeken op overzichtsbladen. Twee afgekeurd en opnieuw gemaakt (wellness a, badkamer 3 a).
-- [x] Geen enkel beeld uit het oude 3D-model in de wandeling: intro, miniaturen en alle standpunten zijn fotorealistische renders.
-- [x] Volledige controle in de browser (headless Chromium): 40 ruimtes, 55 beelden en 55 miniaturen laden op de juiste grootte, 88 verbindingen en 49 klikpunten verwijzen naar bestaande ruimtes, 20 haltes in de rondleiding, geen onbereikbare ruimtes.
-- [x] Met de pijltjestoets door alle 40 ruimtes en terug bij de start, tweede standpunt met pijl omhoog, klik op de plattegrond, klik in de ruimtelijst, deelbaar adres per ruimte (bv. `#r2-salon-reception`), terug met de browserknop. Geen fouten in de console.
-- [x] Klikpunten nagekeken op 7 controlebladen met raster (`build.py --debug`): elk punt staat op de deur, doorgang of trap waar het naartoe leidt.
-- [x] Desktop (1440 x 900) en mobiel (iPhone 13-emulatie) op schermafdrukken bekeken: intro, ruimte met klikpunten, plattegrond, rondleiding.
-- [x] Geen lange streepjes in de teksten: de bouwstap controleert dit en stopt bij een treffer.
-- [x] Online gezet als artifact, op dezelfde link als de vorige versie.
-- [x] Bovenaanzicht per verdieping toegevoegd (3 beelden, 58 in totaal). De drie renders bekeken naast hun bron uit het 3D-model: indeling en ruimtes komen overeen. De 37 klikpunten nagekeken op controlebladen: elk punt ligt in de juiste ruimte.
-- [x] Volledige controle herhaald met de bovenaanzichten: 43 pagina's (40 ruimtes en 3 bovenaanzichten), 58 beelden, 134 verbindingen, 86 klikpunten, 23 haltes, geen onbereikbare ruimtes, met de pijltjestoets door alle 43 en terug bij de start. Geen fouten in de console.
-- [x] Bovenaanzichten getest op 1200 x 610, 1440 x 900 en telefoon (390 x 664 en 390 x 844): alle klikpunten zichtbaar, geen overlap met titel of knoppen.
-- [x] Liggend beeld op telefoon getest (iPhone 13-emulatie): startscherm, starten, knop Bovenaanzicht, tik op een ruimte, plattegrond en ruimtelijst, omschakelen naar staand en terug. Geen scrollen van de pagina, geen fouten. Niet getest op een echt toestel.
+De vroegere wandeling met 58 vlakke beelden is vervangen door een wandeling met rondkijkbeelden.
+
+- [x] Alle 42 rondkijkbeelden en de 3 bovenaanzichten een voor een bekeken, als volledige band en als gewone blik in meerdere richtingen. Vier rondkijkbeelden opnieuw gemaakt: de wellness (twee standpunten) en het gastentoilet op RDC na de aanpassing van de steen, en de keuken omdat het schuifraam een tuin toonde in plaats van het dakterras.
+- [x] Huisstijl nagekeken in elk beeld: lichtgrijs hout, donkergrijs vast meubilair, wit marmer met groene adering, neutrale stoffen, geen groene meubels, indirect licht. Drie plaatselijke bijsturingen gedaan (merknaam op de wasmachines, wandversiering in de wellness, twee zetels in het bovenaanzicht van R+2).
+- [x] Geen enkel beeld uit het oude 3D-model in de wandeling: intro, miniaturen en alle standpunten zijn fotorealistische renders. De beelden van de vorige wandeling zijn verwijderd, ook online.
+- [x] Volledige controle in de browser (headless Chromium, 1440 x 810): 43 pagina's (40 ruimtes en 3 bovenaanzichten), 45 beelden, 136 looppunten, 22 haltes in de rondleiding, geen onbereikbare ruimtes, geen fouten in de console en geen mislukte verzoeken.
+- [x] Bediening getest: slepen en pijltjestoetsen draaien de blik, PageDown en PageUp gaan naar de volgende en vorige ruimte, de plattegrond opent en sluit, de rondleiding loopt van de tuinzijde naar de kopgevel en verder, een klik op een looppunt brengt je naar de juiste ruimte en je komt aan in de looprichting.
+- [x] Bovenaanzichten: alle klikpunten liggen in de juiste ruimte (RDC 9, R+1 18, R+2 10), nagekeken op de beelden zelf. Een klik op een punt opent die ruimte. Een fout waardoor de punten onzichtbaar waren (botsende klassenaam met de plattegrond) is gevonden en opgelost.
+- [x] Openingsblik van elke ruimte bekeken op overzichtsbladen en voor 36 standpunten met de hand gekozen (`tools/tour/yaw0.json`), waar nodig met een lichte kanteling omlaag of omhoog. De wandeling start aan de tuinzijde, met de hele gevel in beeld.
+- [x] Naad tussen linker- en rechterrand van het rondkijkbeeld nagekeken in zes ruimtes: zo goed als onzichtbaar. In de mastersuite blijft een smalle marmeren strook te zien.
+- [x] Telefoon (iPhone 13-emulatie), staand en liggend: startscherm, rondkijken, plattegrond, bovenaanzicht, zonder fouten. Niet getest op een echt toestel.
+- [x] Zonder WebGL valt de wandeling terug op een schuivende band per ruimte: getest, zonder fouten.
+- [x] Geen lange streepjes in de teksten: de bouwstap controleert dit en stopt bij een treffer; ook de notities zijn nagekeken.
+- [x] Online gezet als artifact, op dezelfde link als de vorige versie, met een voorbeeldbeeld voor de gedeelde link (`tour/cover.jpg`). De gepubliceerde bestanden (142) zijn vergeleken met de lokale: gelijk.
 - [ ] Bewegende beelden per ruimte: bewust niet gemaakt, wacht op een beslissing van de opdrachtgever.

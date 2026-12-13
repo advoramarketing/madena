@@ -38,6 +38,7 @@ CHURCH = ('the stone bell tower of the church of Megeve (cream rendered square t
 OUT = {
     'SO': 'Through the windows on the garden side: a snowy garden with hedges, the snow covered roofs of the old village, ' + CHURCH + ' and the mountains under a deep blue dusk sky. ',
     'NE': 'Through the windows on the street side: a narrow snowy village lane with old timber chalets, a wooden fence, snowy trees and warm lit windows at dusk. ',
+    'NE2': 'Through the small windows on the street side: snowy rooftops of old timber chalets and warm lit windows at dusk, seen from the top floor. ',
     'NO': 'Through the small gable window: the snowy roofs of the neighbouring old chalets at dusk. ',
 }
 HOUSE = ('The building is an existing traditional village chalet and must keep its real look: a plinth in rough rubble stone, lower floors in cream ochre lime render, '
@@ -97,7 +98,9 @@ ROOMS = {
     'R2-Salle_à_manger': ('dining room under the pitched roof', 'a long dining table in dark grey stained oak with chairs upholstered in warm grey and taupe wool, a cloud shaped chandelier of blown glass globes, '
                           'a sideboard in dark grey stained oak with a top in ' + MARBLE + ', a pitched ceiling of light grey timber with pale beams, the table set with ceramic plates, glasses and candles', 'NE'),
     'R2-Cuisine': ('kitchen', 'handleless cabinets in dark grey stained oak, a large island with waterfall sides and worktops in ' + MARBLE + ', a backsplash in the same marble with a thin '
-                   'light line under it, bar stools in cognac leather, integrated ovens, a brushed dark bronze tap and a bowl of lemons', 'NE'),
+                   'light line under it, bar stools in cognac leather, integrated ovens, a brushed dark bronze tap and a bowl of lemons. Beyond the island the room opens to the library corner, and behind its sofa '
+                   'a wide sliding glass wall leads onto the covered roof terrace of this top floor: a timber deck under the roof overhang with a carved timber balustrade, an outdoor dining table with chairs and '
+                   'lanterns, and beyond the balustrade only the snowy rooftops of the village far below and the mountains. Never a garden, a lawn or a fence outside that glass wall', 'NE2'),
     'R2-Arrière_cuisine': ('back kitchen', 'a professional stainless steel range cooker, a deep sink, worktops in ' + MARBLE + ', open shelves with copper pans and ceramic jars and cabinets in light grey oak', 'NE'),
     'R2-Coin_biblio': ('library lounge', 'a wide floor to ceiling sliding glass wall that opens onto a covered roof terrace, bookcases in dark grey stained oak filled with books with a soft light line on every shelf, '
                        'a sofa in off white boucle, club chairs in soft cognac leather, a round coffee table in ' + MARBLE + ' and an ivory wool rug. Beyond the glass wall the covered roof terrace '
@@ -168,7 +171,7 @@ TOP = {
 tops = []
 for fl, (name, text) in TOP.items():
     prompt = TOP_HEAD.format(floor=name) + text + TOP_STYLE + TOP_TAIL
-    assert '—' not in prompt and '–' not in prompt
+    assert '\u2014' not in prompt and '\u2013' not in prompt
     tops.append({'key': 'boven-' + fl, 'prompt': prompt})
 json.dump(tops, open(os.path.join(HERE, 'top-prompts.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print(len(tops), 'bovenaanzichten', 'langste', max(len(o['prompt']) for o in tops), 'tekens')

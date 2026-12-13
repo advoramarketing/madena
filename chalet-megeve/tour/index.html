@@ -4,17 +4,21 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>Chalet Megève</title>
-<meta name="claude:search" content="Fotorealistische wandeling door een volledig ingericht luxe chalet in Megève. Je klikt van kamer naar kamer langs salon, eetkamer, keuken, slaapkamers, badkamers en de wellness met zwembad, met plattegrond per verdieping en een begeleide rondleiding. Warm alpien interieur met oud hout, natuursteen en zacht licht, als een virtuele bezichtiging met architectuurrenders." />
-<meta name="theme-color" content="#14110e" />
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M6 34 32 10l26 24v20H6z' fill='%23b08a5a'/%3E%3C/svg%3E" />
+<link rel="artifact-thumbnail" href="cover.jpg" />
+<meta name="claude:search" content="Fotorealistische wandeling met rondkijkbeelden door een volledig ingericht luxe chalet in het centrum van Megève. Je kijkt in elke kamer 360 graden rond en loopt van ruimte naar ruimte langs salon, eetkamer, keuken, bibliotheek met vergroot dakterras, slaapkamers, badkamers en de wellness met zwembad, met plattegrond per verdieping en een begeleide rondleiding. Interieur in lichtgrijs en donkergrijs hout en wit Italiaans marmer met groene adering, met indirect licht." />
+<meta name="theme-color" content="#111110" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M6 34 32 10l26 24v20H6z' fill='%23cfc6b4'/%3E%3C/svg%3E" />
 <link rel="stylesheet" href="./tour.css" />
 </head>
 <body>
 <div id="app" class="is-intro">
-  <div id="viewer" aria-live="polite">
-    <div class="layer" id="layerA"><div class="stage"><img alt="" /><video muted loop playsinline preload="none"></video><div class="hots"></div></div></div>
-    <div class="layer" id="layerB"><div class="stage"><img alt="" /><video muted loop playsinline preload="none"></video><div class="hots"></div></div></div>
+  <div id="viewer">
+    <canvas id="gl"></canvas>
+    <div class="strip" id="stripA"></div>
+    <div class="strip" id="stripB"></div>
+    <div class="flat" id="flat"><div class="flat-stage"><img alt="" /><div class="flat-hots"></div></div></div>
     <div class="shade"></div>
+    <div class="hots" id="hots"></div>
   </div>
 
   <header class="top">
@@ -23,10 +27,11 @@
       <button id="btnTour" class="pill"><span class="ico ico-play"></span><span class="lbl">Rondleiding</span></button>
       <button id="btnTop" class="pill" title="Bovenaanzicht van de verdieping"><span class="ico ico-top"></span><span class="lbl">Bovenaanzicht</span></button>
       <button id="btnPlan" class="pill"><span class="ico ico-plan"></span><span class="lbl">Plattegrond</span></button>
-      <button id="btnRot" class="pill pill-ico" title="Staand of liggend beeld"><span class="ico ico-rot"></span></button>
       <button id="btnFull" class="pill pill-ico" title="Volledig scherm"><span class="ico ico-full"></span></button>
     </nav>
   </header>
+
+  <button class="mini" id="mini" title="Plattegrond openen" aria-label="Plattegrond openen"></button>
 
   <section class="info" id="info">
     <p class="info-floor" id="infoFloor"></p>
@@ -53,15 +58,14 @@
 
   <section class="intro" id="intro">
     <div class="intro-inner">
-      <p class="intro-kicker">Megève, Haute-Savoie</p>
+      <p class="intro-kicker">Chemin du Maz, Megève</p>
       <h1>Chalet Megève</h1>
-      <p class="intro-sub">Een wandeling door het volledige huis: van de wellness met zwembad tot de salon onder de nok.</p>
+      <p class="intro-sub">Loop door het volledige huis en kijk in elke kamer helemaal rond: van de wellness met zwembad tot het dakterras met zicht op de kerktoren.</p>
       <div class="intro-actions">
         <button id="btnStart" class="cta">Start de wandeling</button>
         <button id="btnStartTour" class="cta cta-ghost">Bekijk de rondleiding</button>
       </div>
       <p class="intro-note" id="introNote"></p>
-      <p class="intro-turn"><span class="ico ico-rot"></span>Kantel je toestel voor het volledige beeld. <button id="btnUpright" class="linkish">Liever staand bekijken</button></p>
     </div>
   </section>
   <div class="loader" id="loader"><i></i></div>
