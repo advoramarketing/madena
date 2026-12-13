@@ -580,7 +580,7 @@ export function lockers(k: Kit, p: { w: number; d?: number; h?: number }) {
 export function coatHooks(k: Kit, p: { w: number; n?: number; seed?: number }) {
   const n = p.n ?? Math.floor(p.w / 0.3);
   k.box('wood-old', p.w, 0.12, 0.03, 0, 1.75, 0.015, { r: 0.006 });
-  const C = ['#26313d', '#6e3524', '#2e2e2e', '#cfc6b6', '#46553f', '#7a5a3a'];
+  const C = ['#4a4744', '#9a6a45', '#2e2e2e', '#cfc6b6', '#8a8076', '#7a5a3a'];
   for (let i = 0; i < n; i++) {
     const x = -p.w / 2 + (p.w / n) * (i + 0.5);
     k.tube('bronze', [[x, 1.75, 0.03], [x, 1.78, 0.1]], 0.008, { seg: 5 });

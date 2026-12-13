@@ -5,7 +5,7 @@ import type { Ctx } from '../build/context';
 import type { StepInfo } from '../build/stairs';
 import type { Collider } from '../furnish/kit';
 import type { V2 } from '../core/spec';
-import { TERRACE, TERRACE_Y, terrainY } from '../build/exterior';
+import { terrainY } from '../build/exterior';
 
 const EYE = 1.62;
 const RADIUS = 0.24;
@@ -123,7 +123,6 @@ export class Walker {
     }
     for (const l of ctx.spec.stair_landings) this.areas.push({ ring: l.poly as V2[], y: l.level, bb: bbOf(l.poly as V2[]) });
     for (const b of ctx.spec.balconies) this.areas.push({ ring: b.poly as V2[], y: b.level, bb: bbOf(b.poly as V2[]) });
-    this.areas.push({ ring: TERRACE, y: TERRACE_Y, bb: bbOf(TERRACE) });
     if (pool.length) this.noGo.push(pool);
     this.bind();
   }

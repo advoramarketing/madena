@@ -39,9 +39,12 @@ const pts = await page.evaluate(([zones, EYE]) => {
       if (c > 0) cand.push({ x, z, c, e: edge(zn.poly, x, z) });
     }
     if (!cand.length) { out.push({ id: zn.id, floor: zn.floor, pos: null }); continue; }
-    const cmax = Math.max(...cand.map((q) => q.c));
     // vrij genoeg en zo diep mogelijk in de kamer (ver van de muren)
-    const ok = cand.filter((q) => q.c >= Math.min(cmax, 0.6));
+    // en niet op de drempel: minstens 25 cm binnen de omtrek van de ruimte, als dat kan
+    const deep = cand.filter((q) => q.e >= 0.25);
+    const pool = deep.length ? deep : cand;
+    const pmax = Math.max(...pool.map((q) => q.c));
+    const ok = pool.filter((q) => q.c >= Math.min(pmax, 0.6));
     ok.sort((a, b) => (b.e + b.c * 0.5) - (a.e + a.c * 0.5));
     const b = ok[0];
     out.push({ id: zn.id, floor: zn.floor, type: zn.type, pos: [+b.x.toFixed(2), +(zn.level + EYE).toFixed(2), +b.z.toFixed(2)], clear: b.c, wall: +b.e.toFixed(2) });

@@ -180,7 +180,7 @@ export function larchCladding(seed = 13, size = 1024): TexSet {
   return cached('larch' + seed, () => {
     const tileM = 2.4, boardW = 0.2, n = Math.round(tileM / boardW);
     const r = rng(seed);
-    const tones = Array.from({ length: n }, () => jit(hex(['#7b6754', '#82705e', '#74614f', '#8a7865'][Math.floor(r() * 4)]), r, 0.08));
+    const tones = Array.from({ length: n }, () => jit(hex(['#5c4737', '#65503f', '#544033', '#6d5746'][Math.floor(r() * 4)]), r, 0.08));
     const fb = makeFbm(seed, 4, 5), gr = makeFbm(seed + 1, 16, 4), weather = makeFbm(seed + 2, 2, 4);
     const gen: Gen = (u, v) => {
       const x = u * n, k = Math.floor(x) % n, fx = x - Math.floor(x);
@@ -189,7 +189,7 @@ export function larchCladding(seed = 13, size = 1024): TexSet {
       const lines = 0.5 + 0.5 * Math.sin(fx * 40 + g * 25 + k);
       const w = weather(u, v);
       let c: RGB = mixc(tone, [tone[0] * 0.75, tone[1] * 0.72, tone[2] * 0.7], lines * 0.4);
-      c = mixc(c, [150, 145, 138], smooth(0.45, 0.8, w) * 0.35); // zilvergrijze verwering
+      c = mixc(c, [150, 145, 138], smooth(0.5, 0.85, w) * 0.16); // lichte verwering
       const edge = Math.min(fx, 1 - fx) * boardW;
       // deklat over de voeg
       const batten = edge < 0.022;

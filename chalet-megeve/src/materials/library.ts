@@ -22,28 +22,29 @@ type Def = {
   emissiveMap?: boolean;
 };
 
-const OAK = ['#9b7752', '#8c6a47', '#a7845d', '#7f5f40', '#94704b'];
-const OLD = ['#5d4432', '#4f3a2b', '#6a4f3a', '#56402f', '#614835'];
-const LARCH_IN = ['#b98d5f', '#ad8257', '#c39866', '#a77c52'];
+// Interieurpalet (keuze opdrachtgever): hout binnen in lichtgrijze tinten, wit Italiaans marmer, gedempt grijsgroen.
+const OAK = ['#b7b0a4', '#aba497', '#c1baae', '#a39c90', '#b1aa9e'];
+const OLD = ['#a8a196', '#9b9489', '#b3aca1', '#a09a8e', '#aaa398'];
+const LARCH_IN = ['#c2bcb1', '#b8b2a7', '#cbc5ba', '#b0aa9f'];
 const LARCH_OUT = ['#7a624d', '#6c5644', '#857060', '#665140'];
 
 const DEFS: Record<string, Def> = {
   // wanden en plafonds
-  plaster: { tex: () => T.limePlaster('#e6ddcd', 17), rough: 0.92, normalScale: 0.6 },
-  'plaster-warm': { tex: () => T.limePlaster('#e2d4bf', 19), rough: 0.92, normalScale: 0.6 },
-  'plaster-ceiling': { tex: () => T.limePlaster('#ece5d8', 21), rough: 0.95, normalScale: 0.4 },
+  plaster: { tex: () => T.limePlaster('#ebe7df', 17), rough: 0.92, normalScale: 0.6 },
+  'plaster-warm': { tex: () => T.limePlaster('#e6e2d8', 19), rough: 0.92, normalScale: 0.6 },
+  'plaster-ceiling': { tex: () => T.limePlaster('#efece5', 21), rough: 0.95, normalScale: 0.4 },
   'plaster-plain': { color: '#d8cfc1', rough: 0.95 },
   'oldwood-ceiling': { tex: () => T.planks({ seed: 71, tones: OLD, plankW: 0.19, tileM: 3.0, rough: 0.78, gap: 0.004, size: 1024 }), rough: 0.8, normalScale: 1.0 },
-  'oldwood-beam': { tex: () => T.oldWood(7, '#5c4331', 512, 1.6), rough: 0.82, normalScale: 1.2 },
+  'oldwood-beam': { tex: () => T.oldWood(7, '#8d867b', 512, 1.6), rough: 0.82, normalScale: 1.2 },
   'larch-interior': { tex: () => T.planks({ seed: 73, tones: LARCH_IN, plankW: 0.14, tileM: 2.4, rough: 0.6, gap: 0.003, size: 512 }), rough: 0.65 },
-  'wellness-wall': { tex: () => T.stoneTiles({ seed: 81, tone: '#a69a88', tileW: 0.6, tileH: 1.2, tileM: 2.4, rough: 0.5, veins: 0.18, pores: 0.15, size: 1024 }), normalScale: 0.4 },
-  'bath-wall': { tex: () => T.stoneTiles({ seed: 83, tone: '#d6c9b1', tileW: 0.6, tileH: 1.2, tileM: 2.4, rough: 0.35, veins: 0.2, pores: 0.2, size: 1024 }), normalScale: 0.4 },
+  'wellness-wall': { tex: () => T.stoneTiles({ seed: 81, tone: '#e2dfd8', tileW: 0.6, tileH: 1.2, tileM: 2.4, rough: 0.4, veins: 0.34, pores: 0.15, size: 1024 }), normalScale: 0.4 },
+  'bath-wall': { tex: () => T.stoneTiles({ seed: 83, tone: '#edeae4', tileW: 0.6, tileH: 1.2, tileM: 2.4, rough: 0.3, veins: 0.36, pores: 0.2, size: 1024 }), normalScale: 0.4 },
   'steel-white': { color: '#e6e5e0', rough: 0.35, metal: 0.2 },
   // vloeren
   'oak-floor': { tex: () => T.planks({ seed: 3, tones: OAK, plankW: 0.22, tileM: 4.4, rough: 0.5, size: 1024 }), normalScale: 0.6, envMapIntensity: 0.8 },
-  'oak-chevron': { tex: () => T.planks({ seed: 5, tones: ['#8f6c49', '#7d5d3f', '#9b7754', '#86643f'], plankW: 0.12, tileM: 2.4, rough: 0.45, chevron: true, size: 1024 }), normalScale: 0.6 },
-  'limestone-floor': { tex: () => T.stoneTiles({ seed: 9, tone: '#cdbfa3', tileW: 0.9, tileH: 0.6, tileM: 1.8, rough: 0.45, veins: 0.2 }), normalScale: 0.5 },
-  'wellness-floor': { tex: () => T.stoneTiles({ seed: 11, tone: '#7f7568', tileW: 1.2, tileH: 0.6, tileM: 2.4, rough: 0.5, veins: 0.35 }), normalScale: 0.5 },
+  'oak-chevron': { tex: () => T.planks({ seed: 5, tones: ['#b4ada1', '#a8a195', '#beb7ab', '#a29b8f'], plankW: 0.12, tileM: 2.4, rough: 0.45, chevron: true, size: 1024 }), normalScale: 0.6 },
+  'limestone-floor': { tex: () => T.stoneTiles({ seed: 9, tone: '#e0dcd4', tileW: 0.9, tileH: 0.6, tileM: 1.8, rough: 0.45, veins: 0.2 }), normalScale: 0.5 },
+  'wellness-floor': { tex: () => T.stoneTiles({ seed: 11, tone: '#c4c1ba', tileW: 1.2, tileH: 0.6, tileM: 2.4, rough: 0.5, veins: 0.35 }), normalScale: 0.5 },
   'slate-floor': { tex: () => T.stoneTiles({ seed: 13, tone: '#4f4c48', tileW: 0.6, tileH: 0.6, tileM: 1.8, rough: 0.7, veins: 0.1, size: 512 }), normalScale: 0.8 },
   flagstone: { tex: () => T.stoneTiles({ seed: 15, tone: '#9a9285', tileW: 0.8, tileH: 0.5, tileM: 2.4, rough: 0.85, veins: 0.15, size: 512 }), normalScale: 1.0 },
   'concrete-floor': { tex: () => T.limePlaster('#9b968d', 23, 512), rough: 0.8, normalScale: 0.3 },
@@ -52,6 +53,9 @@ const DEFS: Record<string, Def> = {
   'stone-chimney': { tex: () => T.rubbleStone(6, 512, 1.4), rough: 0.88, normalScale: 1.5 },
   'stone-sill': { tex: () => T.stoneTiles({ seed: 17, tone: '#cbbfa8', tileW: 3, tileH: 3, tileM: 3, rough: 0.6, veins: 0.1, size: 512 }), normalScale: 0.4 },
   'stone-trim': { color: '#c4b79f', rough: 0.6 },
+  'render-facade': { tex: () => T.limePlaster('#e0cca4', 25), rough: 0.92, normalScale: 0.7 },
+  hedge: { color: '#27402b', rough: 0.96 },
+  'window-lit': { color: '#ffdca8', rough: 0.4, emissive: '#ffc070', emissiveIntensity: 1.4 },
   'larch-facade': { tex: () => T.larchCladding(13, 1024), rough: 0.85, normalScale: 1.4 },
   'larch-soffit': { tex: () => T.planks({ seed: 75, tones: LARCH_OUT, plankW: 0.14, tileM: 2.4, rough: 0.8, gap: 0.004, size: 512 }), rough: 0.85 },
   'larch-fascia': { tex: () => T.oldWood(9, '#6a5442', 512, 1.6), rough: 0.85, normalScale: 1.2 },
@@ -62,7 +66,7 @@ const DEFS: Record<string, Def> = {
   // houtwerk
   'oak-trim': { tex: () => T.planks({ seed: 41, tones: OAK, plankW: 0.3, tileM: 1.2, rough: 0.5, gap: 0.0, size: 256 }), rough: 0.5 },
   'oak-sill': { tex: () => T.planks({ seed: 43, tones: OAK, plankW: 0.3, tileM: 1.2, rough: 0.45, gap: 0.0, size: 256 }), rough: 0.45 },
-  'oak-door': { tex: () => T.planks({ seed: 45, tones: ['#8e6c4b', '#866446', '#977452'], plankW: 0.16, tileM: 1.6, rough: 0.5, gap: 0.0015, size: 512 }), rough: 0.5, rot: Math.PI / 2 },
+  'oak-door': { tex: () => T.planks({ seed: 45, tones: ['#b3aca0', '#aaa397', '#bbb4a8'], plankW: 0.16, tileM: 1.6, rough: 0.5, gap: 0.0015, size: 512 }), rough: 0.5, rot: Math.PI / 2 },
   'window-frame': { color: '#3e2f24', rough: 0.55 },
   'oak-stair': { tex: () => T.planks({ seed: 47, tones: OAK, plankW: 0.32, tileM: 1.28, rough: 0.6, gap: 0.0, size: 512 }), rough: 0.62, normalScale: 0.5 },
   'oak-rail': { tex: () => T.planks({ seed: 51, tones: OAK, plankW: 2.0, tileM: 1.0, rough: 0.45, gap: 0.0, size: 256 }), rough: 0.45, normalScale: 0.15 },
@@ -83,27 +87,27 @@ const DEFS: Record<string, Def> = {
   snow: { tex: () => T.snow(53, 512, 6), tint: '#e3e8ee', rough: 0.62, normalScale: 0.6 },
 
   // ---------------------------------------------------------------- meubels en textiel
-  'fab-boucle': { tex: () => T.boucle('#e2d9ca', 37, 256, 0.22), rough: 0.97, normalScale: 1.2, physical: { sheen: 0.6, sheenRoughness: 0.8, sheenColor: new THREE.Color('#fff6e8') } },
-  'fab-linen': { tex: () => T.weave('#cbbca4', 31, 1, 256, 0.1), rough: 0.93, normalScale: 0.8, physical: { sheen: 0.4, sheenRoughness: 0.7, sheenColor: new THREE.Color('#f4eadb') } },
+  'fab-boucle': { tex: () => T.boucle('#e9e6df', 37, 256, 0.22), rough: 0.97, normalScale: 1.2, physical: { sheen: 0.6, sheenRoughness: 0.8, sheenColor: new THREE.Color('#fff6e8') } },
+  'fab-linen': { tex: () => T.weave('#d6d2c7', 31, 1, 256, 0.1), rough: 0.93, normalScale: 0.8, physical: { sheen: 0.4, sheenRoughness: 0.7, sheenColor: new THREE.Color('#f4eadb') } },
   'fab-linen-white': { tex: () => T.weave('#ece6da', 33, 1, 256, 0.08), rough: 0.94, normalScale: 0.6, physical: { sheen: 0.4, sheenRoughness: 0.7, sheenColor: new THREE.Color('#ffffff') } },
-  'fab-wool': { tex: () => T.weave('#8c7c6b', 35, 2, 256, 0.16), rough: 0.98, normalScale: 1.4, physical: { sheen: 0.5, sheenRoughness: 0.8, sheenColor: new THREE.Color('#d9c9b5') } },
-  'fab-wool-dark': { tex: () => T.weave('#4b423a', 39, 2, 256, 0.16), rough: 0.98, normalScale: 1.4, physical: { sheen: 0.5, sheenRoughness: 0.8, sheenColor: new THREE.Color('#a8968a') } },
+  'fab-wool': { tex: () => T.weave('#a59c8e', 35, 2, 256, 0.16), rough: 0.98, normalScale: 1.4, physical: { sheen: 0.5, sheenRoughness: 0.8, sheenColor: new THREE.Color('#d9c9b5') } },
+  'fab-wool-dark': { tex: () => T.weave('#5c564f', 39, 2, 256, 0.16), rough: 0.98, normalScale: 1.4, physical: { sheen: 0.5, sheenRoughness: 0.8, sheenColor: new THREE.Color('#a8968a') } },
   'fab-velvet': { tex: () => T.weave('#a49c90', 49, 3, 256, 0.05), rough: 0.85, normalScale: 0.3, physical: { sheen: 1.0, sheenRoughness: 0.45, sheenColor: new THREE.Color('#ffffff') } },
   sheepskin: { tex: () => T.boucle('#eee6d8', 57, 256, 0.09), rough: 1, normalScale: 2.2, physical: { sheen: 0.8, sheenRoughness: 0.9, sheenColor: new THREE.Color('#ffffff') } },
-  'leather-cognac': { tex: () => T.leather('#8a5532', 41, 512, 0.45), normalScale: 0.6, physical: { clearcoat: 0.15, clearcoatRoughness: 0.5 } },
-  'leather-dark': { tex: () => T.leather('#3f2c21', 43, 512, 0.45), normalScale: 0.6, physical: { clearcoat: 0.15, clearcoatRoughness: 0.5 } },
-  'wood-oak': { tex: () => T.planks({ seed: 101, tones: ['#a3805b', '#9a7753', '#a8865f'], plankW: 0.5, tileM: 2.0, rough: 0.48, gap: 0, size: 512 }), normalScale: 0.4 },
-  'wood-walnut': { tex: () => T.planks({ seed: 103, tones: ['#5a3d2a', '#4f3424', '#634430'], plankW: 0.5, tileM: 2.0, rough: 0.42, gap: 0, size: 512 }), normalScale: 0.4 },
-  'wood-smoked': { tex: () => T.planks({ seed: 105, tones: ['#4c3b2e', '#433428', '#54412f'], plankW: 0.5, tileM: 2.0, rough: 0.5, gap: 0, size: 512 }), normalScale: 0.5 },
-  'wood-old': { tex: () => T.oldWood(107, '#5f4532', 512, 1.4), rough: 0.78, normalScale: 0.6 },
+  'leather-cognac': { tex: () => T.leather('#916647', 41, 512, 0.45), normalScale: 0.6, physical: { clearcoat: 0.15, clearcoatRoughness: 0.5 } },
+  'leather-dark': { tex: () => T.leather('#40362f', 43, 512, 0.45), normalScale: 0.6, physical: { clearcoat: 0.15, clearcoatRoughness: 0.5 } },
+  'wood-oak': { tex: () => T.planks({ seed: 101, tones: ['#b5aea2', '#aca599', '#bdb6aa'], plankW: 0.5, tileM: 2.0, rough: 0.48, gap: 0, size: 512 }), normalScale: 0.4 },
+  'wood-walnut': { tex: () => T.planks({ seed: 103, tones: ['#5f5c58', '#575450', '#676460'], plankW: 0.5, tileM: 2.0, rough: 0.42, gap: 0, size: 512 }), normalScale: 0.4 },
+  'wood-smoked': { tex: () => T.planks({ seed: 105, tones: ['#4a4846', '#434140', '#52504d'], plankW: 0.5, tileM: 2.0, rough: 0.5, gap: 0, size: 512 }), normalScale: 0.5 },
+  'wood-old': { tex: () => T.oldWood(107, '#948d82', 512, 1.4), rough: 0.78, normalScale: 0.6 },
   'stone-dark': { tex: () => T.stoneTiles({ seed: 109, tone: '#4f4a44', tileW: 3, tileH: 3, tileM: 3, rough: 0.7, veins: 0.12, pores: 0.4, size: 512 }), normalScale: 0.8 },
-  travertine: { tex: () => T.marble('#d8cab0', '#b39e7f', 111, 512, 1.4), rough: 0.35, normalScale: 0.4 },
-  marble: { tex: () => T.marble('#e8e1d5', '#a2938a', 113, 1024, 1.6), rough: 0.2, normalScale: 0.3, physical: { clearcoat: 0.3, clearcoatRoughness: 0.2 } },
+  travertine: { tex: () => T.marble('#f0ede7', '#7f9684', 111, 512, 1.4), rough: 0.35, normalScale: 0.4 },
+  marble: { tex: () => T.marble('#f4f2ee', '#688a70', 113, 1024, 1.6), rough: 0.2, normalScale: 0.3, physical: { clearcoat: 0.3, clearcoatRoughness: 0.2 } },
   'hammam-mosaic': { tex: () => T.mosaic(['#b9ad99', '#a89c88', '#c4b9a6', '#9d917e', '#b2a48d'], 115, 1024, 0.6), rough: 0.3, normalScale: 0.6 },
   'sauna-wood': { tex: () => T.saunaWood(59, 512), rough: 0.62, normalScale: 0.5 },
-  'rug-wool': { tex: () => T.rug('#cdc1ad', '#b5a68e', 61, 512, 0.6), rough: 1, normalScale: 1.6 },
-  'rug-dark': { tex: () => T.rug('#6b5e51', '#554a40', 63, 512, 0.6), rough: 1, normalScale: 1.6 },
-  'rug-berber': { tex: () => T.rug('#e2d9c9', '#c8baa4', 65, 512, 0.5), rough: 1, normalScale: 2.0 },
+  'rug-wool': { tex: () => T.rug('#d7d4cc', '#bfbcb3', 61, 512, 0.6), rough: 1, normalScale: 1.6 },
+  'rug-dark': { tex: () => T.rug('#7b7369', '#676057', 63, 512, 0.6), rough: 1, normalScale: 1.6 },
+  'rug-berber': { tex: () => T.rug('#e7e4dd', '#cfccc3', 65, 512, 0.5), rough: 1, normalScale: 2.0 },
   towel: { tex: () => T.boucle('#ece5d9', 67, 256, 0.06), rough: 1, normalScale: 1.4 },
   ceramic: { color: '#f1eee8', rough: 0.12, physical: { clearcoat: 0.6, clearcoatRoughness: 0.1 } },
   'ceramic-glaze': { color: '#b8ad9c', rough: 0.3, physical: { clearcoat: 0.5, clearcoatRoughness: 0.2 } },
@@ -133,15 +137,15 @@ const DEFS: Record<string, Def> = {
   'glass-tint': { color: '#9aa39f', rough: 0.05, transparent: true, opacity: 0.32, envMapIntensity: 1.3, side: THREE.DoubleSide },
   'glass-frost': { color: '#e4e6e2', rough: 0.4, transparent: true, opacity: 0.65, side: THREE.DoubleSide },
   // luxe-afwerking (referenties: NOTES/referenties.md)
-  onyx: { tex: () => T.marble('#e7c58f', '#a8682e', 121, 512, 1.1), rough: 0.18, normalScale: 0.2, physical: { clearcoat: 0.5, clearcoatRoughness: 0.15 } },
-  'onyx-lit': { tex: () => T.marble('#f0cf98', '#b0702f', 123, 512, 1.4), rough: 0.25, normalScale: 0.2, emissive: '#ffffff', emissiveIntensity: 0.0, emissiveMap: true },
-  calacatta: { tex: () => T.marble('#f3f0eb', '#a49682', 125, 1024, 1.8), rough: 0.16, normalScale: 0.25, physical: { clearcoat: 0.45, clearcoatRoughness: 0.12 } },
-  'stone-lit': { tex: () => T.marble('#d2b58c', '#8f6d48', 127, 512, 1.6), rough: 0.75, normalScale: 1.6, emissive: '#ffffff', emissiveIntensity: 0.0, emissiveMap: true },
+  onyx: { tex: () => T.marble('#e9ebe1', '#6f8f76', 121, 512, 1.1), rough: 0.18, normalScale: 0.2, physical: { clearcoat: 0.5, clearcoatRoughness: 0.15 } },
+  'onyx-lit': { tex: () => T.marble('#eceee4', '#7f9c84', 123, 512, 1.4), rough: 0.25, normalScale: 0.2, emissive: '#ffffff', emissiveIntensity: 0.0, emissiveMap: true },
+  calacatta: { tex: () => T.marble('#f5f3ef', '#5f8068', 125, 1024, 1.8), rough: 0.16, normalScale: 0.25, physical: { clearcoat: 0.45, clearcoatRoughness: 0.12 } },
+  'stone-lit': { tex: () => T.marble('#e8e5de', '#829a86', 127, 512, 1.6), rough: 0.75, normalScale: 1.6, emissive: '#ffffff', emissiveIntensity: 0.0, emissiveMap: true },
   'salt-lit': { tex: () => T.stoneTiles({ seed: 129, tone: '#e9b48e', tileW: 0.2, tileH: 0.1, tileM: 0.8, rough: 0.7, veins: 0.3, pores: 0.3, size: 512 }), normalScale: 0.9, emissive: '#ffffff', emissiveIntensity: 0.0, emissiveMap: true },
-  'fur-dark': { tex: () => T.boucle('#6e5846', 131, 256, 0.14), rough: 1, normalScale: 2.6, physical: { sheen: 0.9, sheenRoughness: 0.9, sheenColor: new THREE.Color('#c9b39a') } },
+  'fur-dark': { tex: () => T.boucle('#7b6d5f', 131, 256, 0.14), rough: 1, normalScale: 2.6, physical: { sheen: 0.9, sheenRoughness: 0.9, sheenColor: new THREE.Color('#c9b39a') } },
   rattan: { tex: () => T.weave('#a7834f', 133, 2, 256, 0.09), rough: 0.85, normalScale: 1.8 },
-  'oldwood-wall': { tex: () => T.planks({ seed: 135, tones: ['#6a5140', '#5a4434', '#77604c', '#4e3b2e', '#6f5745'], plankW: 0.17, tileM: 3.0, rough: 0.8, gap: 0.005, size: 1024 }), rough: 0.82, normalScale: 1.3 },
-  'wood-slat': { tex: () => T.planks({ seed: 137, tones: ['#8a6a4a', '#7e6044', '#94724f'], plankW: 0.5, tileM: 2.0, rough: 0.5, gap: 0, size: 256 }), normalScale: 0.4 },
+  'oldwood-wall': { tex: () => T.planks({ seed: 135, tones: ['#aaa398', '#9d968b', '#b5aea3', '#948d82', '#a8a196'], plankW: 0.17, tileM: 3.0, rough: 0.8, gap: 0.005, size: 1024 }), rough: 0.82, normalScale: 1.3 },
+  'wood-slat': { tex: () => T.planks({ seed: 137, tones: ['#b1aa9e', '#a7a094', '#bab3a7'], plankW: 0.5, tileM: 2.0, rough: 0.5, gap: 0, size: 256 }), normalScale: 0.4 },
 };
 
 const cache = new Map<string, THREE.Material>();

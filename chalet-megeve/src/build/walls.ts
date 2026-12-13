@@ -24,11 +24,18 @@ function partOf(piece: PieceX, x: number): 'G' | 'D' {
   return x < -2.2 ? 'G' : 'D';
 }
 
+/** bestaande gevels in de dorpskern: plint in breuksteen, crèmekleurige pleister op de onderbouw, donker hout erboven */
+const STONE_TOP: Record<'G' | 'D', number> = { G: 0.55, D: 1.6 };
 function facadeMat(part: 'G' | 'D', y0: number, y1: number): Seg[] {
-  const H = PLINTH_TOP[part];
-  if (y1 <= H) return [{ a: y0, b: y1, mat: 'stone-facade' }];
-  if (y0 >= H) return [{ a: y0, b: y1, mat: 'larch-facade' }];
-  return [{ a: y0, b: H, mat: 'stone-facade' }, { a: H, b: y1, mat: 'larch-facade' }];
+  const cuts = [STONE_TOP[part], PLINTH_TOP[part]];
+  const mats = ['stone-facade', 'render-facade', 'larch-facade'];
+  const out: Seg[] = [];
+  let a = y0;
+  for (let i = 0; i < 3; i++) {
+    const b = i < 2 ? Math.min(y1, cuts[i]) : y1;
+    if (b - a > 1e-4) { out.push({ a, b, mat: mats[i] }); a = b; }
+  }
+  return out;
 }
 
 function buildPiece(ctx: Ctx, mb: MeshBuilder, piece: PieceX) {
@@ -102,7 +109,7 @@ function capRegion(ctx: Ctx, mb: MeshBuilder, o: OpeningX, region: MPoly, y: num
       if (isDoorSill) mat = outside ? 'stone-sill' : 'oak-trim';
       else mat = outside ? 'stone-sill' : 'oak-sill';
     } else {
-      mat = outside ? (y < PLINTH_TOP[o.c[0] < -2.2 ? 'G' : 'D'] ? 'stone-facade' : 'larch-soffit') : 'plaster';
+      mat = outside ? (y < PLINTH_TOP[o.c[0] < -2.2 ? 'G' : 'D'] ? 'render-facade' : 'larch-soffit') : 'plaster';
     }
     mb.polyH(mat, reg, yy, isSill);
   }

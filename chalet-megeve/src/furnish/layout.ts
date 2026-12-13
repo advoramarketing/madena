@@ -104,13 +104,11 @@ export class Placer {
     return this;
   }
 
-  /** plafondlamp of spot zonder object: lichtpunt op hoogte h boven de vloer */
+  /** lichtpunt op hoogte h boven de vloer, zonder zichtbaar armatuur: stand-in voor verborgen ledlijnen (enkel indirect licht) */
   downlight(a: number, b: number, h?: number, intensity = 12) {
     const hh = h ?? this.ceil(a, b) - 0.05;
     const [x, z] = L2W(a, b);
     this.k.push(x, this.floorY, z, 0);
-    this.k.cylB('bronze-satin', 0.05, 0.05, 0.012, 0, hh - 0.006, 0, { seg: 16 });
-    this.k.cylB('bulb', 0.035, 0.035, 0.004, 0, hh - 0.01, 0, { seg: 14 });
     this.k.light(0, hh - 0.1, 0, '#ffe4c8', intensity, 5);
     this.k.pop();
     return this;

@@ -418,8 +418,17 @@ export function floorLamp(k: Kit, p: { h?: number; shade?: number } = {}) {
 }
 
 /** hanglamp: ceilY = hoogte van het plafond boven de vloer, drop = hoogte van de kap boven de vloer */
+/** Het huis heeft enkel indirect licht (wens van de opdrachtgever): hanglampen, wandlampen en spots krijgen geen zichtbaar armatuur. De luchters van salon en eetkamer blijven. */
+export const INDIRECT = true;
+
 export function pendant(k: Kit, p: { ceilY: number; y: number; style?: 'dome' | 'drum' | 'glass' | 'linear'; r?: number; len?: number }) {
   const st = p.style ?? 'dome', rr = p.r ?? 0.22;
+  if (INDIRECT) {
+    // enkel indirect licht: geen zichtbaar armatuur, het lichtpunt blijft als stand-in voor een verborgen ledlijn
+    if (st === 'linear') { const L = p.len ?? 1.6; for (let i = 0; i < 3; i++) k.light(-L / 3 + (L / 3) * i, p.y - 0.1, 0, WARM, 16, 5); }
+    else k.light(0, p.y - 0.15, 0, WARM, 24, 6);
+    return;
+  }
   k.cylB('black-steel', 0.04, 0.04, 0.02, 0, p.ceilY - 0.02, 0, { seg: 12 });
   if (st === 'linear') {
     const L = p.len ?? 1.6;
@@ -466,6 +475,7 @@ export function chandelier(k: Kit, p: { ceilY: number; y: number; r?: number; n?
 /** wandlamp; achterkant tegen de muur (z = 0 is het muurvlak) */
 export function sconce(k: Kit, p: { y?: number; style?: 'shade' | 'up' } = {}) {
   const y = p.y ?? 1.7;
+  if (INDIRECT) { k.light(0, y + 0.05, 0.2, WARM, 10, 4); return; }
   k.box('bronze', 0.08, 0.16, 0.02, 0, y, 0.01, { r: 0.008 });
   k.tube('bronze', [[0, y, 0.02], [0, y + 0.02, 0.14]], 0.008, { seg: 6 });
   if ((p.style ?? 'shade') === 'shade') k.cylB('lampshade', 0.08, 0.1, 0.18, 0, y - 0.04, 0.16, { seg: 22, open: true });
