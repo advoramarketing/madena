@@ -662,6 +662,39 @@ const api = {
   },
   frames: () => frames,
   mode: (m: Mode) => setMode(m),
+  /** rondkijkbeeld vanuit de huidige camerapositie: zes kubusvlakken van 90 graden naast elkaar (px, nx, py, ny, pz, nz), zonder vignet.
+   *  Volgorde en assen staan in tools/shots/pano.mjs; het venster moet vierkant zijn. */
+  pano(S = 1024, q = 0.92) {
+    const faces: [number[], number[]][] = [
+      [[1, 0, 0], [0, 1, 0]], [[-1, 0, 0], [0, 1, 0]],
+      [[0, 1, 0], [0, 0, 1]], [[0, -1, 0], [0, 0, -1]],
+      [[0, 0, 1], [0, 1, 0]], [[0, 0, -1], [0, 1, 0]],
+    ];
+    const strip = document.createElement('canvas');
+    strip.width = S * 6;
+    strip.height = S;
+    const g = strip.getContext('2d')!;
+    const keep = { fov: camera.fov, aspect: camera.aspect, q: camera.quaternion.clone(), dark: R.vignette.darkness };
+    R.vignette.darkness = 0;
+    camera.fov = 90;
+    camera.aspect = 1;
+    camera.updateProjectionMatrix();
+    const p = camera.position;
+    faces.forEach(([f, u], i) => {
+      camera.up.set(u[0], u[1], u[2]);
+      camera.lookAt(p.x + f[0], p.y + f[1], p.z + f[2]);
+      camera.updateMatrixWorld(true);
+      R.render(0);
+      g.drawImage(renderer.domElement, i * S, 0, S, S);
+    });
+    camera.up.set(0, 1, 0);
+    camera.fov = keep.fov;
+    camera.aspect = keep.aspect;
+    camera.quaternion.copy(keep.q);
+    camera.updateProjectionMatrix();
+    R.vignette.darkness = keep.dark;
+    return strip.toDataURL('image/jpeg', q);
+  },
   hide(name: string, v: boolean) {
     for (const g of [built.arch, built.roof, built.site, furn.root]) {
       if (g.name === name) g.visible = !v;

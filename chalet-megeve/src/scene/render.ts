@@ -26,6 +26,7 @@ export class Renderer {
   ao: any;
   bloom: BloomEffect;
   tone: ToneMappingEffect;
+  vignette!: VignetteEffect;
   exposure = 1;
   private renderPass: RenderPass;
 
@@ -66,6 +67,7 @@ export class Renderer {
     // Khronos PBR Neutral: kleurtrouw voor materialen (AgX vlakt warme interieurs grijs af)
     this.tone = new ToneMappingEffect({ mode: ToneMappingMode.NEUTRAL });
     const vignette = new VignetteEffect({ offset: 0.32, darkness: 0.38 });
+    this.vignette = vignette;
     composer.addPass(new EffectPass(camera, this.bloom, this.tone, vignette));
     composer.addPass(new EffectPass(camera, new SMAAEffect({ preset: quality === 'hoog' ? SMAAPreset.HIGH : SMAAPreset.MEDIUM })));
     this.composer = composer;
